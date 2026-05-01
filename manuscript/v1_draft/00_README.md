@@ -3,7 +3,8 @@
 **Created**: 2026-05-01
 **M6 update**: 2026-05-02 — cross-modal attention ablation integrated as negative result
 **Reference verification**: 2026-05-02 — All 44 references PubMed-verified
-**Status**: Draft v1.2 — M1-M6 complete + references verified with PMIDs
+**Self-citation insertion**: 2026-05-02 — 5 Tani group works inserted with PMIDs
+**Status**: Draft v1.3 — M1-M6 complete + 49 verified references (44 + 5 self-citations)
 **Target journal**: Nature Communications (primary) / Genome Biology / Cell Reports (alternates)
 
 ---

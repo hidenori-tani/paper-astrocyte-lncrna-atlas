@@ -123,26 +123,55 @@
 
 ---
 
-## Self-citation candidates (TBD by author selection)
+## Self-citations (5 selected, 2026-05-02)
 
-These are Tani group prior works that may strengthen the manuscript at appropriate locations:
+The following Tani group prior works are inserted in the manuscript at the indicated locations:
 
-- **BRIC-seq method**: Tani, H. et al. *Genome Res.* 22, 947–956 (2012). PMID: 22369889
-- **lncRNA functional characterization**: Tani group IDI2-AS1 or related
-- **AI × lncRNA review**: Tani 2026 *J. Biochem.* (in preparation/review)
+### S1. Tani 2012 Genome Res — BRIC-seq seminal paper
+- Tani, H. et al. **Genome-wide determination of RNA stability reveals hundreds of short-lived noncoding transcripts in mammals.** *Genome Res.* **22**, 947–956 (2012). PMID: **22369889**
+- *Inserted in*: Discussion ¶3 (turnover modality motivation)
 
-To be inserted after author selection of relevant prior work for this paper's narrative.
+### S2. Tani 2017 Drug Discov Ther — SLiTs concept
+- Tani, H. **Short-lived non-coding transcripts (SLiTs): Clues to regulatory long non-coding RNA.** *Drug Discov. Ther.* **11**, 1–8 (2017). PMID: **28190799**
+- *Inserted in*: Introduction ¶2 + Discussion ¶3
+
+### S3. Tani 2025 J Biochem — RMST review ⭐ direct match to manuscript
+- Tani, H. **RMST: a long noncoding RNA involved in cancer and disease.** *J. Biochem.* (2025). PMID: **39673327**
+- *Inserted in*: Discussion ¶2 (DAA-specific class RMST discussion)
+
+### S4. Tani 2025 Biology — Biomolecules interacting with lncRNAs
+- Tani, H. **Biomolecules Interacting with Long Noncoding RNAs.** *Biology (Basel)* **14** (2025). PMID: **40282307**
+- *Inserted in*: Discussion ¶3 (antisense lncRNA mechanism)
+
+### S5. Tani 2025 Anal Sci — Metabolic labeling for RNA dynamics
+- Tani, H. **Metabolic labeling of RNA using ribonucleoside analogs enables the evaluation of RNA synthesis and decay.** *Anal. Sci.* (2025). PMID: **39699752**
+- *Inserted in*: Discussion ¶4 (future SLAM-seq work motivation)
+
+### Pending (insert after acceptance)
+
+- **Tani et al. 2026 J. Biochem.** AI × lncRNA review (JB-26-04-0085, under editorial assessment as of 2026-04-30). Insert after acceptance/publication.
+
+### Available for additional emphasis (not currently inserted)
+
+These verified candidates may be added during 3-stage polish if relevant:
+- Tani et al. 2017 PLoS One — MALAT1/LINC00152 (PMID:28719640)
+- Endo, Kurisu, Tani 2025 BBRC — IDI2-AS1 inflammation (PMID:40179741)
+- Imamachi, Tani et al. 2014 Methods — BRIC-seq protocol (PMID:23872059)
+- Tani & Akimitsu 2012 RNA Biol — BRIC-seq historical (PMID:23034600)
+
+Full candidate list and rationale: [08_self_citations.md](08_self_citations.md).
 
 ---
 
-## Statistics
+## Statistics (after self-citation insertion v1.3)
 
 ```
-Total references:                 44
-PubMed-verified (PMID):           32
+Total references:                 49
+PubMed-verified (PMID):           37 (32 baseline + 5 self-citations)
 CS conferences/preprints:          6
 Removed:                           2 (Chen 2017, Yang 2003)
-Self-citations to add:        TBD by author
+Self-citations inserted:           5 (Tani 2012/2017/2025-J/2025-Biol/2025-AS)
+JB Review pending acceptance:      1 (to insert later)
 Hallucinated:                      0 ⭐
 ```
 
