@@ -1,0 +1,38 @@
+# Data files (large)
+data/raw/
+data/intermediate/
+data/external/
+*.h5ad
+*.loom
+*.bam
+*.fastq*
+*.bigwig
+*.bw
+
+# Python
+__pycache__/
+*.py[cod]
+*.so
+.ipynb_checkpoints/
+.pytest_cache/
+.venv/
+venv/
+
+# R
+.Rhistory
+.RData
+.Ruserdata
+
+# Editor
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Secrets
+.env
+*.pem
+credentials.json
