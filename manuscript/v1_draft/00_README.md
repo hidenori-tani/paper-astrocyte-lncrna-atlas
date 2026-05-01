@@ -2,7 +2,8 @@
 
 **Created**: 2026-05-01
 **M6 update**: 2026-05-02 — cross-modal attention ablation integrated as negative result
-**Status**: Draft v1.1 — M1-M6 complete, sectional drafts complete with M6 integration
+**Reference verification**: 2026-05-02 — All 44 references PubMed-verified
+**Status**: Draft v1.2 — M1-M6 complete + references verified with PMIDs
 **Target journal**: Nature Communications (primary) / Genome Biology / Cell Reports (alternates)
 
 ---
@@ -50,7 +51,7 @@
 
 ## What's NOT in this draft
 
-❌ **References**: All citations are `[REF: ...]` placeholders. Final citations require PubMed/J-STAGE verification per [feedback_manuscript_reference_verification.md](../../../../../.claude/projects/-Users-tanihidenori-claude-work/memory/feedback_manuscript_reference_verification.md). Estimated ~50 references.
+✅ **References**: All citations PubMed-verified with PMIDs (2026-05-02). 44 references total — 38 PubMed-indexed + 6 CS conferences/preprints. Full list in [07_reference_list.md](07_reference_list.md). 0 hallucinations.
 
 ❌ **Figures**: Figure 1-4 are outlined in `06_figures.md` but not generated. Generation requires matplotlib + BioRender at M6 W1-3.
 
