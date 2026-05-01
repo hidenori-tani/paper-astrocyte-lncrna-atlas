@@ -1,0 +1,52 @@
+/opt/homebrew/Cellar/python@3.12/3.12.13_2/Frameworks/Python.framework/Versions/3.12/lib/python3.12/functools.py:912: UserWarning: zero-centering a sparse array/matrix densifies it.
+  return dispatch(args[0].__class__)(*args, **kw)
+/Users/tanihidenori/claude-work/research/paper-lncRNA-Brain/code/01_data_ingestion/build_MDD_h5ad.py:68: FutureWarning: The `igraph` implementation of leiden clustering is *orders of magnitude faster*. Set the flavor argument to (and install if needed) 'igraph' to use it.
+In the future, the default backend for leiden will be igraph instead of leidenalg. To achieve the future defaults please pass: `flavor='igraph'` and `n_iterations=2`. `directed` must also be `False` to work with igraph’s implementation.
+  sc.tl.leiden(adata, resolution=0.4)
+/Users/tanihidenori/claude-work/research/paper-lncRNA-Brain/code/01_data_ingestion/build_MDD_h5ad.py:72: FutureWarning: The default of observed=False is deprecated and will be changed to True in a future version of pandas. Pass observed=False to retain current behavior or observed=True to adopt the future default and silence this warning.
+  cluster_score = adata.obs.groupby("leiden")["astro_score"].mean()
+[1] Loading Control 10X matrix...
+  Control: (8113, 36601)
+
+[2] Loading MDD 10X matrix...
+  MDD: (8552, 36601)
+
+[3] Concatenating...
+  combined: (16665, 36601)
+  by condition: {'MDD': np.int64(8552), 'Control': np.int64(8113)}
+
+[4] Quick QC + normalization...
+  QC metrics computed. Median genes/cell: 873.0
+  After QC: 16665 -> 15049
+
+[5] Cell type identification (astrocyte markers)...
+  Astrocyte markers in data: ['AQP4', 'GFAP', 'SLC1A2', 'ALDH1L1', 'S100B', 'GJA1']
+  astro_score distribution: {'count': 15049.0, 'mean': 0.005, 'std': 0.493, 'min': -0.69, '25%': -0.305, '50%': -0.188, '75%': 0.187, 'max': 3.29}
+  Leiden clusters: {'0': 3450, '1': 2212, '2': 1862, '3': 1523, '4': 1313, '5': 1269, '6': 1216, '7': 640, '8': 405, '9': 239, '10': 219, '11': 203, '12': 144, '13': 122, '14': 118, '15': 114}
+
+  Cluster mean astro_score:
+leiden
+2     0.958827
+11    0.623241
+14    0.103340
+4     0.055594
+3    -0.006136
+15   -0.076469
+6    -0.086448
+0    -0.116097
+10   -0.134217
+1    -0.251460
+12   -0.258951
+5    -0.266419
+8    -0.274381
+7    -0.288011
+13   -0.337625
+9    -0.406258
+
+  Selected astrocyte clusters (threshold 0.300): ['2', '11']
+  Astrocyte cells: 2065
+
+[6] Saving full annotated h5ad: data/intermediate/MDD_full.h5ad
+  size: 316 MB
+  astrocyte subset: data/intermediate/MDD_astrocyte_subset.h5ad (51 MB)
+  by condition: {'MDD': np.int64(1071), 'Control': np.int64(994)}
