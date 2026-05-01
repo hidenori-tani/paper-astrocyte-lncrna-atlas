@@ -1,0 +1,341 @@
+Verifying 45 references...
+
+[1/45] REF_001: Liddelow 2017 Nature
+  Query: "Liddelow"[All Fields] AND (reactive astrocyte) AND 2017[Date - Publication]
+  Hits: 2 (top 2 retrieved)
+  - PMID 28636962 (2017) Immunity
+    Reactive Astrocytes: Production, Function, and Therapeutic Potential.
+    Authors: Liddelow SA; Barres BA
+  - PMID 28099414 (2017) Nature
+    Neurotoxic reactive astrocytes are induced by activated microglia.
+    Authors: Liddelow SA; Guttenplan KA; Clarke LE; et al.
+
+[2/45] REF_002: Khakh Sofroniew 2015 Nat Neurosci
+  Query: (Khakh Sofroniew) AND "astrocyte"[All Fields] AND 2015[Date - Publication]
+  Hits: 1 (top 1 retrieved)
+  - PMID 26108722 (2015) Nature neuroscience
+    Diversity of astrocyte functions and phenotypes in neural circuits.
+    Authors: Khakh BS; Sofroniew MV
+
+[3/45] REF_003: Escartin 2021 Nat Neurosci
+  Query: "Escartin"[All Fields] AND (reactive astrocyte) AND "consensus"[All Fields] AND 2021[Date - Publication]
+  Hits: 0 (top 0 retrieved)
+
+[4/45] REF_004: Sofroniew 2009
+  Query: "Sofroniew"[All Fields] AND (reactive astrogliosis) AND 2009[Date - Publication]
+  Hits: 2 (top 2 retrieved)
+  - PMID 20012068 (2010) Acta neuropathologica
+    Astrocytes: biology and pathology.
+    Authors: Sofroniew MV; Vinters HV
+  - PMID 19782411 (2009) Trends in neurosciences
+    Molecular dissection of reactive astrogliosis and glial scar formation.
+    Authors: Sofroniew MV
+
+[5/45] REF_005: Mathys 2019 Nature
+  Query: "Mathys"[All Fields] AND "Alzheimer"[All Fields] AND "single-cell"[All Fields] AND 2019[Date - Publication]
+  Hits: 3 (top 3 retrieved)
+  - PMID 31216459 (2019) Immunity
+    An 80,000-Piece Puzzle of Alzheimer's Disease.
+    Authors: Iram T; Keller A; Wyss-Coray T
+  - PMID 31209304 (2019) Nature
+    Author Correction: Single-cell transcriptomic analysis of Alzheimer's disease.
+    Authors: Mathys H; Davila-Velderrain J; Peng Z; et al.
+  - PMID 31042697 (2019) Nature
+    Single-cell transcriptomic analysis of Alzheimer's disease.
+    Authors: Mathys H; Davila-Velderrain J; Peng Z; et al.
+
+[6/45] REF_006: Mathys 2023 Cell
+  Query: "Mathys"[All Fields] AND "Alzheimer"[All Fields] AND "atlas"[All Fields] AND 2023[Date - Publication]
+  Hits: 1 (top 1 retrieved)
+  - PMID 37774677 (2023) Cell
+    Single-cell atlas reveals correlates of high cognitive function, dementia, and resilience to Alzheim
+    Authors: Mathys H; Peng Z; Boix CA; et al.
+
+[7/45] REF_007: Schirmer 2019 Nature
+  Query: "Schirmer"[All Fields] AND (multiple sclerosis) AND "single-cell"[All Fields] AND 2019[Date - Publication]
+  Hits: 0 (top 0 retrieved)
+
+[8/45] REF_008: Nagy 2020 Nat Neurosci
+  Query: "Nagy"[All Fields] AND "depressive"[All Fields] AND "single-nucleus"[All Fields] AND 2020[Date - Publication]
+  Hits: 1 (top 1 retrieved)
+  - PMID 32341540 (2020) Nature neuroscience
+    Single-nucleus transcriptomics of the prefrontal cortex in major depressive disorder implicates olig
+    Authors: Nagy C; Maitra M; Tanti A; et al.
+
+[9/45] REF_009: Habib 2020 Nat Neurosci
+  Query: "Habib"[All Fields] AND (disease-associated astrocyte) AND 2020[Date - Publication]
+  Hits: 1 (top 1 retrieved)
+  - PMID 32341542 (2020) Nature neuroscience
+    Disease-associated astrocytes in Alzheimer's disease and aging.
+    Authors: Habib N; McCabe C; Medina S; et al.
+
+[10/45] REF_010: Sadick 2022 Neuron
+  Query: "Sadick"[All Fields] AND "astrocyte"[All Fields] AND "Alzheimer"[All Fields] AND 2022[Date - Publication]
+  Hits: 1 (top 1 retrieved)
+  - PMID 35381189 (2022) Neuron
+    Astrocytes and oligodendrocytes undergo subtype-specific transcriptional changes in Alzheimer's dise
+    Authors: Sadick JS; O'Dea MR; Hasel P; et al.
+
+[11/45] REF_011: Limone 2024
+  Query: "Limone"[All Fields] AND (amyotrophic lateral sclerosis) AND "single-cell"[All Fields]
+  Hits: 2 (top 2 retrieved)
+  - PMID 38907103 (2024) Nature aging
+    Single-nucleus sequencing reveals enriched expression of genetic risk factors in extratelencephalic 
+    Authors: Limone F; Mordes DA; Couto A; et al.
+  - PMID 38295187 (2024) Science translational medicine
+    Myeloid and lymphoid expression of C9orf72 regulates IL-17A signaling in mice.
+    Authors: Limone F; Couto A; Wang JY; et al.
+
+[12/45] REF_012: Maitra 2023
+  Query: "Maitra"[All Fields] AND "depressive"[All Fields] AND "single-cell"[All Fields] AND 2023[Date - Publication]
+  Hits: 0 (top 0 retrieved)
+
+[13/45] REF_013: Gabitto 2023
+  Query: "Gabitto"[All Fields] AND (Seattle Alzheimer) AND 2023[Date - Publication]
+  Hits: 1 (top 1 retrieved)
+  - PMID 37292694 (2023) Research square
+    Integrated multimodal cell atlas of Alzheimer's disease.
+    Authors: Gabitto MI; Travaglini KJ; Rachleff VM; et al.
+
+[14/45] REF_014: Gittings 2023 Acta Neuropathol
+  Query: "Gittings"[All Fields] AND "C9"[All Fields] AND "ALS"[All Fields] AND 2023[Date - Publication]
+  Hits: 0 (top 0 retrieved)
+
+[15/45] REF_015: Fagiani 2025
+  Query: "Fagiani"[All Fields] AND "senescent"[All Fields] AND (multiple sclerosis)
+  Hits: 1 (top 1 retrieved)
+  - PMID 41006208 (2025) Nature communications
+    Spatially-restricted inflammation-induced senescent-like glia in multiple sclerosis and patient-deri
+    Authors: Fagiani F; Pedrini E; Martire MS; et al.
+
+[16/45] REF_016: Chen 2017 Annu Rev Genet
+  Query: "lncRNA"[All Fields] AND (long non-coding RNA) AND "review"[All Fields] AND (Annual Review) AND 2017[Date - Publication]
+  Hits: 0 (top 0 retrieved)
+
+[17/45] REF_017: Statello 2021 Nat Rev Mol Cell Biol
+  Query: "Statello"[All Fields] AND (long non-coding RNA) AND 2021[Date - Publication]
+  Hits: 3 (top 3 retrieved)
+  - PMID 33674747 (2021) Oncogene
+    LY6K-AS lncRNA is a lung adenocarcinoma prognostic biomarker and regulator of mitotic progression.
+    Authors: Ali MM; Di Marco M; Mahale S; et al.
+  - PMID 33353982 (2021) Nature reviews. Molecular cell biology
+    Gene regulation by long non-coding RNAs and its biological functions.
+    Authors: Statello L; Guo CJ; Chen LL; et al.
+  - PMID 33326082 (2021) Methods in molecular biology (Clifton, N.J.)
+    In Vivo Administration of Therapeutic Antisense Oligonucleotides.
+    Authors: Statello L; Ali MM; Kanduri C
+
+[18/45] REF_018: Schröder 2024 Acta Neuropathol
+  Query: (Schröder PRDM16-DT) AND "astrocyte"[All Fields]
+  Hits: 2 (top 2 retrieved)
+  - PMID 39207536 (2024) Acta neuropathologica
+    PRDM16-DT is a novel lncRNA that regulates astrocyte function in Alzheimer's disease.
+    Authors: Schröder S; Fuchs U; Gisa V; et al.
+  - PMID 39005272 (2024) bioRxiv : the preprint server for biology
+    PRDM16-DT: A Brain and Astrocyte-Specific lncRNA Implicated in Alzheimer's Disease.
+    Authors: Schröder S; Fuchs U; Gisa V; et al.
+
+[19/45] REF_019: Irwin 2023 bioRxiv
+  Query: "Irwin"[All Fields] AND "NEAT1"[All Fields] AND "astrocyte"[All Fields] AND "Alzheimer"[All Fields]
+  Hits: 1 (top 1 retrieved)
+  - PMID 37205548 (2023) bioRxiv : the preprint server for biology
+    The lncRNA Neat1 is associated with astrocyte reactivity and memory deficits in a mouse model of Alz
+    Authors: Irwin AB; Martina V; Jago SCS; et al.
+
+[20/45] REF_020: Zhang 2022 Glia
+  Query: "AK018453"[All Fields] AND "EAE"[All Fields] AND "astrocyte"[All Fields]
+  Hits: 0 (top 0 retrieved)
+
+[21/45] REF_021: Engreitz 2016
+  Query: "Engreitz"[All Fields] AND "lncRNA"[All Fields] AND "local"[All Fields]
+  Hits: 1 (top 1 retrieved)
+  - PMID 27783602 (2016) Nature
+    Local regulation of gene expression by lncRNA promoters, transcription and splicing.
+    Authors: Engreitz JM; Haines JE; Perez EM; et al.
+
+[22/45] REF_022: Faghihi 2008
+  Query: "Faghihi"[All Fields] AND "antisense"[All Fields] AND "BACE1"[All Fields]
+  Hits: 3 (top 3 retrieved)
+  - PMID 21785702 (2011) International journal of Alzheimer's disease
+    Knockdown of BACE1-AS Nonprotein-Coding Transcript Modulates Beta-Amyloid-Related Hippocampal Neurog
+    Authors: Modarresi F; Faghihi MA; Patel NS; et al.
+  - PMID 20507594 (2010) Genome biology
+    Evidence for natural antisense transcript-mediated inhibition of microRNA function.
+    Authors: Faghihi MA; Zhang M; Huang J; et al.
+  - PMID 18587408 (2008) Nature medicine
+    Expression of a noncoding RNA is elevated in Alzheimer's disease and drives rapid feed-forward regul
+    Authors: Faghihi MA; Modarresi F; Khalil AM; et al.
+
+[23/45] REF_023: Ng 2013 EMBO J
+  Query: "Ng"[All Fields] AND "RMST"[All Fields] AND "midbrain"[All Fields] AND 2013[Date - Publication]
+  Hits: 0 (top 0 retrieved)
+
+[24/45] REF_024: Levey 2021 Nat Neurosci
+  Query: "Levey"[All Fields] AND "depression"[All Fields] AND "GWAS"[All Fields] AND 2021[Date - Publication]
+  Hits: 3 (top 3 retrieved)
+  - PMID 34861974 (2022) Biological psychiatry
+    Dissecting the Shared Genetic Architecture of Suicide Attempt, Psychiatric Disorders, and Known Risk
+    Authors: Mullins N; Kang J; Campos AI; et al.
+  - PMID 34045744 (2021) Nature neuroscience
+    Bi-ancestral depression GWAS in the Million Veteran Program and meta-analysis in >1.2 million indivi
+    Authors: Levey DF; Stein MB; Wendt FR; et al.
+  - PMID 33846625 (2021) Nature neuroscience
+    Brain proteome-wide association study implicates novel proteins in depression pathogenesis.
+    Authors: Wingo TS; Liu Y; Gerasimov ES; et al.
+
+[25/45] REF_025: Anderson 2016 Nature
+  Query: "Anderson"[All Fields] AND "STAT3"[All Fields] AND "astrocyte"[All Fields] AND 2016[Date - Publication]
+  Hits: 0 (top 0 retrieved)
+
+[26/45] REF_026: Britsch 2001
+  Query: "Britsch"[All Fields] AND "Sox10"[All Fields] AND 2001[Date - Publication]
+  Hits: 1 (top 1 retrieved)
+  - PMID 11156606 (2001) Genes & development
+    The transcription factor Sox10 is a key regulator of peripheral glial development.
+    Authors: Britsch S; Goerich DE; Riethmacher D; et al.
+
+[27/45] REF_027: Stolt 2002
+  Query: "Stolt"[All Fields] AND "Sox10"[All Fields] AND 2002[Date - Publication]
+  Hits: 1 (top 1 retrieved)
+  - PMID 11799060 (2002) Genes & development
+    Terminal differentiation of myelin-forming oligodendrocytes depends on the transcription factor Sox1
+    Authors: Stolt CC; Rehberg S; Ader M; et al.
+
+[28/45] REF_028: Wolf 2018 Scanpy
+  Query: "Wolf"[All Fields] AND "scanpy"[All Fields] AND 2018[Date - Publication]
+  Hits: 1 (top 1 retrieved)
+  - PMID 29409532 (2018) Genome biology
+    SCANPY: large-scale single-cell gene expression data analysis.
+    Authors: Wolf FA; Angerer P; Theis FJ
+
+[29/45] REF_029: Virshup 2024 anndata
+  Query: "Virshup"[All Fields] AND "anndata"[All Fields]
+  Hits: 0 (top 0 retrieved)
+
+[30/45] REF_030: Lorenz 2011 ViennaRNA
+  Query: "Lorenz"[All Fields] AND "ViennaRNA"[All Fields] AND 2011[Date - Publication]
+  Hits: 1 (top 1 retrieved)
+  - PMID 22115189 (2011) Algorithms for molecular biology : AMB
+    ViennaRNA Package 2.0.
+    Authors: Lorenz R; Bernhart SH; Höner Zu Siederdissen C; et al.
+
+[31/45] REF_031: Love 2014 DESeq2
+  Query: "Love"[All Fields] AND "DESeq2"[All Fields] AND 2014[Date - Publication]
+  Hits: 1 (top 1 retrieved)
+  - PMID 25516281 (2014) Genome biology
+    Moderated estimation of fold change and dispersion for RNA-seq data with DESeq2.
+    Authors: Love MI; Huber W; Anders S
+
+[32/45] REF_032: Muzellec 2023 pyDESeq2
+  Query: "Muzellec"[All Fields] AND "pyDESeq2"[All Fields]
+  Hits: 1 (top 1 retrieved)
+  - PMID 37669147 (2023) Bioinformatics (Oxford, England)
+    PyDESeq2: a python package for bulk RNA-seq differential expression analysis.
+    Authors: Muzellec B; Teleńczuk M; Cabeli V; et al.
+
+[33/45] REF_033: Pedregosa 2011 scikit-learn
+  Query: "Pedregosa"[All Fields] AND "scikit-learn"[All Fields] AND 2011[Date - Publication]
+  Hits: 0 (top 0 retrieved)
+
+[34/45] REF_034: Yates 2020 Ensembl
+  Query: "Yates"[All Fields] AND "Ensembl"[All Fields] AND 2020[Date - Publication]
+  Hits: 2 (top 2 retrieved)
+  - PMID 31691826 (2020) Nucleic acids research
+    Ensembl 2020.
+    Authors: Yates AD; Achuthan P; Akanni W; et al.
+  - PMID 31598706 (2020) Nucleic acids research
+    Ensembl Genomes 2020-enabling non-vertebrate genomic research.
+    Authors: Howe KL; Contreras-Moreira B; De Silva N; et al.
+
+[35/45] REF_035: Raudvere 2019 g:Profiler
+  Query: "Raudvere"[All Fields] AND "g:Profiler"[All Fields] AND 2019[Date - Publication]
+  Hits: 0 (top 0 retrieved)
+
+[36/45] REF_036: Megill 2021 CELLxGENE
+  Query: "Megill"[All Fields] AND "cellxgene"[All Fields]
+  Hits: 1 (top 1 retrieved)
+  - PMID 39607691 (2025) Nucleic acids research
+    CZ CELLxGENE Discover: a single-cell data platform for scalable exploration, analysis and modeling o
+    Authors: CZI Cell Science Program; Abdulla S; Aevermann B; et al.
+
+[37/45] REF_037: Paszke 2019 PyTorch
+  Query: "Paszke"[All Fields] AND "PyTorch"[All Fields]
+  Hits: 1 (top 1 retrieved)
+  - PMID 30850846 (2019) Bioinformatics (Oxford, England)
+    Dr.VAE: improving drug response prediction via modeling of drug perturbation effects.
+    Authors: Rampášek L; Hidru D; Smirnov P; et al.
+
+[38/45] REF_038: Chen 2024 RNA-FM Nat Methods
+  Query: "RNA-FM"[All Fields] AND (RNA foundation model)
+  Hits: 5 (top 5 retrieved)
+  - PMID 41817976 (2026) Journal of chemical information and modeling
+    NCRDLLM: Predicting ncRNA-Drug Response Associations via Multimodal Feature Fusion and Large Languag
+    Authors: Zhang Z; Zhang Y
+  - PMID 40693567 (2025) Journal of chemical information and modeling
+    m5U-HybridNet: Integrating an RNA Foundation Model with CNN Features for Accurate Prediction of 5-Me
+    Authors: Li X; Luo Z; Lv J; et al.
+  - PMID 40601389 (2025) Journal of chemical information and modeling
+    Predicting RNA Structure Utilizing Attention from Pretrained Language Models.
+    Authors: Papazoglou I; Chatzigoulas A; Tsekenis G; et al.
+
+[39/45] REF_039: Mosbach 2021 fine-tuning instability
+  Query: "Mosbach"[All Fields] AND "fine-tuning"[All Fields] AND "BERT"[All Fields] AND "instability"[All Fields]
+  Hits: 0 (top 0 retrieved)
+
+[40/45] REF_040: Patel 2024 lncRNA AI
+  Query: "Patel"[All Fields] AND "lncRNA"[All Fields] AND (explainable AI)
+  Hits: 1 (top 1 retrieved)
+  - PMID 41884707 (2026) Frontiers in bioinformatics
+    An explainable-AI framework reveals novel lncRNAs specific for breast cancer subtypes.
+    Authors: Patel JC; Veerappa A; Guda C
+
+[41/45] REF_041: Zhou 2024 LncADeep
+  Query: "LncADeep"[All Fields] AND "Zhou"[All Fields]
+  Hits: 3 (top 3 retrieved)
+  - PMID 41923359 (2026) Bioinformatics (Oxford, England)
+    A novel deep learning-driven framework for improving lncRNA comprehensive annotation with LncADeep 2
+    Authors: Zhou Y; Hou J; Xie H; et al.
+  - PMID 39095710 (2024) BMC genomics
+    PLEKv2: predicting lncRNAs and mRNAs based on intrinsic sequence features and the coding-net model.
+    Authors: Li A; Zhou H; Xiong S; et al.
+  - PMID 29850816 (2018) Bioinformatics (Oxford, England)
+    LncADeep: an ab initio lncRNA identification and functional annotation tool based on deep learning.
+    Authors: Yang C; Yang L; Zhou M; et al.
+
+[42/45] REF_042: Herzog 2017 SLAM-seq
+  Query: "Herzog"[All Fields] AND "SLAM-seq"[All Fields] AND 2017[Date - Publication]
+  Hits: 1 (top 1 retrieved)
+  - PMID 28945705 (2017) Nature methods
+    Thiol-linked alkylation of RNA to assess expression dynamics.
+    Authors: Herzog VA; Reichholf B; Neumann T; et al.
+
+[43/45] REF_043: Schwalb 2016 TT-seq
+  Query: "Schwalb"[All Fields] AND "TT-seq"[All Fields] AND 2016[Date - Publication]
+  Hits: 1 (top 1 retrieved)
+  - PMID 27257258 (2016) Science (New York, N.Y.)
+    TT-seq maps the human transient transcriptome.
+    Authors: Schwalb B; Michel M; Zacher B; et al.
+
+[44/45] REF_044: Sharova 2009 mRNA half-life
+  Query: "Sharova"[All Fields] AND "mRNA"[All Fields] AND "half-life"[All Fields] AND 2009[Date - Publication]
+  Hits: 1 (top 1 retrieved)
+  - PMID 19001483 (2009) DNA research : an international journal for rapid 
+    Database for mRNA half-life of 19 977 genes obtained by DNA microarray analysis of pluripotent and d
+    Authors: Sharova LV; Sharov AA; Nedorezov T; et al.
+
+[45/45] REF_045: Yang 2003 mRNA half-life
+  Query: "Yang"[All Fields] AND (mRNA decay) AND 2003[Date - Publication]
+  Hits: 22 (top 5 retrieved)
+  - PMID 18968886 (2003) Talanta
+    Fluorimetric determination of nucleic acid using the enhancement of terbium-gadolinium-nucleic acid-
+    Authors: Li L; Yang J; Wu X; et al.
+  - PMID 14745597 (2004) Archives of virology
+    Translation enhancer in the 3'-untranslated region of rotavirus gene 6 mRNA promotes expression of t
+    Authors: Yang AD; Barro M; Gorziglia MI; et al.
+  - PMID 14673498 (2003) Sheng wu hua xue yu sheng wu wu li xue bao Acta bi
+    [Effects of oleate on ATP binding cassette transporter A1 expression and cholesterol efflux in THP-1
+    Authors: Tang CK; Yang JH; Yi GH; et al.
+
+Results saved: results/M1/references_verified.json
+Found candidates: 33/45
+Not found: 12

@@ -1,0 +1,425 @@
+[
+  {
+    "id": "REF_003",
+    "key": "Escartin 2021 Nat Neurosci",
+    "queries": [
+      "Escartin reactive astrocyte nomenclature 2021",
+      "Escartin reactive astrocyte definitions Nature Neuroscience"
+    ],
+    "candidates": [
+      {
+        "pmid": "33589835",
+        "title": "Reactive astrocyte nomenclature, definitions, and future directions.",
+        "authors": "Escartin C; Galea E; Lakatos A; et al.",
+        "journal": "Nature neuroscience",
+        "year": "2021",
+        "doi": "10.1038/s41593-020-00783-4",
+        "query": "Escartin reactive astrocyte nomenclature 2021"
+      },
+      {
+        "pmid": "33589835",
+        "title": "Reactive astrocyte nomenclature, definitions, and future directions.",
+        "authors": "Escartin C; Galea E; Lakatos A; et al.",
+        "journal": "Nature neuroscience",
+        "year": "2021",
+        "doi": "10.1038/s41593-020-00783-4",
+        "query": "Escartin reactive astrocyte definitions Nature Neuroscience"
+      }
+    ]
+  },
+  {
+    "id": "REF_007",
+    "key": "Schirmer 2019 Nature",
+    "queries": [
+      "Schirmer Neuronal vulnerability multilineage multiple sclerosis",
+      "Schirmer Rowitch multiple sclerosis Nature"
+    ],
+    "candidates": [
+      {
+        "pmid": "31316211",
+        "title": "Neuronal vulnerability and multilineage diversity in multiple sclerosis.",
+        "authors": "Schirmer L; Velmeshev D; Holmqvist S; et al.",
+        "journal": "Nature",
+        "year": "2019",
+        "doi": "10.1038/s41586-019-1404-z",
+        "query": "Schirmer Neuronal vulnerability multilineage multiple sclerosis"
+      },
+      {
+        "pmid": "41922773",
+        "title": "DNA damage burden causes selective CUX2 neuron loss in neuroinflammation.",
+        "authors": "Morcom L; Xia W; Xu Z; et al.",
+        "journal": "Nature",
+        "year": "2026",
+        "doi": "10.1038/s41586-026-10310-3",
+        "query": "Schirmer Rowitch multiple sclerosis Nature"
+      },
+      {
+        "pmid": "31316211",
+        "title": "Neuronal vulnerability and multilineage diversity in multiple sclerosis.",
+        "authors": "Schirmer L; Velmeshev D; Holmqvist S; et al.",
+        "journal": "Nature",
+        "year": "2019",
+        "doi": "10.1038/s41586-019-1404-z",
+        "query": "Schirmer Rowitch multiple sclerosis Nature"
+      },
+      {
+        "pmid": "28099414",
+        "title": "Neurotoxic reactive astrocytes are induced by activated microglia.",
+        "authors": "Liddelow SA; Guttenplan KA; Clarke LE; et al.",
+        "journal": "Nature",
+        "year": "2017",
+        "doi": "10.1038/nature21029",
+        "query": "Schirmer Rowitch multiple sclerosis Nature"
+      }
+    ]
+  },
+  {
+    "id": "REF_012",
+    "key": "Maitra 2023",
+    "queries": [
+      "Maitra major depressive disorder cell-type 2023",
+      "Maitra Nagy depression prefrontal cortex"
+    ],
+    "candidates": [
+      {
+        "pmid": "37217515",
+        "title": "Cell type specific transcriptomic differences in depression show similar patterns between males and females but implicat",
+        "authors": "Maitra M; Mitsuhashi H; Rahimian R; et al.",
+        "journal": "Nature communications",
+        "year": "2023",
+        "doi": "10.1038/s41467-023-38530-5",
+        "query": "Maitra major depressive disorder cell-type 2023"
+      },
+      {
+        "pmid": "40764843",
+        "title": "Single-nucleus chromatin accessibility profiling identifies cell types and functional variants contributing to major dep",
+        "authors": "Chawla A; Cakmakci D; Fiori LM; et al.",
+        "journal": "Nature genetics",
+        "year": "2025",
+        "doi": "10.1038/s41588-025-02249-4",
+        "query": "Maitra Nagy depression prefrontal cortex"
+      },
+      {
+        "pmid": "37217515",
+        "title": "Cell type specific transcriptomic differences in depression show similar patterns between males and females but implicat",
+        "authors": "Maitra M; Mitsuhashi H; Rahimian R; et al.",
+        "journal": "Nature communications",
+        "year": "2023",
+        "doi": "10.1038/s41467-023-38530-5",
+        "query": "Maitra Nagy depression prefrontal cortex"
+      },
+      {
+        "pmid": "32341540",
+        "title": "Single-nucleus transcriptomics of the prefrontal cortex in major depressive disorder implicates oligodendrocyte precurso",
+        "authors": "Nagy C; Maitra M; Tanti A; et al.",
+        "journal": "Nature neuroscience",
+        "year": "2020",
+        "doi": "10.1038/s41593-020-0621-y",
+        "query": "Maitra Nagy depression prefrontal cortex"
+      }
+    ]
+  },
+  {
+    "id": "REF_014",
+    "key": "Gittings 2023 Acta Neuropathol",
+    "queries": [
+      "Gittings C9orf72 frontotemporal dementia ALS",
+      "Gittings Acta Neuropathol cortical samples"
+    ],
+    "candidates": [
+      {
+        "pmid": "37847372",
+        "title": "Roadmap for C9ORF72 in Frontotemporal Dementia and Amyotrophic Lateral Sclerosis: Report on the C9ORF72 FTD/ALS Summit.",
+        "authors": "Sattler R; Traynor BJ; Robertson J; et al.",
+        "journal": "Neurology and therapy",
+        "year": "2023",
+        "doi": "10.1007/s40120-023-00548-8",
+        "query": "Gittings C9orf72 frontotemporal dementia ALS"
+      },
+      {
+        "pmid": "37466726",
+        "title": "Cryptic exon detection and transcriptomic changes revealed in single-nuclei RNA sequencing of C9ORF72 patients spanning ",
+        "authors": "Gittings LM; Alsop EB; Antone J; et al.",
+        "journal": "Acta neuropathologica",
+        "year": "2023",
+        "doi": "10.1007/s00401-023-02599-5",
+        "query": "Gittings C9orf72 frontotemporal dementia ALS"
+      },
+      {
+        "pmid": "37346371",
+        "title": "Moderate intrinsic phenotypic alterations in C9orf72 ALS/FTD iPSC-microglia despite the presence of C9orf72 pathological",
+        "authors": "Lorenzini I; Alsop E; Levy J; et al.",
+        "journal": "Frontiers in cellular neuroscience",
+        "year": "2023",
+        "doi": "10.3389/fncel.2023.1179796",
+        "query": "Gittings C9orf72 frontotemporal dementia ALS"
+      },
+      {
+        "pmid": "31832771",
+        "title": "Symmetric dimethylation of poly-GR correlates with disease duration in C9orf72 FTLD and ALS and reduces poly-GR phase se",
+        "authors": "Gittings LM; Boeynaems S; Lightwood D; et al.",
+        "journal": "Acta neuropathologica",
+        "year": "2020",
+        "doi": "10.1007/s00401-019-02104-x",
+        "query": "Gittings C9orf72 frontotemporal dementia ALS"
+      },
+      {
+        "pmid": "30604225",
+        "title": "C9orf72 arginine-rich dipeptide proteins interact with ribosomal proteins in vivo to induce a toxic translational arrest",
+        "authors": "Moens TG; Niccoli T; Wilson KM; et al.",
+        "journal": "Acta neuropathologica",
+        "year": "2019",
+        "doi": "10.1007/s00401-018-1946-4",
+        "query": "Gittings C9orf72 frontotemporal dementia ALS"
+      }
+    ]
+  },
+  {
+    "id": "REF_016",
+    "key": "Chen 2017 Annu Rev Genet",
+    "queries": [
+      "Chen long noncoding RNA Annual Review Genetics 2017",
+      "long non-coding RNA function review 2017"
+    ],
+    "candidates": [
+      {
+        "pmid": "41843189",
+        "title": "Unleashing lncRNA THOR: roles in cancer progression and clinical outlook.",
+        "authors": "Chong ZX",
+        "journal": "Molecular genetics and genomics : MGG",
+        "year": "2026",
+        "doi": "10.1007/s00438-026-02387-2",
+        "query": "long non-coding RNA function review 2017"
+      },
+      {
+        "pmid": "41744616",
+        "title": "The Oncogenic Role of Long Non-Coding RNA NEAT1 in Head and Neck Squamous Cell Carcinoma: From Molecular Mechanisms to C",
+        "authors": "Shi Y; Chen B; Bai G",
+        "journal": "Biology",
+        "year": "2026",
+        "doi": "10.3390/biology15040307",
+        "query": "long non-coding RNA function review 2017"
+      },
+      {
+        "pmid": "41242758",
+        "title": "Integration of epigenetics into ecotoxicology: insights and fundamental research needs.",
+        "authors": "Pinto A; Asselman J; Pereira P; et al.",
+        "journal": "Biological reviews of the Cambridge Philosophical Society",
+        "year": "2026",
+        "doi": "10.1111/brv.70105",
+        "query": "long non-coding RNA function review 2017"
+      },
+      {
+        "pmid": "40278506",
+        "title": "The Role of Long Non-Coding RNAs in Human Endoderm Differentiation.",
+        "authors": "Ribeiro AL; Dallagiovanna B",
+        "journal": "Non-coding RNA",
+        "year": "2025",
+        "doi": "10.3390/ncrna11020029",
+        "query": "long non-coding RNA function review 2017"
+      },
+      {
+        "pmid": "40025620",
+        "title": "Unraveling the role of lncRNAs and their associated nearby coding genes in the pathogenesis of systemic lupus erythemato",
+        "authors": "Liu T; Yang M; Feng X; et al.",
+        "journal": "Arthritis research & therapy",
+        "year": "2025",
+        "doi": "10.1186/s13075-025-03510-1",
+        "query": "long non-coding RNA function review 2017"
+      }
+    ]
+  },
+  {
+    "id": "REF_020",
+    "key": "Zhang 2022 Glia",
+    "queries": [
+      "Zhang AK018453 EAE",
+      "lncRNA AK018453 IL-17 astrocyte EAE",
+      "lncRNA TRAP1 IL-17 astrocyte EAE"
+    ],
+    "candidates": [
+      {
+        "pmid": "35778934",
+        "title": "The LncRNA AK018453 regulates TRAP1/Smad signaling in IL-17-activated astrocytes: A potential role in EAE pathogenesis.",
+        "authors": "Zhang Q; Yang Y; Chen Y; et al.",
+        "journal": "Glia",
+        "year": "2022",
+        "doi": "10.1002/glia.24239",
+        "query": "Zhang AK018453 EAE"
+      },
+      {
+        "pmid": "35778934",
+        "title": "The LncRNA AK018453 regulates TRAP1/Smad signaling in IL-17-activated astrocytes: A potential role in EAE pathogenesis.",
+        "authors": "Zhang Q; Yang Y; Chen Y; et al.",
+        "journal": "Glia",
+        "year": "2022",
+        "doi": "10.1002/glia.24239",
+        "query": "lncRNA AK018453 IL-17 astrocyte EAE"
+      },
+      {
+        "pmid": "35778934",
+        "title": "The LncRNA AK018453 regulates TRAP1/Smad signaling in IL-17-activated astrocytes: A potential role in EAE pathogenesis.",
+        "authors": "Zhang Q; Yang Y; Chen Y; et al.",
+        "journal": "Glia",
+        "year": "2022",
+        "doi": "10.1002/glia.24239",
+        "query": "lncRNA TRAP1 IL-17 astrocyte EAE"
+      }
+    ]
+  },
+  {
+    "id": "REF_023",
+    "key": "Ng 2013 EMBO J",
+    "queries": [
+      "Ng RMST midbrain dopaminergic differentiation 2013",
+      "RMST nuclear long noncoding RNA stanchino EMBO"
+    ],
+    "candidates": []
+  },
+  {
+    "id": "REF_025",
+    "key": "Anderson 2016 Nature",
+    "queries": [
+      "Anderson astrocyte spinal cord regeneration STAT3 2016",
+      "Anderson Sofroniew astrocyte glial scar Nature 2016"
+    ],
+    "candidates": []
+  },
+  {
+    "id": "REF_029",
+    "key": "Virshup 2024 anndata",
+    "queries": [
+      "Virshup anndata data matrix annotated",
+      "anndata Python data structure single-cell"
+    ],
+    "candidates": [
+      {
+        "pmid": "40862245",
+        "title": "PRISM: a Python package for interactive and integrated analysis of multiplexed tissue microarrays.",
+        "authors": "Tubelleza R; Kilgallon A; Tan CW; et al.",
+        "journal": "NAR genomics and bioinformatics",
+        "year": "2025",
+        "doi": "10.1093/nargab/lqaf114",
+        "query": "anndata Python data structure single-cell"
+      },
+      {
+        "pmid": "40822437",
+        "title": "SCUBA implements a storage format-agnostic API for single-cell data access in R.",
+        "authors": "Showers WM; Desai J; Engel KL; et al.",
+        "journal": "F1000Research",
+        "year": "2024",
+        "doi": "10.12688/f1000research.154675.2",
+        "query": "anndata Python data structure single-cell"
+      },
+      {
+        "pmid": "37645732",
+        "title": "Voyager: exploratory single-cell genomics data analysis with geospatial statistics.",
+        "authors": "Moses L; Einarsson PH; Jackson K; et al.",
+        "journal": "bioRxiv : the preprint server for biology",
+        "year": "2023",
+        "doi": "10.1101/2023.07.20.549945",
+        "query": "anndata Python data structure single-cell"
+      }
+    ]
+  },
+  {
+    "id": "REF_033",
+    "key": "Pedregosa 2011 scikit-learn",
+    "queries": [
+      "Pedregosa scikit-learn Machine Learning Python"
+    ],
+    "candidates": [
+      {
+        "pmid": "24600388",
+        "title": "Machine learning for neuroimaging with scikit-learn.",
+        "authors": "Abraham A; Pedregosa F; Eickenberg M; et al.",
+        "journal": "Frontiers in neuroinformatics",
+        "year": "2014",
+        "doi": "10.3389/fninf.2014.00014",
+        "query": "Pedregosa scikit-learn Machine Learning Python"
+      }
+    ]
+  },
+  {
+    "id": "REF_035",
+    "key": "Raudvere 2019 g:Profiler",
+    "queries": [
+      "Raudvere gProfiler functional enrichment 2019",
+      "g:Profiler 2019 Nucleic Acids Research"
+    ],
+    "candidates": [
+      {
+        "pmid": "31066453",
+        "title": "g:Profiler: a web server for functional enrichment analysis and conversions of gene lists (2019 update).",
+        "authors": "Raudvere U; Kolberg L; Kuzmin I; et al.",
+        "journal": "Nucleic acids research",
+        "year": "2019",
+        "doi": "10.1093/nar/gkz369",
+        "query": "Raudvere gProfiler functional enrichment 2019"
+      }
+    ]
+  },
+  {
+    "id": "REF_037",
+    "key": "Paszke 2019 PyTorch",
+    "queries": [
+      "Paszke PyTorch imperative high-performance"
+    ],
+    "candidates": []
+  },
+  {
+    "id": "REF_038",
+    "key": "Chen 2024 RNA-FM",
+    "queries": [
+      "RNA-FM RNA foundation model interpretable",
+      "Chen RNA-FM ml4bio Nature Methods",
+      "Chen RhoFold RNA structure prediction language model"
+    ],
+    "candidates": [
+      {
+        "pmid": "39703563",
+        "title": "An interpretable RNA foundation model for exploring functional RNA motifs in plants.",
+        "authors": "Yu H; Yang H; Sun W; et al.",
+        "journal": "Nature machine intelligence",
+        "year": "2024",
+        "doi": "10.1038/s42256-024-00946-z",
+        "query": "RNA-FM RNA foundation model interpretable"
+      },
+      {
+        "pmid": "37941140",
+        "title": "Multiple sequence alignment-based RNA language model and its application to structural inference.",
+        "authors": "Zhang Y; Lang M; Jiang J; et al.",
+        "journal": "Nucleic acids research",
+        "year": "2024",
+        "doi": "10.1093/nar/gkad1031",
+        "query": "RNA-FM RNA foundation model interpretable"
+      },
+      {
+        "pmid": "39572716",
+        "title": "Accurate RNA 3D structure prediction using a language model-based deep learning approach.",
+        "authors": "Shen T; Hu Z; Sun S; et al.",
+        "journal": "Nature methods",
+        "year": "2024",
+        "doi": "10.1038/s41592-024-02487-0",
+        "query": "Chen RhoFold RNA structure prediction language model"
+      }
+    ]
+  },
+  {
+    "id": "REF_039",
+    "key": "Mosbach 2021 fine-tuning",
+    "queries": [
+      "Mosbach BERT pretrained fine-tuning instabilities"
+    ],
+    "candidates": []
+  },
+  {
+    "id": "REF_045",
+    "key": "Yang 2003 mRNA half-life",
+    "queries": [
+      "Yang Lewis Lockhart mRNA half-life human cells 2003",
+      "Yang Hammond mRNA decay rates human 2003"
+    ],
+    "candidates": []
+  }
+]

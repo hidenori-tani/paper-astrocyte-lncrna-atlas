@@ -1,0 +1,1122 @@
+[
+  {
+    "id": "REF_001",
+    "key": "Liddelow 2017 Nature",
+    "topic": "reactive astrocyte A1/A2 neurodegeneration",
+    "search_terms": [
+      "Liddelow",
+      "reactive astrocyte",
+      "2017"
+    ],
+    "query": "\"Liddelow\"[All Fields] AND (reactive astrocyte) AND 2017[Date - Publication]",
+    "pubmed_total": 2,
+    "candidates": [
+      {
+        "pmid": "28636962",
+        "title": "Reactive Astrocytes: Production, Function, and Therapeutic Potential.",
+        "authors": "Liddelow SA; Barres BA",
+        "journal": "Immunity",
+        "year": "2017",
+        "doi": "10.1016/j.immuni.2017.06.006"
+      },
+      {
+        "pmid": "28099414",
+        "title": "Neurotoxic reactive astrocytes are induced by activated microglia.",
+        "authors": "Liddelow SA; Guttenplan KA; Clarke LE; et al.",
+        "journal": "Nature",
+        "year": "2017",
+        "doi": "10.1038/nature21029"
+      }
+    ],
+    "verification_status": "PENDING_MANUAL_JUDGMENT"
+  },
+  {
+    "id": "REF_002",
+    "key": "Khakh Sofroniew 2015 Nat Neurosci",
+    "topic": "astrocyte biology",
+    "search_terms": [
+      "Khakh Sofroniew",
+      "astrocyte",
+      "2015"
+    ],
+    "query": "(Khakh Sofroniew) AND \"astrocyte\"[All Fields] AND 2015[Date - Publication]",
+    "pubmed_total": 1,
+    "candidates": [
+      {
+        "pmid": "26108722",
+        "title": "Diversity of astrocyte functions and phenotypes in neural circuits.",
+        "authors": "Khakh BS; Sofroniew MV",
+        "journal": "Nature neuroscience",
+        "year": "2015",
+        "doi": "10.1038/nn.4043"
+      }
+    ],
+    "verification_status": "PENDING_MANUAL_JUDGMENT"
+  },
+  {
+    "id": "REF_003",
+    "key": "Escartin 2021 Nat Neurosci",
+    "topic": "reactive astrocyte consensus nomenclature",
+    "search_terms": [
+      "Escartin",
+      "reactive astrocyte",
+      "consensus",
+      "2021"
+    ],
+    "query": "\"Escartin\"[All Fields] AND (reactive astrocyte) AND \"consensus\"[All Fields] AND 2021[Date - Publication]",
+    "pubmed_total": 0,
+    "candidates": [],
+    "verification_status": "NOT_FOUND"
+  },
+  {
+    "id": "REF_004",
+    "key": "Sofroniew 2009",
+    "topic": "reactive astrogliosis",
+    "search_terms": [
+      "Sofroniew",
+      "reactive astrogliosis",
+      "2009"
+    ],
+    "query": "\"Sofroniew\"[All Fields] AND (reactive astrogliosis) AND 2009[Date - Publication]",
+    "pubmed_total": 2,
+    "candidates": [
+      {
+        "pmid": "20012068",
+        "title": "Astrocytes: biology and pathology.",
+        "authors": "Sofroniew MV; Vinters HV",
+        "journal": "Acta neuropathologica",
+        "year": "2010",
+        "doi": "10.1007/s00401-009-0619-8"
+      },
+      {
+        "pmid": "19782411",
+        "title": "Molecular dissection of reactive astrogliosis and glial scar formation.",
+        "authors": "Sofroniew MV",
+        "journal": "Trends in neurosciences",
+        "year": "2009",
+        "doi": "10.1016/j.tins.2009.08.002"
+      }
+    ],
+    "verification_status": "PENDING_MANUAL_JUDGMENT"
+  },
+  {
+    "id": "REF_005",
+    "key": "Mathys 2019 Nature",
+    "topic": "AD single-cell transcriptomics",
+    "search_terms": [
+      "Mathys",
+      "Alzheimer",
+      "single-cell",
+      "2019"
+    ],
+    "query": "\"Mathys\"[All Fields] AND \"Alzheimer\"[All Fields] AND \"single-cell\"[All Fields] AND 2019[Date - Publication]",
+    "pubmed_total": 3,
+    "candidates": [
+      {
+        "pmid": "31216459",
+        "title": "An 80,000-Piece Puzzle of Alzheimer's Disease.",
+        "authors": "Iram T; Keller A; Wyss-Coray T",
+        "journal": "Immunity",
+        "year": "2019",
+        "doi": "10.1016/j.immuni.2019.05.016"
+      },
+      {
+        "pmid": "31209304",
+        "title": "Author Correction: Single-cell transcriptomic analysis of Alzheimer's disease.",
+        "authors": "Mathys H; Davila-Velderrain J; Peng Z; et al.",
+        "journal": "Nature",
+        "year": "2019",
+        "doi": "10.1038/s41586-019-1329-6"
+      },
+      {
+        "pmid": "31042697",
+        "title": "Single-cell transcriptomic analysis of Alzheimer's disease.",
+        "authors": "Mathys H; Davila-Velderrain J; Peng Z; et al.",
+        "journal": "Nature",
+        "year": "2019",
+        "doi": "10.1038/s41586-019-1195-2"
+      }
+    ],
+    "verification_status": "PENDING_MANUAL_JUDGMENT"
+  },
+  {
+    "id": "REF_006",
+    "key": "Mathys 2023 Cell",
+    "topic": "AD single-cell atlas updated",
+    "search_terms": [
+      "Mathys",
+      "Alzheimer",
+      "atlas",
+      "2023"
+    ],
+    "query": "\"Mathys\"[All Fields] AND \"Alzheimer\"[All Fields] AND \"atlas\"[All Fields] AND 2023[Date - Publication]",
+    "pubmed_total": 1,
+    "candidates": [
+      {
+        "pmid": "37774677",
+        "title": "Single-cell atlas reveals correlates of high cognitive function, dementia, and resilience to Alzheimer's disease pathology.",
+        "authors": "Mathys H; Peng Z; Boix CA; et al.",
+        "journal": "Cell",
+        "year": "2023",
+        "doi": "10.1016/j.cell.2023.08.039"
+      }
+    ],
+    "verification_status": "PENDING_MANUAL_JUDGMENT"
+  },
+  {
+    "id": "REF_007",
+    "key": "Schirmer 2019 Nature",
+    "topic": "MS scRNA-seq",
+    "search_terms": [
+      "Schirmer",
+      "multiple sclerosis",
+      "single-cell",
+      "2019"
+    ],
+    "query": "\"Schirmer\"[All Fields] AND (multiple sclerosis) AND \"single-cell\"[All Fields] AND 2019[Date - Publication]",
+    "pubmed_total": 0,
+    "candidates": [],
+    "verification_status": "NOT_FOUND"
+  },
+  {
+    "id": "REF_008",
+    "key": "Nagy 2020 Nat Neurosci",
+    "topic": "MDD scRNA-seq",
+    "search_terms": [
+      "Nagy",
+      "depressive",
+      "single-nucleus",
+      "2020"
+    ],
+    "query": "\"Nagy\"[All Fields] AND \"depressive\"[All Fields] AND \"single-nucleus\"[All Fields] AND 2020[Date - Publication]",
+    "pubmed_total": 1,
+    "candidates": [
+      {
+        "pmid": "32341540",
+        "title": "Single-nucleus transcriptomics of the prefrontal cortex in major depressive disorder implicates oligodendrocyte precursor cells and excitatory neurons.",
+        "authors": "Nagy C; Maitra M; Tanti A; et al.",
+        "journal": "Nature neuroscience",
+        "year": "2020",
+        "doi": "10.1038/s41593-020-0621-y"
+      }
+    ],
+    "verification_status": "PENDING_MANUAL_JUDGMENT"
+  },
+  {
+    "id": "REF_009",
+    "key": "Habib 2020 Nat Neurosci",
+    "topic": "DAA disease-associated astrocyte",
+    "search_terms": [
+      "Habib",
+      "disease-associated astrocyte",
+      "2020"
+    ],
+    "query": "\"Habib\"[All Fields] AND (disease-associated astrocyte) AND 2020[Date - Publication]",
+    "pubmed_total": 1,
+    "candidates": [
+      {
+        "pmid": "32341542",
+        "title": "Disease-associated astrocytes in Alzheimer's disease and aging.",
+        "authors": "Habib N; McCabe C; Medina S; et al.",
+        "journal": "Nature neuroscience",
+        "year": "2020",
+        "doi": "10.1038/s41593-020-0624-8"
+      }
+    ],
+    "verification_status": "PENDING_MANUAL_JUDGMENT"
+  },
+  {
+    "id": "REF_010",
+    "key": "Sadick 2022 Neuron",
+    "topic": "AD astrocyte single-cell",
+    "search_terms": [
+      "Sadick",
+      "astrocyte",
+      "Alzheimer",
+      "2022"
+    ],
+    "query": "\"Sadick\"[All Fields] AND \"astrocyte\"[All Fields] AND \"Alzheimer\"[All Fields] AND 2022[Date - Publication]",
+    "pubmed_total": 1,
+    "candidates": [
+      {
+        "pmid": "35381189",
+        "title": "Astrocytes and oligodendrocytes undergo subtype-specific transcriptional changes in Alzheimer's disease.",
+        "authors": "Sadick JS; O'Dea MR; Hasel P; et al.",
+        "journal": "Neuron",
+        "year": "2022",
+        "doi": "10.1016/j.neuron.2022.03.008"
+      }
+    ],
+    "verification_status": "PENDING_MANUAL_JUDGMENT"
+  },
+  {
+    "id": "REF_011",
+    "key": "Limone 2024",
+    "topic": "ALS single-cell motor cortex",
+    "search_terms": [
+      "Limone",
+      "amyotrophic lateral sclerosis",
+      "single-cell"
+    ],
+    "query": "\"Limone\"[All Fields] AND (amyotrophic lateral sclerosis) AND \"single-cell\"[All Fields]",
+    "pubmed_total": 2,
+    "candidates": [
+      {
+        "pmid": "38907103",
+        "title": "Single-nucleus sequencing reveals enriched expression of genetic risk factors in extratelencephalic neurons sensitive to degeneration in ALS.",
+        "authors": "Limone F; Mordes DA; Couto A; et al.",
+        "journal": "Nature aging",
+        "year": "2024",
+        "doi": "10.1038/s43587-024-00640-0"
+      },
+      {
+        "pmid": "38295187",
+        "title": "Myeloid and lymphoid expression of C9orf72 regulates IL-17A signaling in mice.",
+        "authors": "Limone F; Couto A; Wang JY; et al.",
+        "journal": "Science translational medicine",
+        "year": "2024",
+        "doi": "10.1126/scitranslmed.adg7895"
+      }
+    ],
+    "verification_status": "PENDING_MANUAL_JUDGMENT"
+  },
+  {
+    "id": "REF_012",
+    "key": "Maitra 2023",
+    "topic": "MDD single-cell",
+    "search_terms": [
+      "Maitra",
+      "depressive",
+      "single-cell",
+      "2023"
+    ],
+    "query": "\"Maitra\"[All Fields] AND \"depressive\"[All Fields] AND \"single-cell\"[All Fields] AND 2023[Date - Publication]",
+    "pubmed_total": 0,
+    "candidates": [],
+    "verification_status": "NOT_FOUND"
+  },
+  {
+    "id": "REF_013",
+    "key": "Gabitto 2023",
+    "topic": "SEA-AD",
+    "search_terms": [
+      "Gabitto",
+      "Seattle Alzheimer",
+      "2023"
+    ],
+    "query": "\"Gabitto\"[All Fields] AND (Seattle Alzheimer) AND 2023[Date - Publication]",
+    "pubmed_total": 1,
+    "candidates": [
+      {
+        "pmid": "37292694",
+        "title": "Integrated multimodal cell atlas of Alzheimer's disease.",
+        "authors": "Gabitto MI; Travaglini KJ; Rachleff VM; et al.",
+        "journal": "Research square",
+        "year": "2023",
+        "doi": "10.21203/rs.3.rs-2921860/v1"
+      }
+    ],
+    "verification_status": "PENDING_MANUAL_JUDGMENT"
+  },
+  {
+    "id": "REF_014",
+    "key": "Gittings 2023 Acta Neuropathol",
+    "topic": "C9-ALS single-nucleus",
+    "search_terms": [
+      "Gittings",
+      "C9",
+      "ALS",
+      "2023"
+    ],
+    "query": "\"Gittings\"[All Fields] AND \"C9\"[All Fields] AND \"ALS\"[All Fields] AND 2023[Date - Publication]",
+    "pubmed_total": 0,
+    "candidates": [],
+    "verification_status": "NOT_FOUND"
+  },
+  {
+    "id": "REF_015",
+    "key": "Fagiani 2025",
+    "topic": "MS senescent glia",
+    "search_terms": [
+      "Fagiani",
+      "senescent",
+      "multiple sclerosis"
+    ],
+    "query": "\"Fagiani\"[All Fields] AND \"senescent\"[All Fields] AND (multiple sclerosis)",
+    "pubmed_total": 1,
+    "candidates": [
+      {
+        "pmid": "41006208",
+        "title": "Spatially-restricted inflammation-induced senescent-like glia in multiple sclerosis and patient-derived organoids.",
+        "authors": "Fagiani F; Pedrini E; Martire MS; et al.",
+        "journal": "Nature communications",
+        "year": "2025",
+        "doi": "10.1038/s41467-025-63371-9"
+      }
+    ],
+    "verification_status": "PENDING_MANUAL_JUDGMENT"
+  },
+  {
+    "id": "REF_016",
+    "key": "Chen 2017 Annu Rev Genet",
+    "topic": "lncRNA review",
+    "search_terms": [
+      "lncRNA",
+      "long non-coding RNA",
+      "review",
+      "Annual Review",
+      "2017"
+    ],
+    "query": "\"lncRNA\"[All Fields] AND (long non-coding RNA) AND \"review\"[All Fields] AND (Annual Review) AND 2017[Date - Publication]",
+    "pubmed_total": 0,
+    "candidates": [],
+    "verification_status": "NOT_FOUND"
+  },
+  {
+    "id": "REF_017",
+    "key": "Statello 2021 Nat Rev Mol Cell Biol",
+    "topic": "lncRNA molecular mechanism",
+    "search_terms": [
+      "Statello",
+      "long non-coding RNA",
+      "2021"
+    ],
+    "query": "\"Statello\"[All Fields] AND (long non-coding RNA) AND 2021[Date - Publication]",
+    "pubmed_total": 3,
+    "candidates": [
+      {
+        "pmid": "33674747",
+        "title": "LY6K-AS lncRNA is a lung adenocarcinoma prognostic biomarker and regulator of mitotic progression.",
+        "authors": "Ali MM; Di Marco M; Mahale S; et al.",
+        "journal": "Oncogene",
+        "year": "2021",
+        "doi": "10.1038/s41388-021-01696-7"
+      },
+      {
+        "pmid": "33353982",
+        "title": "Gene regulation by long non-coding RNAs and its biological functions.",
+        "authors": "Statello L; Guo CJ; Chen LL; et al.",
+        "journal": "Nature reviews. Molecular cell biology",
+        "year": "2021",
+        "doi": "10.1038/s41580-020-00315-9"
+      },
+      {
+        "pmid": "33326082",
+        "title": "In Vivo Administration of Therapeutic Antisense Oligonucleotides.",
+        "authors": "Statello L; Ali MM; Kanduri C",
+        "journal": "Methods in molecular biology (Clifton, N.J.)",
+        "year": "2021",
+        "doi": "10.1007/978-1-0716-1158-6_17"
+      }
+    ],
+    "verification_status": "PENDING_MANUAL_JUDGMENT"
+  },
+  {
+    "id": "REF_018",
+    "key": "Schröder 2024 Acta Neuropathol",
+    "topic": "PRDM16-DT astrocyte AD",
+    "search_terms": [
+      "Schröder PRDM16-DT",
+      "astrocyte"
+    ],
+    "query": "(Schröder PRDM16-DT) AND \"astrocyte\"[All Fields]",
+    "pubmed_total": 2,
+    "candidates": [
+      {
+        "pmid": "39207536",
+        "title": "PRDM16-DT is a novel lncRNA that regulates astrocyte function in Alzheimer's disease.",
+        "authors": "Schröder S; Fuchs U; Gisa V; et al.",
+        "journal": "Acta neuropathologica",
+        "year": "2024",
+        "doi": "10.1007/s00401-024-02787-x"
+      },
+      {
+        "pmid": "39005272",
+        "title": "PRDM16-DT: A Brain and Astrocyte-Specific lncRNA Implicated in Alzheimer's Disease.",
+        "authors": "Schröder S; Fuchs U; Gisa V; et al.",
+        "journal": "bioRxiv : the preprint server for biology",
+        "year": "2024",
+        "doi": "10.1101/2024.06.27.600964"
+      }
+    ],
+    "verification_status": "PENDING_MANUAL_JUDGMENT"
+  },
+  {
+    "id": "REF_019",
+    "key": "Irwin 2023 bioRxiv",
+    "topic": "NEAT1 reactive astrocyte AD",
+    "search_terms": [
+      "Irwin",
+      "NEAT1",
+      "astrocyte",
+      "Alzheimer"
+    ],
+    "query": "\"Irwin\"[All Fields] AND \"NEAT1\"[All Fields] AND \"astrocyte\"[All Fields] AND \"Alzheimer\"[All Fields]",
+    "pubmed_total": 1,
+    "candidates": [
+      {
+        "pmid": "37205548",
+        "title": "The lncRNA Neat1 is associated with astrocyte reactivity and memory deficits in a mouse model of Alzheimer's disease.",
+        "authors": "Irwin AB; Martina V; Jago SCS; et al.",
+        "journal": "bioRxiv : the preprint server for biology",
+        "year": "2023",
+        "doi": "10.1101/2023.05.03.539260"
+      }
+    ],
+    "verification_status": "PENDING_MANUAL_JUDGMENT"
+  },
+  {
+    "id": "REF_020",
+    "key": "Zhang 2022 Glia",
+    "topic": "AK018453 EAE astrocyte",
+    "search_terms": [
+      "AK018453",
+      "EAE",
+      "astrocyte"
+    ],
+    "query": "\"AK018453\"[All Fields] AND \"EAE\"[All Fields] AND \"astrocyte\"[All Fields]",
+    "pubmed_total": 0,
+    "candidates": [],
+    "verification_status": "NOT_FOUND"
+  },
+  {
+    "id": "REF_021",
+    "key": "Engreitz 2016",
+    "topic": "lncRNA local regulation",
+    "search_terms": [
+      "Engreitz",
+      "lncRNA",
+      "local"
+    ],
+    "query": "\"Engreitz\"[All Fields] AND \"lncRNA\"[All Fields] AND \"local\"[All Fields]",
+    "pubmed_total": 1,
+    "candidates": [
+      {
+        "pmid": "27783602",
+        "title": "Local regulation of gene expression by lncRNA promoters, transcription and splicing.",
+        "authors": "Engreitz JM; Haines JE; Perez EM; et al.",
+        "journal": "Nature",
+        "year": "2016",
+        "doi": "10.1038/nature20149"
+      }
+    ],
+    "verification_status": "PENDING_MANUAL_JUDGMENT"
+  },
+  {
+    "id": "REF_022",
+    "key": "Faghihi 2008",
+    "topic": "antisense lncRNA",
+    "search_terms": [
+      "Faghihi",
+      "antisense",
+      "BACE1"
+    ],
+    "query": "\"Faghihi\"[All Fields] AND \"antisense\"[All Fields] AND \"BACE1\"[All Fields]",
+    "pubmed_total": 3,
+    "candidates": [
+      {
+        "pmid": "21785702",
+        "title": "Knockdown of BACE1-AS Nonprotein-Coding Transcript Modulates Beta-Amyloid-Related Hippocampal Neurogenesis.",
+        "authors": "Modarresi F; Faghihi MA; Patel NS; et al.",
+        "journal": "International journal of Alzheimer's disease",
+        "year": "2011",
+        "doi": "10.4061/2011/929042"
+      },
+      {
+        "pmid": "20507594",
+        "title": "Evidence for natural antisense transcript-mediated inhibition of microRNA function.",
+        "authors": "Faghihi MA; Zhang M; Huang J; et al.",
+        "journal": "Genome biology",
+        "year": "2010",
+        "doi": "10.1186/gb-2010-11-5-r56"
+      },
+      {
+        "pmid": "18587408",
+        "title": "Expression of a noncoding RNA is elevated in Alzheimer's disease and drives rapid feed-forward regulation of beta-secretase.",
+        "authors": "Faghihi MA; Modarresi F; Khalil AM; et al.",
+        "journal": "Nature medicine",
+        "year": "2008",
+        "doi": "10.1038/nm1784"
+      }
+    ],
+    "verification_status": "PENDING_MANUAL_JUDGMENT"
+  },
+  {
+    "id": "REF_023",
+    "key": "Ng 2013 EMBO J",
+    "topic": "RMST midbrain neurogenesis",
+    "search_terms": [
+      "Ng",
+      "RMST",
+      "midbrain",
+      "2013"
+    ],
+    "query": "\"Ng\"[All Fields] AND \"RMST\"[All Fields] AND \"midbrain\"[All Fields] AND 2013[Date - Publication]",
+    "pubmed_total": 0,
+    "candidates": [],
+    "verification_status": "NOT_FOUND"
+  },
+  {
+    "id": "REF_024",
+    "key": "Levey 2021 Nat Neurosci",
+    "topic": "MDD GWAS MEF2C",
+    "search_terms": [
+      "Levey",
+      "depression",
+      "GWAS",
+      "2021"
+    ],
+    "query": "\"Levey\"[All Fields] AND \"depression\"[All Fields] AND \"GWAS\"[All Fields] AND 2021[Date - Publication]",
+    "pubmed_total": 3,
+    "candidates": [
+      {
+        "pmid": "34861974",
+        "title": "Dissecting the Shared Genetic Architecture of Suicide Attempt, Psychiatric Disorders, and Known Risk Factors.",
+        "authors": "Mullins N; Kang J; Campos AI; et al.",
+        "journal": "Biological psychiatry",
+        "year": "2022",
+        "doi": "10.1016/j.biopsych.2021.05.029"
+      },
+      {
+        "pmid": "34045744",
+        "title": "Bi-ancestral depression GWAS in the Million Veteran Program and meta-analysis in >1.2 million individuals highlight new therapeutic directions.",
+        "authors": "Levey DF; Stein MB; Wendt FR; et al.",
+        "journal": "Nature neuroscience",
+        "year": "2021",
+        "doi": "10.1038/s41593-021-00860-2"
+      },
+      {
+        "pmid": "33846625",
+        "title": "Brain proteome-wide association study implicates novel proteins in depression pathogenesis.",
+        "authors": "Wingo TS; Liu Y; Gerasimov ES; et al.",
+        "journal": "Nature neuroscience",
+        "year": "2021",
+        "doi": "10.1038/s41593-021-00832-6"
+      }
+    ],
+    "verification_status": "PENDING_MANUAL_JUDGMENT"
+  },
+  {
+    "id": "REF_025",
+    "key": "Anderson 2016 Nature",
+    "topic": "STAT3 reactive astrocyte",
+    "search_terms": [
+      "Anderson",
+      "STAT3",
+      "astrocyte",
+      "2016"
+    ],
+    "query": "\"Anderson\"[All Fields] AND \"STAT3\"[All Fields] AND \"astrocyte\"[All Fields] AND 2016[Date - Publication]",
+    "pubmed_total": 0,
+    "candidates": [],
+    "verification_status": "NOT_FOUND"
+  },
+  {
+    "id": "REF_026",
+    "key": "Britsch 2001",
+    "topic": "Sox10 glial",
+    "search_terms": [
+      "Britsch",
+      "Sox10",
+      "2001"
+    ],
+    "query": "\"Britsch\"[All Fields] AND \"Sox10\"[All Fields] AND 2001[Date - Publication]",
+    "pubmed_total": 1,
+    "candidates": [
+      {
+        "pmid": "11156606",
+        "title": "The transcription factor Sox10 is a key regulator of peripheral glial development.",
+        "authors": "Britsch S; Goerich DE; Riethmacher D; et al.",
+        "journal": "Genes & development",
+        "year": "2001",
+        "doi": "10.1101/gad.186601"
+      }
+    ],
+    "verification_status": "PENDING_MANUAL_JUDGMENT"
+  },
+  {
+    "id": "REF_027",
+    "key": "Stolt 2002",
+    "topic": "Sox10 oligodendrocyte",
+    "search_terms": [
+      "Stolt",
+      "Sox10",
+      "2002"
+    ],
+    "query": "\"Stolt\"[All Fields] AND \"Sox10\"[All Fields] AND 2002[Date - Publication]",
+    "pubmed_total": 1,
+    "candidates": [
+      {
+        "pmid": "11799060",
+        "title": "Terminal differentiation of myelin-forming oligodendrocytes depends on the transcription factor Sox10.",
+        "authors": "Stolt CC; Rehberg S; Ader M; et al.",
+        "journal": "Genes & development",
+        "year": "2002",
+        "doi": "10.1101/gad.215802"
+      }
+    ],
+    "verification_status": "PENDING_MANUAL_JUDGMENT"
+  },
+  {
+    "id": "REF_028",
+    "key": "Wolf 2018 Scanpy",
+    "topic": "scanpy paper",
+    "search_terms": [
+      "Wolf",
+      "scanpy",
+      "2018"
+    ],
+    "query": "\"Wolf\"[All Fields] AND \"scanpy\"[All Fields] AND 2018[Date - Publication]",
+    "pubmed_total": 1,
+    "candidates": [
+      {
+        "pmid": "29409532",
+        "title": "SCANPY: large-scale single-cell gene expression data analysis.",
+        "authors": "Wolf FA; Angerer P; Theis FJ",
+        "journal": "Genome biology",
+        "year": "2018",
+        "doi": "10.1186/s13059-017-1382-0"
+      }
+    ],
+    "verification_status": "PENDING_MANUAL_JUDGMENT"
+  },
+  {
+    "id": "REF_029",
+    "key": "Virshup 2024 anndata",
+    "topic": "anndata",
+    "search_terms": [
+      "Virshup",
+      "anndata"
+    ],
+    "query": "\"Virshup\"[All Fields] AND \"anndata\"[All Fields]",
+    "pubmed_total": 0,
+    "candidates": [],
+    "verification_status": "NOT_FOUND"
+  },
+  {
+    "id": "REF_030",
+    "key": "Lorenz 2011 ViennaRNA",
+    "topic": "ViennaRNA package",
+    "search_terms": [
+      "Lorenz",
+      "ViennaRNA",
+      "2011"
+    ],
+    "query": "\"Lorenz\"[All Fields] AND \"ViennaRNA\"[All Fields] AND 2011[Date - Publication]",
+    "pubmed_total": 1,
+    "candidates": [
+      {
+        "pmid": "22115189",
+        "title": "ViennaRNA Package 2.0.",
+        "authors": "Lorenz R; Bernhart SH; Höner Zu Siederdissen C; et al.",
+        "journal": "Algorithms for molecular biology : AMB",
+        "year": "2011",
+        "doi": "10.1186/1748-7188-6-26"
+      }
+    ],
+    "verification_status": "PENDING_MANUAL_JUDGMENT"
+  },
+  {
+    "id": "REF_031",
+    "key": "Love 2014 DESeq2",
+    "topic": "DESeq2 paper",
+    "search_terms": [
+      "Love",
+      "DESeq2",
+      "2014"
+    ],
+    "query": "\"Love\"[All Fields] AND \"DESeq2\"[All Fields] AND 2014[Date - Publication]",
+    "pubmed_total": 1,
+    "candidates": [
+      {
+        "pmid": "25516281",
+        "title": "Moderated estimation of fold change and dispersion for RNA-seq data with DESeq2.",
+        "authors": "Love MI; Huber W; Anders S",
+        "journal": "Genome biology",
+        "year": "2014",
+        "doi": "10.1186/s13059-014-0550-8"
+      }
+    ],
+    "verification_status": "PENDING_MANUAL_JUDGMENT"
+  },
+  {
+    "id": "REF_032",
+    "key": "Muzellec 2023 pyDESeq2",
+    "topic": "pyDESeq2",
+    "search_terms": [
+      "Muzellec",
+      "pyDESeq2"
+    ],
+    "query": "\"Muzellec\"[All Fields] AND \"pyDESeq2\"[All Fields]",
+    "pubmed_total": 1,
+    "candidates": [
+      {
+        "pmid": "37669147",
+        "title": "PyDESeq2: a python package for bulk RNA-seq differential expression analysis.",
+        "authors": "Muzellec B; Teleńczuk M; Cabeli V; et al.",
+        "journal": "Bioinformatics (Oxford, England)",
+        "year": "2023",
+        "doi": "10.1093/bioinformatics/btad547"
+      }
+    ],
+    "verification_status": "PENDING_MANUAL_JUDGMENT"
+  },
+  {
+    "id": "REF_033",
+    "key": "Pedregosa 2011 scikit-learn",
+    "topic": "scikit-learn paper",
+    "search_terms": [
+      "Pedregosa",
+      "scikit-learn",
+      "2011"
+    ],
+    "query": "\"Pedregosa\"[All Fields] AND \"scikit-learn\"[All Fields] AND 2011[Date - Publication]",
+    "pubmed_total": 0,
+    "candidates": [],
+    "verification_status": "NOT_FOUND"
+  },
+  {
+    "id": "REF_034",
+    "key": "Yates 2020 Ensembl",
+    "topic": "Ensembl REST API",
+    "search_terms": [
+      "Yates",
+      "Ensembl",
+      "2020"
+    ],
+    "query": "\"Yates\"[All Fields] AND \"Ensembl\"[All Fields] AND 2020[Date - Publication]",
+    "pubmed_total": 2,
+    "candidates": [
+      {
+        "pmid": "31691826",
+        "title": "Ensembl 2020.",
+        "authors": "Yates AD; Achuthan P; Akanni W; et al.",
+        "journal": "Nucleic acids research",
+        "year": "2020",
+        "doi": "10.1093/nar/gkz966"
+      },
+      {
+        "pmid": "31598706",
+        "title": "Ensembl Genomes 2020-enabling non-vertebrate genomic research.",
+        "authors": "Howe KL; Contreras-Moreira B; De Silva N; et al.",
+        "journal": "Nucleic acids research",
+        "year": "2020",
+        "doi": "10.1093/nar/gkz890"
+      }
+    ],
+    "verification_status": "PENDING_MANUAL_JUDGMENT"
+  },
+  {
+    "id": "REF_035",
+    "key": "Raudvere 2019 g:Profiler",
+    "topic": "g:Profiler",
+    "search_terms": [
+      "Raudvere",
+      "g:Profiler",
+      "2019"
+    ],
+    "query": "\"Raudvere\"[All Fields] AND \"g:Profiler\"[All Fields] AND 2019[Date - Publication]",
+    "pubmed_total": 0,
+    "candidates": [],
+    "verification_status": "NOT_FOUND"
+  },
+  {
+    "id": "REF_036",
+    "key": "Megill 2021 CELLxGENE",
+    "topic": "CELLxGENE",
+    "search_terms": [
+      "Megill",
+      "cellxgene"
+    ],
+    "query": "\"Megill\"[All Fields] AND \"cellxgene\"[All Fields]",
+    "pubmed_total": 1,
+    "candidates": [
+      {
+        "pmid": "39607691",
+        "title": "CZ CELLxGENE Discover: a single-cell data platform for scalable exploration, analysis and modeling of aggregated data.",
+        "authors": "CZI Cell Science Program; Abdulla S; Aevermann B; et al.",
+        "journal": "Nucleic acids research",
+        "year": "2025",
+        "doi": "10.1093/nar/gkae1142"
+      }
+    ],
+    "verification_status": "PENDING_MANUAL_JUDGMENT"
+  },
+  {
+    "id": "REF_037",
+    "key": "Paszke 2019 PyTorch",
+    "topic": "PyTorch NeurIPS",
+    "search_terms": [
+      "Paszke",
+      "PyTorch"
+    ],
+    "query": "\"Paszke\"[All Fields] AND \"PyTorch\"[All Fields]",
+    "pubmed_total": 1,
+    "candidates": [
+      {
+        "pmid": "30850846",
+        "title": "Dr.VAE: improving drug response prediction via modeling of drug perturbation effects.",
+        "authors": "Rampášek L; Hidru D; Smirnov P; et al.",
+        "journal": "Bioinformatics (Oxford, England)",
+        "year": "2019",
+        "doi": "10.1093/bioinformatics/btz158"
+      }
+    ],
+    "verification_status": "PENDING_MANUAL_JUDGMENT"
+  },
+  {
+    "id": "REF_038",
+    "key": "Chen 2024 RNA-FM Nat Methods",
+    "topic": "RNA-FM",
+    "search_terms": [
+      "RNA-FM",
+      "RNA foundation model"
+    ],
+    "query": "\"RNA-FM\"[All Fields] AND (RNA foundation model)",
+    "pubmed_total": 5,
+    "candidates": [
+      {
+        "pmid": "41817976",
+        "title": "NCRDLLM: Predicting ncRNA-Drug Response Associations via Multimodal Feature Fusion and Large Language Models.",
+        "authors": "Zhang Z; Zhang Y",
+        "journal": "Journal of chemical information and modeling",
+        "year": "2026",
+        "doi": "10.1021/acs.jcim.5c03011"
+      },
+      {
+        "pmid": "40693567",
+        "title": "m5U-HybridNet: Integrating an RNA Foundation Model with CNN Features for Accurate Prediction of 5-Methyluridine Modification Sites.",
+        "authors": "Li X; Luo Z; Lv J; et al.",
+        "journal": "Journal of chemical information and modeling",
+        "year": "2025",
+        "doi": "10.1021/acs.jcim.5c01237"
+      },
+      {
+        "pmid": "40601389",
+        "title": "Predicting RNA Structure Utilizing Attention from Pretrained Language Models.",
+        "authors": "Papazoglou I; Chatzigoulas A; Tsekenis G; et al.",
+        "journal": "Journal of chemical information and modeling",
+        "year": "2025",
+        "doi": "10.1021/acs.jcim.4c02094"
+      },
+      {
+        "pmid": "39703563",
+        "title": "An interpretable RNA foundation model for exploring functional RNA motifs in plants.",
+        "authors": "Yu H; Yang H; Sun W; et al.",
+        "journal": "Nature machine intelligence",
+        "year": "2024",
+        "doi": "10.1038/s42256-024-00946-z"
+      },
+      {
+        "pmid": "37941140",
+        "title": "Multiple sequence alignment-based RNA language model and its application to structural inference.",
+        "authors": "Zhang Y; Lang M; Jiang J; et al.",
+        "journal": "Nucleic acids research",
+        "year": "2024",
+        "doi": "10.1093/nar/gkad1031"
+      }
+    ],
+    "verification_status": "PENDING_MANUAL_JUDGMENT"
+  },
+  {
+    "id": "REF_039",
+    "key": "Mosbach 2021 fine-tuning instability",
+    "topic": "BERT fine-tuning instability",
+    "search_terms": [
+      "Mosbach",
+      "fine-tuning",
+      "BERT",
+      "instability"
+    ],
+    "query": "\"Mosbach\"[All Fields] AND \"fine-tuning\"[All Fields] AND \"BERT\"[All Fields] AND \"instability\"[All Fields]",
+    "pubmed_total": 0,
+    "candidates": [],
+    "verification_status": "NOT_FOUND"
+  },
+  {
+    "id": "REF_040",
+    "key": "Patel 2024 lncRNA AI",
+    "topic": "explainable AI lncRNA breast cancer",
+    "search_terms": [
+      "Patel",
+      "lncRNA",
+      "explainable AI"
+    ],
+    "query": "\"Patel\"[All Fields] AND \"lncRNA\"[All Fields] AND (explainable AI)",
+    "pubmed_total": 1,
+    "candidates": [
+      {
+        "pmid": "41884707",
+        "title": "An explainable-AI framework reveals novel lncRNAs specific for breast cancer subtypes.",
+        "authors": "Patel JC; Veerappa A; Guda C",
+        "journal": "Frontiers in bioinformatics",
+        "year": "2026",
+        "doi": "10.3389/fbinf.2026.1760987"
+      }
+    ],
+    "verification_status": "PENDING_MANUAL_JUDGMENT"
+  },
+  {
+    "id": "REF_041",
+    "key": "Zhou 2024 LncADeep",
+    "topic": "LncADeep 2.0",
+    "search_terms": [
+      "LncADeep",
+      "Zhou"
+    ],
+    "query": "\"LncADeep\"[All Fields] AND \"Zhou\"[All Fields]",
+    "pubmed_total": 3,
+    "candidates": [
+      {
+        "pmid": "41923359",
+        "title": "A novel deep learning-driven framework for improving lncRNA comprehensive annotation with LncADeep 2.0.",
+        "authors": "Zhou Y; Hou J; Xie H; et al.",
+        "journal": "Bioinformatics (Oxford, England)",
+        "year": "2026",
+        "doi": "10.1093/bioinformatics/btag162"
+      },
+      {
+        "pmid": "39095710",
+        "title": "PLEKv2: predicting lncRNAs and mRNAs based on intrinsic sequence features and the coding-net model.",
+        "authors": "Li A; Zhou H; Xiong S; et al.",
+        "journal": "BMC genomics",
+        "year": "2024",
+        "doi": "10.1186/s12864-024-10662-y"
+      },
+      {
+        "pmid": "29850816",
+        "title": "LncADeep: an ab initio lncRNA identification and functional annotation tool based on deep learning.",
+        "authors": "Yang C; Yang L; Zhou M; et al.",
+        "journal": "Bioinformatics (Oxford, England)",
+        "year": "2018",
+        "doi": "10.1093/bioinformatics/bty428"
+      }
+    ],
+    "verification_status": "PENDING_MANUAL_JUDGMENT"
+  },
+  {
+    "id": "REF_042",
+    "key": "Herzog 2017 SLAM-seq",
+    "topic": "SLAM-seq paper",
+    "search_terms": [
+      "Herzog",
+      "SLAM-seq",
+      "2017"
+    ],
+    "query": "\"Herzog\"[All Fields] AND \"SLAM-seq\"[All Fields] AND 2017[Date - Publication]",
+    "pubmed_total": 1,
+    "candidates": [
+      {
+        "pmid": "28945705",
+        "title": "Thiol-linked alkylation of RNA to assess expression dynamics.",
+        "authors": "Herzog VA; Reichholf B; Neumann T; et al.",
+        "journal": "Nature methods",
+        "year": "2017",
+        "doi": "10.1038/nmeth.4435"
+      }
+    ],
+    "verification_status": "PENDING_MANUAL_JUDGMENT"
+  },
+  {
+    "id": "REF_043",
+    "key": "Schwalb 2016 TT-seq",
+    "topic": "TT-seq paper",
+    "search_terms": [
+      "Schwalb",
+      "TT-seq",
+      "2016"
+    ],
+    "query": "\"Schwalb\"[All Fields] AND \"TT-seq\"[All Fields] AND 2016[Date - Publication]",
+    "pubmed_total": 1,
+    "candidates": [
+      {
+        "pmid": "27257258",
+        "title": "TT-seq maps the human transient transcriptome.",
+        "authors": "Schwalb B; Michel M; Zacher B; et al.",
+        "journal": "Science (New York, N.Y.)",
+        "year": "2016",
+        "doi": "10.1126/science.aad9841"
+      }
+    ],
+    "verification_status": "PENDING_MANUAL_JUDGMENT"
+  },
+  {
+    "id": "REF_044",
+    "key": "Sharova 2009 mRNA half-life",
+    "topic": "mouse mRNA half-life",
+    "search_terms": [
+      "Sharova",
+      "mRNA",
+      "half-life",
+      "2009"
+    ],
+    "query": "\"Sharova\"[All Fields] AND \"mRNA\"[All Fields] AND \"half-life\"[All Fields] AND 2009[Date - Publication]",
+    "pubmed_total": 1,
+    "candidates": [
+      {
+        "pmid": "19001483",
+        "title": "Database for mRNA half-life of 19 977 genes obtained by DNA microarray analysis of pluripotent and differentiating mouse embryonic stem cells.",
+        "authors": "Sharova LV; Sharov AA; Nedorezov T; et al.",
+        "journal": "DNA research : an international journal for rapid publication of reports on genes and genomes",
+        "year": "2009",
+        "doi": "10.1093/dnares/dsn030"
+      }
+    ],
+    "verification_status": "PENDING_MANUAL_JUDGMENT"
+  },
+  {
+    "id": "REF_045",
+    "key": "Yang 2003 mRNA half-life",
+    "topic": "mRNA decay",
+    "search_terms": [
+      "Yang",
+      "mRNA decay",
+      "2003"
+    ],
+    "query": "\"Yang\"[All Fields] AND (mRNA decay) AND 2003[Date - Publication]",
+    "pubmed_total": 22,
+    "candidates": [
+      {
+        "pmid": "18968886",
+        "title": "Fluorimetric determination of nucleic acid using the enhancement of terbium-gadolinium-nucleic acid-cetylpyridine bromide system.",
+        "authors": "Li L; Yang J; Wu X; et al.",
+        "journal": "Talanta",
+        "year": "2003",
+        "doi": "10.1016/s0039-9140(02)00458-7"
+      },
+      {
+        "pmid": "14745597",
+        "title": "Translation enhancer in the 3'-untranslated region of rotavirus gene 6 mRNA promotes expression of the major capsid protein VP6.",
+        "authors": "Yang AD; Barro M; Gorziglia MI; et al.",
+        "journal": "Archives of virology",
+        "year": "2004",
+        "doi": "10.1007/s00705-003-0211-9"
+      },
+      {
+        "pmid": "14673498",
+        "title": "[Effects of oleate on ATP binding cassette transporter A1 expression and cholesterol efflux in THP-1 macrophage-derived foam cells].",
+        "authors": "Tang CK; Yang JH; Yi GH; et al.",
+        "journal": "Sheng wu hua xue yu sheng wu wu li xue bao Acta biochimica et biophysica Sinica",
+        "year": "2003",
+        "doi": ""
+      },
+      {
+        "pmid": "14613934",
+        "title": "Stress-induced apoptosis associated with null mutation of ADAR1 RNA editing deaminase gene.",
+        "authors": "Wang Q; Miyakoda M; Yang W; et al.",
+        "journal": "The Journal of biological chemistry",
+        "year": "2004",
+        "doi": "10.1074/jbc.M310162200"
+      },
+      {
+        "pmid": "14610738",
+        "title": "[Establishment of a cell line with antisense-blocked POLH and the role of POLH in alkylating agent MNNG induced nontargeted mutagenesis].",
+        "authors": "Luo YQ; Yang J; Yu YN",
+        "journal": "Zhejiang da xue xue bao. Yi xue ban = Journal of Zhejiang University. Medical sciences",
+        "year": "2003",
+        "doi": "10.3785/j.issn.1008-9292.2003.05.007"
+      }
+    ],
+    "verification_status": "PENDING_MANUAL_JUDGMENT"
+  }
+]
