@@ -1,0 +1,36 @@
+SEA-AD MTG astrocyte h5ad inspection
+============================================================
+shape: (70009, 35483)
+obs columns: ['assay_ontology_term_id', 'cell_type_ontology_term_id', 'disease_ontology_term_id', 'self_reported_ethnicity_ontology_term_id', 'sex_ontology_term_id', 'tissue_ontology_term_id', 'is_primary_data', 'Neurotypical reference', 'Class', 'Subclass', 'Supertype', 'Age at death', 'Years of education', 'Cognitive status', 'ADNC', 'Braak stage', 'Thal phase', 'CERAD score', 'APOE4 status', 'Lewy body disease pathology', 'LATE-NC stage', 'Microinfarct pathology', 'Specimen ID', 'donor_id', 'PMI', 'Number of UMIs', 'Genes detected', 'Fraction mitochrondrial UMIs', 'suspension_type', 'development_stage_ontology_term_id', 'Continuous Pseudo-progression Score', 'tissue_type', 'cell_type', 'assay', 'disease', 'sex', 'tissue', 'self_reported_ethnicity', 'development_stage', 'observation_joinid']
+var columns: ['feature_is_filtered', 'feature_name', 'feature_reference', 'feature_biotype', 'feature_length', 'feature_type']
+var index name: None
+var index examples: ['ENSG00000000003', 'ENSG00000000005', 'ENSG00000000419', 'ENSG00000000457', 'ENSG00000000460']
+
+
+[disease_ontology_term_id]
+  PATO:0000461: 35420
+  MONDO:0001627: 34589
+
+[Cognitive status]
+  Dementia: 34589
+  No dementia: 32830
+  Reference: 2590
+
+[APOE4 status]
+  N: 47024
+  Y: 20395
+  Reference: 2590
+
+[Lewy body disease pathology]
+  Not Identified (olfactory bulb not assessed): 36612
+  Neocortical (Diffuse): 10056
+  Amygdala-predominant: 8061
+  Not Identified (olfactory bulb assessed): 5231
+  Limbic (Transitional): 4873
+  Reference: 2590
+  Olfactory bulb only: 1558
+  Brainstem-predominant: 1028
+
+[disease]
+  normal: 35420
+  dementia: 34589
