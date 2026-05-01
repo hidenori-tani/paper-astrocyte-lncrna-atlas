@@ -1,0 +1,11 @@
+query_name,total_hits,retrieved
+AD_astrocyte_scRNA,30,30
+ALS_astrocyte_scRNA,2,2
+MS_astrocyte_scRNA,11,11
+MDD_astrocyte_scRNA,4,4
+lncRNA_astrocyte,104,104
+lncRNA_turnover,81,81
+AI_lncRNA_function,600,200
+lncRNA_neuroinflammation,221,200
+reactive_astrocyte_scRNA,97,97
+astrocyte_lncRNA_disease,21,21
