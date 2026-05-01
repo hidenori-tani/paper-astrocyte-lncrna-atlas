@@ -1,0 +1,68 @@
+ranking genes
+    finished (0:00:02)
+============================================================
+ALS POC: lncRNA Differential Expression
+============================================================
+
+[1] Loading h5ad...
+  shape: (11618, 33606)
+  By disease: {'amyotrophic lateral sclerosis': np.int64(8760), 'normal': np.int64(2858)}
+
+[2] Var columns: ['gene_ids', 'feature_types', 'mt', 'ribo', 'hb', 'n_cells_by_counts', 'mean_counts', 'pct_dropout_by_counts', 'total_counts', 'n_cells', 'highly_variable', 'means', 'dispersions', 'dispersions_norm', 'feature_is_filtered', 'feature_name', 'feature_reference', 'feature_biotype', 'feature_length', 'feature_type']
+                    gene_ids    feature_types     mt   ribo     hb  n_cells_by_counts  mean_counts  pct_dropout_by_counts  total_counts  n_cells  highly_variable     means  dispersions  dispersions_norm  feature_is_filtered     feature_name feature_reference feature_biotype feature_length    feature_type
+ENSG00000243485  MIR1302-2HG  Gene Expression  False  False  False                 57     0.000294              99.971102          58.0       53            False  0.000143     0.888624          0.320405                False      MIR1302-2HG    NCBITaxon:9606            gene            517          lncRNA
+ENSG00000186092        OR4F5  Gene Expression  False  False  False                  6     0.000030              99.996958           6.0        6            False  0.000018     0.642474         -0.384872                False            OR4F5    NCBITaxon:9606            gene           2618  protein_coding
+ENSG00000239945   AL627309.3  Gene Expression  False  False  False                305     0.001551              99.845371         306.0      289            False  0.000708     0.697544         -0.851925                False  ENSG00000239945    NCBITaxon:9606            gene           1319          lncRNA
+
+[3] Filtering lncRNAs...
+  lncRNA genes: 14873
+  Subset shape: (11618, 14873)
+
+[4] Skipping normalization (data looks pre-normalized)
+
+[5] Running DE (Wilcoxon)...
+  DE columns: ['names', 'scores', 'logfoldchanges', 'pvals', 'pvals_adj', 'pct_nz_group']
+
+[6] Saved: results/M1/ALS_POC_lncRNA_DE_ALS_vs_normal.csv
+
+[7] Summary:
+  Total tested: 14873
+  Significant: 518
+  Up in ALS: 53
+  Down in ALS: 390
+
+[8] Top 15 UP in ALS:
+    gene_symbol   log2FC          padj
+           TSIX 4.522554  1.130338e-06
+      LINC01937 2.339517  1.059453e-02
+      LINC01503 2.074712  2.065869e-04
+           XIST 1.671473  3.077849e-76
+ENSG00000287912 1.619817  8.517614e-03
+ENSG00000203472 1.609639  5.329886e-08
+ENSG00000228408 1.560653  9.584717e-05
+ENSG00000266877 1.454485  1.135937e-03
+      BAALC-AS1 1.380198  2.223773e-70
+      LINC02649 1.288398 1.360637e-104
+      ADPGK-AS1 1.282528  1.541787e-13
+ENSG00000285729 1.193456  1.489777e-06
+ENSG00000237019 1.140134  3.050601e-02
+          SNHG6 1.036443  1.014526e-16
+ENSG00000253875 0.998705  2.247677e-09
+
+[9] Top 15 DOWN in ALS:
+    gene_symbol    log2FC          padj
+      LINC02899 -3.169114  8.833030e-18
+      LINC01876 -2.478226  1.419532e-03
+ENSG00000257239 -2.005159  1.763980e-02
+ENSG00000285691 -1.864595 1.471410e-104
+      LINC02231 -1.817476  3.763387e-05
+      LINC02715 -1.810844  9.249618e-05
+ENSG00000253666 -1.759125  1.250778e-02
+      KIF5C-AS1 -1.657506  9.236475e-06
+      LINC01515 -1.623900  4.140822e-36
+      SEC61G-DT -1.615207  3.512764e-09
+ENSG00000257252 -1.414281  1.242827e-13
+ENSG00000287245 -1.402536  2.268079e-05
+ENSG00000246090 -1.389558  3.572669e-38
+ENSG00000286616 -1.384843  3.949304e-02
+    ARHGAP5-AS1 -1.378380  7.732383e-17
