@@ -1,0 +1,8 @@
+query_name,total_hits,retrieved,gse_count
+AD_human_scRNA,194,194,163
+ALS_human_scRNA,41,41,35
+MS_human_scRNA,75,75,35
+MDD_human_scRNA,31,31,25
+mouse_astrocyte_dynamic,0,0,0
+mouse_astrocyte_neuroinflammation_scRNA,15,15,15
+human_brain_atlas_scRNA,4,4,4

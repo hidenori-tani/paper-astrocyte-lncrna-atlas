@@ -1,0 +1,189 @@
+# Dataset Manifest — Astrocyte lncRNA Paper Project
+# Created: 2026-05-01 (M1 Task 2)
+# Status: candidate identification (detailed metadata to be filled in M1 W2)
+#
+# Top 5 候補のみ記載。M1 W2で各データセットの詳細メタデータ（n_cases, n_controls,
+# cells_total, astrocytes_estimated, license等）を埋める。
+
+datasets:
+  # ============================== MDD ==============================
+  - id: MDD_001
+    priority: 1
+    disease: MDD
+    accession: GSE262854
+    title: "Analysis of MDD and control patients by snRNA-seq"
+    publication_doi: "TBD-M1W2"
+    publication_pmid: "TBD-M1W2"
+    samples:
+      n_cases: TBD-M1W2
+      n_controls: TBD-M1W2
+    cells_total: TBD-M1W2
+    astrocytes_estimated: TBD-M1W2
+    platform: TBD-M1W2
+    region: TBD-M1W2
+    access: public  # to verify in M1W2
+    license: TBD-M1W2
+    download_url: "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE262854"
+    download_method: TBD-M1W2
+    notes: "MDD専用snRNA-seq。最希少データ。M2で最優先取得"
+    status: candidate-priority1
+
+  # ============================== MS ==============================
+  - id: MS_001
+    priority: 2
+    disease: MS
+    accession: GSE284005
+    title: "A single-cell resolution spatial transcriptomics atlas of human multiple sclerosis"
+    publication_doi: "TBD-M1W2"
+    publication_pmid: "TBD-M1W2"
+    samples:
+      n_cases: TBD-M1W2
+      n_controls: TBD-M1W2
+    cells_total: TBD-M1W2
+    astrocytes_estimated: TBD-M1W2
+    platform: spatial+scRNA  # to verify
+    region: TBD-M1W2  # white matter / chronic active lesions等
+    access: public
+    license: TBD-M1W2
+    download_url: "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE284005"
+    download_method: TBD-M1W2
+    notes: "空間情報あり。論文価値向上に貢献"
+    status: candidate-priority2
+
+  - id: MS_002
+    priority: 5
+    disease: MS
+    accession: GSE280341
+    title: "Inflammation-induced senescent-like glia rewire cellular networks in MS"
+    publication_doi: "TBD-M1W2"
+    samples:
+      n_cases: TBD-M1W2
+      n_controls: TBD-M1W2
+    cells_total: TBD-M1W2
+    astrocytes_estimated: TBD-M1W2
+    platform: TBD-M1W2
+    region: TBD-M1W2
+    access: public
+    license: TBD-M1W2
+    download_url: "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE280341"
+    download_method: TBD-M1W2
+    notes: "反応性アストロサイト亜型同定に有用"
+    status: candidate-priority5
+
+  # ============================== ALS ==============================
+  - id: ALS_001
+    priority: 3
+    disease: ALS
+    accession: GSE288365
+    title: "Molecular Drivers of Neuroinflammation in Amyotrophic Lateral Sclerosis"
+    publication_doi: "TBD-M1W2"
+    samples:
+      n_cases: TBD-M1W2
+      n_controls: TBD-M1W2
+    cells_total: TBD-M1W2
+    astrocytes_estimated: TBD-M1W2
+    platform: TBD-M1W2
+    region: TBD-M1W2  # motor cortex / spinal cord
+    access: public
+    license: TBD-M1W2
+    download_url: "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE288365"
+    download_method: TBD-M1W2
+    notes: "神経炎症フォーカス・F5戦略と整合"
+    status: candidate-priority3
+
+  - id: ALS_002
+    priority: 6
+    disease: ALS
+    accession: GSE268995
+    title: "Molecular Drivers of Neuroinflammation in Amyotrophic Lateral Sclerosis (companion)"
+    publication_doi: "TBD-M1W2"
+    samples:
+      n_cases: TBD-M1W2
+      n_controls: TBD-M1W2
+    cells_total: TBD-M1W2
+    astrocytes_estimated: TBD-M1W2
+    platform: TBD-M1W2
+    region: TBD-M1W2
+    access: public
+    license: TBD-M1W2
+    download_url: "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE268995"
+    download_method: TBD-M1W2
+    notes: "GSE288365のcompanion・統合解析"
+    status: candidate-priority6
+
+  # ============================== AD ==============================
+  - id: AD_001
+    priority: 4
+    disease: AD
+    accession: "Schröder 2024 PRDM16-DT (GSE TBD)"
+    title: "PRDM16-DT is a novel lncRNA that regulates astrocyte function in Alzheimer's disease"
+    publication_doi: "10.1007/s00401-024-02787-x"
+    publication_pmid: "39207536"
+    samples:
+      n_cases: TBD-M1W2
+      n_controls: TBD-M1W2
+    cells_total: TBD-M1W2
+    astrocytes_estimated: TBD-M1W2
+    platform: TBD-M1W2
+    region: TBD-M1W2
+    access: public
+    license: TBD-M1W2
+    download_url: "TBD-M1W2 (論文付属表から取得)"
+    download_method: TBD-M1W2
+    notes: "⚠️ 直接競合論文の付属データ。スコープ重複確認に必須"
+    status: competitor-data-required
+
+  - id: AD_002
+    priority: 7
+    disease: AD
+    accession: GSE325931
+    title: "Microglial dynamics and ferroptosis induction in human iPSC-derived neuron-astrocyte"
+    publication_doi: "TBD-M1W2"
+    samples:
+      n_cases: TBD-M1W2
+      n_controls: TBD-M1W2
+    cells_total: TBD-M1W2
+    astrocytes_estimated: TBD-M1W2
+    platform: TBD-M1W2
+    region: iPSC-derived
+    access: public
+    license: TBD-M1W2
+    download_url: "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE325931"
+    download_method: TBD-M1W2
+    notes: "iPSC由来共培養・POC候補"
+    status: candidate-priority7
+
+# ====================== Mouse Dynamic RNA-seq ======================
+# ⚠️ アストロサイト特化SLAM-seq/TT-seq公開データはGEOで未発見
+# Layer 2戦略修正: A(cell-sorted) → C(scNT-seq) → D(配列推定) のハイブリッド
+
+mouse_dynamic_data:
+  search_status: incomplete
+  notes: |
+    GEO検索（"astrocyte" AND "SLAM-seq/TT-seq/Bru-seq"）でヒットなし。
+    M1 W2で以下を個別調査:
+      - Aldh1l1-Cre/GFAP-Cre系統 + SLAM-seq論文（PubMed・GEO個別）
+      - scNT-seq/sci-fate公開データの脳組織採取分
+      - 配列ベース半減期推定モデル（fallback）
+  candidates:
+    - status: pending-investigation
+      method: cell_sorted_astrocyte_SLAM
+      query_plan: M1 W2
+    - status: pending-investigation
+      method: scNT-seq
+      query_plan: M1 W2
+    - status: pending-investigation
+      method: sequence_based_half_life_estimation
+      query_plan: M1 W2 (fallback)
+
+# ====================== Reactive Astrocyte Mouse scRNA ======================
+# Layer 2の代替/補助として、マウス反応性アストロサイト scRNA-seq公開データを活用
+# 検索結果: 15 GSE（M1で個別評価）
+
+mouse_reactive_astrocyte_scRNA:
+  search_status: identified
+  total_gse: 15
+  notes: |
+    5xFAD / SOD1 / EAE / LPS-induced 反応性アストロサイトのscRNAデータ多数。
+    Layer 2の補助として、ヒト疾患候補lncRNAのマウス保存性検証に使用可能。
+  next_action: M1 W2で各GSEのメタデータ精査・top 3を選定
