@@ -112,7 +112,7 @@ def panel_4d():
     ax.set_yticklabels(df["modality"].values, fontsize=7)
     ax.set_xlabel("AUC (5-fold CV)")
     ax.set_xlim(0.3, 0.85)
-    ax.set_title("c  Task 3: DAA-specific vs Global-down (n=250)\n  ← Turnover wins",
+    ax.set_title("c  Task 3: DAA-specific vs Global-down (n=250)\n  Turnover proxy wins (highlighted)",
                  loc="left", fontweight="bold", fontsize=9)
     plt.tight_layout()
     save_figure(fig, "Fig4c_task3_DAA_ablation")
