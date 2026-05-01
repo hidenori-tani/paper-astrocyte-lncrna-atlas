@@ -1,0 +1,71 @@
+name: astrocyte-lncrna
+channels:
+  - conda-forge
+  - bioconda
+  - pytorch
+  - nvidia
+  - defaults
+dependencies:
+  - python=3.11
+  - pip
+  # Jupyter
+  - jupyter
+  - jupyterlab
+  - ipywidgets
+  # Core scientific
+  - numpy<2.0
+  - pandas
+  - scipy
+  - matplotlib
+  - seaborn
+  - scikit-learn
+  - statsmodels
+  - pyyaml
+  - tqdm
+  # Single-cell
+  - scanpy
+  - anndata
+  - leidenalg
+  - python-igraph
+  - umap-learn
+  - python-louvain
+  # Bioinformatics utilities
+  - pysam
+  - pybedtools
+  - biopython
+  - bowtie2
+  - samtools
+  - star
+  - salmon
+  - pyfaidx
+  # PyTorch + CUDA (GPUなしでも動くがGPUありが望ましい)
+  - pytorch>=2.0
+  - pytorch-cuda=12.1
+  - torchvision
+  - torchaudio
+  # ML utilities
+  - transformers
+  - lightning
+  - wandb
+  # R via rpy2 (optional)
+  - r-base>=4.3
+  - rpy2
+  # Jupyter R kernel (optional)
+  - r-irkernel
+  - pip:
+    # Single-cell ecosystem
+    - scvi-tools>=1.0
+    - harmonypy
+    - cellxgene-census
+    - scrublet
+    - celltypist
+    - decoupler
+    - omnipath
+    - bbknn
+    - mudata
+    # ML / sequence
+    - gget
+    - viennarna
+    # Visualization
+    - plotly
+    - matplotlib-venn

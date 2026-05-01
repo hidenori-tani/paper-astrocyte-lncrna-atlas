@@ -1,0 +1,14 @@
+# Extra pip-only dependencies (install AFTER conda env creation)
+# These are not yet available via conda or have specific installation requirements.
+
+# RNA foundation models (install per their READMEs - see env/setup_log.md)
+# - RNA-FM:    https://github.com/ml4bio/RNA-FM
+# - RiNALMo:   https://github.com/lbcb-sci/RiNALMo
+# - Splice-BERT: https://github.com/biomed-AI/SpliceBERT
+
+# scNT-seq / dynamic single-cell tools (M1 Task 4 で要否評価)
+# - dynamo (https://dynamo-release.readthedocs.io/)
+
+dynamo-release  # for RNA velocity-like dynamics
+scvelo
+anndata2ri
