@@ -1,0 +1,40 @@
+============================================================
+Fetching lncRNA sequences from Ensembl
+============================================================
+
+[1] Fetching 18 pan-NI lncRNAs...
+  ✓ RMST (ENSG00000255794, len=2463)
+  ✓ LINC01515 (ENSG00000228065, len=2236)
+  ✓ LINC02328 (ENSG00000258733, len=776)
+  ✓ MEF2C-AS1 (ENSG00000248309, len=2255)
+  ✓ UFL1-AS1 (ENSG00000233797, len=3477)
+  ✓ ZFHX4-AS1 (ENSG00000253661, len=630)
+  ✓ RASSF8-AS1 (ENSG00000246695, len=3188)
+  ✓ LIFR-AS1 (ENSG00000244968, len=1342)
+  ✓ ARHGAP5-AS1 (ENSG00000258655, len=2948)
+  ✓ PTPRG-AS1 (ENSG00000241472, len=1841)
+  ✓ RAP2C-AS1 (ENSG00000232160, len=3771)
+  ✓ PAXBP1-AS1 (ENSG00000238197, len=3696)
+  ✓ PKN2-AS1 (ENSG00000237505, len=3309)
+  ✓ MIR4300HG (ENSG00000245832, len=572)
+  ✓ DLEU2 (ENSG00000231607, len=3068)
+  ✓ SNHG14 (ENSG00000224078, len=7005)
+  ✓ NEAT1 (ENSG00000245532, len=22743)
+  ✓ MEG3 (ENSG00000214548, len=1979)
+
+[2] Fetching negative set (random HGNC lncRNAs)...
+  progress: 10
+  progress: 20
+  progress: 30
+  progress: 40
+  progress: 50
+
+[3] Saved: data/intermediate/F5_training/lncRNA_sequences_panel.csv
+  Total: 68 lncRNAs
+  By class:
+class_label
+negative        50
+DAA_specific     7
+Global_down      6
+Pan_UP           5
+  Sequence length stats: median=1324, max=22743, min=221
