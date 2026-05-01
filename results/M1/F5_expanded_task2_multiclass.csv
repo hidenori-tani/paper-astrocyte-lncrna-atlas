@@ -1,0 +1,4 @@
+modality,n_features,acc_mean,acc_std,baseline
+RNA-FM,640,0.45,0.022803508501982758,0.5
+Turnover proxy,2,0.396,0.02416609194718914,0.5
+F5 Full,646,0.462,0.02785677655436824,0.5
