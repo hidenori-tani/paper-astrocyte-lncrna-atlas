@@ -1,0 +1,6 @@
+Loading RDS: data/raw/GSE277430_MS_snRNAseq/GSE277430_normCount.rds.gz 
+Decompressing to temp: /var/folders/7y/55v31m_556s71dgztc5gzpk40000gn/T//Rtmpawzi9Q/file17642192cc92.rds 
+Decompressed size: 914270041 bytes
+Object class: dgCMatrix 
+要求されたパッケージ Matrix をロード中です
+Object is dgCMatrix - need different handling.
