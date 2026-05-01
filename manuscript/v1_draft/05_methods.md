@@ -82,6 +82,10 @@ Three classification tasks were evaluated:
 
 For each task, ablation across modality combinations (sequence-only, structure-only, turnover-only, and pairwise/full combinations) was performed to assess modality-specific contributions.
 
+#### Cross-modal attention F5 (M6 ablation)
+
+To test whether learned cross-modal fusion improves over feature concatenation, we additionally implemented a deep fine-tuned variant of F5 in PyTorch. The architecture consisted of: (i) the RNA-FM model (multimolecule/rnafm) with selective unfreezing of the last two transformer encoder layers (~6M trainable parameters of the 99M total), (ii) an auxiliary feature projection layer mapping the six structure+turnover features to the 640-dimensional sequence embedding space, (iii) an 8-head multi-head cross-attention module with the auxiliary projection as query and RNA-FM token representations (with attention masking) as key/value, (iv) layer normalization with residual connection, and (v) a two-layer MLP classification head with ReLU activation and dropout 0.3. Models were trained with AdamW (learning rate 1e-4) for three epochs, batch size 4, with cross-entropy loss. Five-fold stratified cross-validation was performed identically to the classical pipeline. This experiment was executed on the Google Colab Free tier (NVIDIA T4 GPU, 16 GB VRAM) using the multimolecule library [REF].
+
 ### Code and data availability
 
 All analysis code is available at [GitHub URL — TBD at submission]. Processed data tables (DE results, pan-NI core panel, cross-disorder comparisons, F5 features and predictions) are provided as Supplementary Tables. Raw and processed snRNA-seq data are accessible via the original sources cited per dataset (CELLxGENE, NCBI GEO).

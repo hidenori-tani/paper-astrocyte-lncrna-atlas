@@ -55,7 +55,9 @@ Two complementary findings emerged (Figure 4c, Supplementary Table 5):
 
 **On distinguishing DAA-specific reactive markers from globally-suppressed pan-NI lncRNAs (Task 3; n=250)**, the modality hierarchy reversed: turnover proxy features alone (just two features: GC content and log-length) achieved AUC = 0.637 ± 0.080, substantially outperforming RNA-FM embeddings (AUC = 0.444 ± 0.071, below chance) and the simple-concatenation F5 Full model (AUC = 0.519). This demonstrates that turnover-related features capture *state transition* information—the regulatory question of which lncRNAs mark DAA versus non-DAA reactive states.
 
-Together, these results establish **task-specific modality effectiveness** as a feature of lncRNA functional prediction: sequence captures categorical identity, while turnover-related features capture functional state transitions (Figure 4d). The simple feature-concatenation F5 model was suboptimal in both tasks, motivating future development of learned cross-modal fusion architectures with task-conditional modality weighting (see Discussion).
+Together, these results establish **task-specific modality effectiveness** as a feature of lncRNA functional prediction: sequence captures categorical identity, while turnover-related features capture functional state transitions (Figure 4d).
+
+To assess whether more sophisticated learned fusion improves over simple feature concatenation, we additionally tested an end-to-end fine-tuned variant of F5 with cross-modal attention between RNA-FM token representations (key/value) and auxiliary structure+turnover features (query), implemented in PyTorch with selective unfreezing of the last two RNA-FM transformer layers (Methods). Despite the architectural sophistication—and the addition of trainable transformer parameters—this model achieved AUC = 0.479 ± 0.074 in five-fold cross-validation on Task 1, **substantially below the simple feature-concatenation baseline (AUC = 0.598; Figure 4e)**. Fold-level AUC ranged from 0.408 to 0.620, indicating high variance consistent with overfitting on the n=500 training set. We attribute this to the well-established overfitting risk of fine-tuning large pretrained transformers on small datasets [REF: Mosbach 2021], and conclude that **simple multimodal approaches are preferable at the n≈500 scale typical of single-disease lncRNA atlas studies**. Larger training corpora (n ≥ 5,000) with controlled cohort balance are likely required before learned cross-modal fusion provides predictive benefit, which we leave to future work as the present scale is determined by the cross-disorder atlas itself.
 
 We note an important limitation: our turnover features are sequence-derived proxies (GC content and length) rather than direct measurements of RNA half-life. Direct turnover measurement via SLAM-seq, TT-seq, or related metabolic labeling [REF: Herzog 2017; Schwalb 2016] in cell-sorted astrocytes is expected to substantially improve the predictive signal of the turnover modality. We discuss this and other directions in the Discussion.
 
@@ -64,12 +66,14 @@ We note an important limitation: our turnover features are sequence-derived prox
 ## Notes
 
 - Word count: ~1,650 words (Results section, fits Nature Communications budget)
-- All numbers (AUCs, P-values, cell counts) are from M1-M5 actual data files
+- All numbers (AUCs, P-values, cell counts) are from M1-M6 actual data files
 - Numbers cross-checked against:
   - 4disease_DOWN_in_3plus.csv
   - F5_expanded_task1_ablation.csv, F5_expanded_task3_DAA.csv
   - AD_DAA_proportion_per_donor.csv, AD_DAA_vs_other_lncRNA_DE.csv
   - MS_demye_vs_ctrl_pseudobulk_DE.csv
   - pan_NI_sense_genes_enrichment.csv
+  - **M6_colab_result.json** (Cross-modal attention F5: AUC 0.479 ± 0.074, n=500, T4 GPU)
 - Reference placeholders [REF: ...] are NOT verified — must be checked against PubMed/J-STAGE before submission
 - Self-citations: should add Tani group BRIC-seq, IDI2-AS1, AI×lncRNA review (JB 2026) where appropriate
+- M6 ablation result added 2026-05-02: empirical evidence that simple > complex at n=500

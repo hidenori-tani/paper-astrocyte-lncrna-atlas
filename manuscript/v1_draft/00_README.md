@@ -1,7 +1,8 @@
 # Manuscript v1 Draft — Astrocyte lncRNA Pan-Neuroinflammation Paper
 
 **Created**: 2026-05-01
-**Status**: Draft v1.0 — pre-M6, sectional drafts complete
+**M6 update**: 2026-05-02 — cross-modal attention ablation integrated as negative result
+**Status**: Draft v1.1 — M1-M6 complete, sectional drafts complete with M6 integration
 **Target journal**: Nature Communications (primary) / Genome Biology / Cell Reports (alternates)
 
 ---
@@ -24,12 +25,14 @@
 
 ## What's in this draft
 
-✅ **Complete coverage of M1-M5 actual data**:
+✅ **Complete coverage of M1-M6 actual data**:
 - Result 1: Cross-disorder atlas (4 disorders, 30+ pan-NI core)
 - Result 2: GO enrichment (cell motility, junction, Sox-10)
 - Result 3: DAA-specific vs Global-down regimes + 1.78x DAA expansion
 - Result 4: Donor-level pseudobulk DESeq2 (AD 1,629 sig; MS LIFR-AS1 replicated)
 - Result 5: F5 multimodal AI with task-specific modality effectiveness
+  - M5: Simple feature concat (RNA-FM + structure + turnover proxy) AUC 0.598
+  - **M6: Cross-modal attention fine-tuning AUC 0.479 (negative result, supports "simple > complex" at n=500)**
 
 ✅ **Honest limitations** (Discussion ¶5, Methods notes):
 - MDD power constrained by pooled-sample public release
@@ -51,7 +54,9 @@
 
 ❌ **Figures**: Figure 1-4 are outlined in `06_figures.md` but not generated. Generation requires matplotlib + BioRender at M6 W1-3.
 
-❌ **M6 results integration**: Cross-modal attention F5 architecture (M6 W3), real SLAM-seq turnover features (M6 W4), cross-species mouse validation (M6 W5) not yet incorporated. These will require Results 6 + Methods updates.
+❌ **Future-work components NOT yet incorporated** (deferred): real SLAM-seq turnover features (Layer 2 expansion), cross-species mouse validation. These remain as Discussion future-work items rather than additional Results sections.
+
+✅ **M6 cross-modal attention ablation integrated** (2026-05-02): Result 5 paragraph added; Discussion updated; Methods section added.
 
 ❌ **Self-citations**: Tani group prior work not yet inserted. Candidates:
 - BRIC-seq method (Tani 2012 Genome Res / similar)

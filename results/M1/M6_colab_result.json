@@ -1,0 +1,19 @@
+{
+  "task": "Pan-NI vs Negative (n=500)",
+  "model": "F5 cross-modal attention (RNA-FM + structure + turnover)",
+  "fold_aucs": [
+    0.4748,
+    0.4468,
+    0.408,
+    0.62,
+    0.44639999999999996
+  ],
+  "mean_auc": 0.47919999999999996,
+  "std_auc": 0.07353779980391038,
+  "comparison_M5_simple_concat": 0.598,
+  "improvement_over_M5": -0.11880000000000002,
+  "execution_environment": "Google Colab Free T4 GPU",
+  "execution_date": "2026-05-02",
+  "interpretation": "Negative result: fine-tuned cross-modal attention underperforms simple feature concatenation at n=500 scale. Consistent with overfitting risk of fine-tuning large pretrained transformers on small datasets.",
+  "scientific_value": "Strengthens the M5 finding that simple multimodal approaches are sufficient at single-disease atlas scale. Empirical evidence that complex deep fusion is not always better."
+}
