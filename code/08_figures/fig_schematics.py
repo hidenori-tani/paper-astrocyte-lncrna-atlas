@@ -164,7 +164,7 @@ def fig2b_network():
     ax.legend(handles, labels, loc="lower center", ncol=4,
               bbox_to_anchor=(0.5, -0.05), fontsize=7, frameon=False)
 
-    ax.set_title("a  Pan-NI antisense lncRNAs and their host gene partners",
+    ax.set_title("b  Pan-NI antisense lncRNAs and their host gene partners",
                  loc="left", fontweight="bold", fontsize=10, pad=12)
     plt.tight_layout()
     save_figure(fig, "Fig2b_lncRNA_host_network")
@@ -205,7 +205,7 @@ def fig3_schematic():
         ax.plot([11.5, x_end], [3.0, y_end], color="#B45F3A",
                 linewidth=1.5, alpha=0.85, zorder=1, solid_capstyle="round")
     ax.text(11.5, 3.0, "Astro_6-SEAAD\n(DAA)", ha="center", va="center", fontsize=8, fontweight="bold")
-    ax.text(11.5, 1.4, "Disease cortex (1.78× expansion)", ha="center", fontsize=8, color="#B45F3A", fontweight="bold")
+    ax.text(11.5, 1.4, "Disease cortex (1.77× expansion)", ha="center", fontsize=8, color="#B45F3A", fontweight="bold")
     ax.text(11.5, 0.9, "Process retraction\n  ARHGAP5-AS1, LIFR-AS1 down (global)\n  RMST, LINC01515 down (DAA-specific)",
             ha="center", va="top", fontsize=7, color="#444444")
 

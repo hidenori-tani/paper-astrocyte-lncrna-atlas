@@ -37,7 +37,7 @@ def panel_4b():
     ax.set_xticklabels(classes, fontsize=7, rotation=15, ha="right")
     ax.set_ylabel("Number of lncRNAs")
     ax.set_ylim(0, 280)
-    ax.set_title("a  F5 training set (n=500)", loc="left", fontweight="bold", fontsize=9)
+    ax.set_title("b  F5 training set (n=500)", loc="left", fontweight="bold", fontsize=9)
     plt.tight_layout()
     save_figure(fig, "Fig4a_training_composition")
     plt.close()
@@ -76,7 +76,7 @@ def panel_4c():
     ax.set_yticklabels(df["modality"].values, fontsize=7)
     ax.set_xlabel("AUC (5-fold CV) — GradientBoosting")
     ax.set_xlim(0.3, 0.75)
-    ax.set_title("b  Task 1: Pan-NI vs Negative (n=500)", loc="left", fontweight="bold", fontsize=9)
+    ax.set_title("c  Task 1: Pan-NI vs Negative (n=500)", loc="left", fontweight="bold", fontsize=9)
     plt.tight_layout()
     save_figure(fig, "Fig4b_task1_ablation")
     plt.close()
@@ -112,7 +112,7 @@ def panel_4d():
     ax.set_yticklabels(df["modality"].values, fontsize=7)
     ax.set_xlabel("AUC (5-fold CV)")
     ax.set_xlim(0.3, 0.85)
-    ax.set_title("c  Task 3: DAA-specific vs Global-down (n=250)\n  Turnover proxy wins (highlighted)",
+    ax.set_title("Task 3: DAA-specific vs Global-down (n=250)\n  Turnover proxy wins (highlighted)",
                  loc="left", fontweight="bold", fontsize=9)
     plt.tight_layout()
     save_figure(fig, "Fig4c_task3_DAA_ablation")

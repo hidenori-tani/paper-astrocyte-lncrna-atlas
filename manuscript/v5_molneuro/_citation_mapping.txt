@@ -1,0 +1,51 @@
+# Citation mapping (final# → ref entry)
+
+[1] Khakh 2015  →  Khakh BS, Sofroniew MV. 2015. Diversity of astrocyte functions and phenotypes in neural circuits. Nat Neurosci 18:942–95
+[2] Liddelow 2017  →  Liddelow SA, Guttenplan KA, Clarke LE, Bennett FC, Bohlen CJ, Schirmer L, Bennett ML, Münch AE, Chung WS, Peterson TC, e
+[3] Mathys 2019  →  Mathys H, Davila-Velderrain J, Peng Z, Gao F, Mohammadi S, Young JZ, Menon M, He L, Abdurrob F, Jiang X, et al. 2019. Si
+[4] Schirmer 2019  →  Schirmer L, Velmeshev D, Holmqvist S, Kaufmann M, Werneburg S, Jung D, Vistnes S, Stockley JH, Young A, Steindel M, et a
+[5] Nagy 2020  →  Nagy C, Maitra M, Tanti A, Suderman M, Théroux JF, Davoli MA, Perlman K, Yerko V, Wang YC, Tripathy SJ, et al. 2020. Sin
+[6] Escartin 2021  →  Escartin C, Galea E, Lakatos A, O'Callaghan JP, Petzold GC, Serrano-Pozo A, Steinhäuser C, Volterra A, Carmignoto G, Aga
+[7] Habib 2020  →  Habib N, McCabe C, Medina S, Varshavsky M, Kitsberg D, Dvir-Szternfeld R, Green G, Dionne D, Nguyen L, Marshall JL, et a
+[8] Sadick 2022  →  Sadick JS, O'Dea MR, Hasel P, Dykstra T, Faustin A, Liddelow SA. 2022. Astrocytes and oligodendrocytes undergo subtype-s
+[9] Statello 2021  →  Statello L, Guo CJ, Chen LL, Huarte M. 2021. Gene regulation by long non-coding RNAs and its biological functions. Nat R
+[10] Tani 2017  →  Tani H. 2017. Short-lived non-coding transcripts (SLiTs): Clues to regulatory long non-coding RNA. Drug Discov Ther 11:1
+[11] Schröder 2024  →  Schröder S, Fuchs U, Gisa V, Pena T, Krüger DM, Hempfling A, Greiff J, Kerimoglu C, Halder R, Salinas G, Schütz AL, Sana
+[12] Irwin 2023  →  Irwin AB, Martin-Hernandez D, Tobler R, Spencer J, Kostic A, Sjoberg M, Bedi V, Sinha A, Cuadros MA, Sutton CS, Kennedy 
+[13] Zhang 2022  →  Zhang Q, Wang J, Zhang H, Wang K, Liu Q. 2022. The LncRNA AK018453 regulates TRAP1/Smad signaling in IL-17-activated ast
+[14] Mathys 2023  →  Mathys H, Peng Z, Boix CA, Victor MB, Leary N, Babu S, Abdelhady G, Jiang X, Ng AP, Ghafari K, et al. 2023. Single-cell 
+[15] Maitra 2023  →  Maitra M, Mitsuhashi H, Rahimian R, Chawla A, Yang J, Fiori LM, Davoli MA, Perlman K, Aouabed Z, Mash DC, et al. 2023. C
+[16] Limone 2024  →  Limone F, Mordes DA, Couto A, Joseph BJ, Mitchell JM, Therrien M, Ghosh SD, Meyer D, Zhang Y, Goldman M, et al. 2024. Si
+[17] Chen 2022  →  Chen J, Hu Z, Sun S, Tan Q, Wang Y, Yu Q, Zong L, Hong L, Xiao J, Shen T, King I, Li Y. 2022. Interpretable RNA Foundati
+[18] Lorenz 2011  →  Lorenz R, Bernhart SH, Höner Zu Siederdissen C, Tafer H, Flamm C, Stadler PF, Hofacker IL. 2011. ViennaRNA Package 2.0. 
+[19] Gabitto 2024  →  Gabitto MI, Travaglini KJ, Rachleff VM, Kaplan ES, Long B, Ariza J, Ding Y, Mahoney JT, Dee N, Goldy J, et al. 2024. Int
+[20] Hawrylycz 2024  →  Hawrylycz M, Martone ME, Ascoli GA, Bjaalie JG, Dong HW, Ghosh SS, Gillis J, Hertzano R, Haynor DR, Hof PR, et al. 2024.
+[21] CZI 2025  →  CZI Cell Science Program, Abdulla S, Aevermann B, Assis P, Badajoz S, Bell SM, Bezzi E, Cakir B, Chaffer J, Chambers S, 
+[22] Gittings 2023  →  Gittings LM, Alsop EB, Antone J, Singer M, Whitsett TG, Sattler R, Van Keuren-Jensen K. 2023. Cryptic exon detection and
+[23] Fagiani 2025  →  Fagiani F, Pedrini E, Taverna S, Brambilla E, Murtaj V, Podini P, Scalabrino G, Quattrini A, Comi G, Furlan R, Martino G
+[24] Wolf 2018  →  Wolf FA, Angerer P, Theis FJ. 2018. SCANPY: large-scale single-cell gene expression data analysis. Genome Biol 19:15.
+[25] Virshup 2021  →  Virshup I, Rybakov S, Theis FJ, Angerer P, Wolf FA. 2021. anndata: Annotated data. bioRxiv. doi:10.1101/2021.12.16.47300
+[26] Love 2014  →  Love MI, Huber W, Anders S. 2014. Moderated estimation of fold change and dispersion for RNA-seq data with DESeq2. Genom
+[27] Muzellec 2023  →  Muzellec B, Telenczuk M, Cabeli V, Andreux M. 2023. PyDESeq2: a python package for bulk RNA-seq differential expression 
+[28] Raudvere 2019  →  Raudvere U, Kolberg L, Kuzmin I, Arak T, Adler P, Peterson H, Vilo J. 2019. g:Profiler: a web server for functional enri
+[29] Yates 2020  →  Yates AD, Achuthan P, Akanni W, Allen J, Allen J, Alvarez-Jarreta J, Amode MR, Armean IM, Azov AG, Bennett R, et al. 202
+[30] Paszke 2019  →  Paszke A, Gross S, Massa F, Lerer A, Bradbury J, Chanan G, Killeen T, Lin Z, Gimelshein N, Antiga L, et al. 2019. PyTorc
+[31] Sharova 2009  →  Sharova LV, Sharov AA, Nedorezov T, Piao Y, Shaik N, Ko MS. 2009. Database for mRNA half-life of 19 977 genes obtained b
+[32] Pedregosa 2011  →  Pedregosa F, Varoquaux G, Gramfort A, Michel V, Thirion B, Grisel O, Blondel M, Prettenhofer P, Weiss R, Dubourg V, et a
+[33] Britsch 2001  →  Britsch S, Goerich DE, Riethmacher D, Peirano RI, Rossner M, Nave KA, Birchmeier C, Wegner M. 2001. The transcription fa
+[34] Stolt 2002  →  Stolt CC, Rehberg S, Ader M, Lommes P, Riethmacher D, Schachner M, Bartsch U, Wegner M. 2002. Terminal differentiation o
+[35] Ng 2013  →  Ng SY, Bogu GK, Soh BS, Stanton LW. 2013. The long noncoding RNA RMST interacts with SOX2 to regulate neurogenesis. Mol 
+[36] Tani 2025a  →  Tani H. 2025a. RMST: a long noncoding RNA involved in cancer and disease. J Biochem. doi:10.1093/jb/mvae107.
+[37] Levey 2021  →  Levey DF, Stein MB, Wendt FR, Pathak GA, Zhou H, Aslan M, Quaden R, Harrington KM, Nuñez YZ, Overstreet C, et al. 2021. 
+[38] Anderson 2016  →  Anderson MA, Burda JE, Ren Y, Ao Y, O'Shea TM, Kawaguchi R, Coppola G, Khakh BS, Deming TJ, Sofroniew MV. 2016. Astrocyt
+[39] Mosbach 2021  →  Mosbach M, Andriushchenko M, Klakow D. 2021. On the stability of fine-tuning BERT: Misconceptions, explanations, and str
+[40] Schwalb 2016  →  Schwalb B, Michel M, Zacher B, Frühauf K, Demel C, Tresch A, Gagneur J, Cramer P. 2016. TT-seq maps the human transient 
+[41] Herzog 2017  →  Herzog VA, Reichholf B, Neumann T, Rescheneder P, Bhat P, Burkard TR, Wlotzka W, von Haeseler A, Zuber J, Ameres SL. 201
+[42] Engreitz 2016  →  Engreitz JM, Haines JE, Perez EM, Munson G, Chen J, Kane M, McDonel PE, Guttman M, Lander ES. 2016. Local regulation of 
+[43] Faghihi 2008  →  Faghihi MA, Modarresi F, Khalil AM, Wood DE, Sahagan BG, Morgan TE, Finch CE, St Laurent G 3rd, Kenny PJ, Wahlestedt C. 
+[44] Tani 2025b  →  Tani H. 2025b. Biomolecules Interacting with Long Noncoding RNAs. Biology (Basel) 14:1–24.
+[45] Sofroniew 2009  →  Sofroniew MV. 2009. Molecular dissection of reactive astrogliosis and glial scar formation. Trends Neurosci 32:638–647.
+[46] Tani 2012  →  Tani H, Mizutani R, Salam KA, Tano K, Ijiri K, Wakamatsu A, Isogai T, Suzuki Y, Akimitsu N. 2012. Genome-wide determinat
+[47] Patel 2026  →  Patel JC, Veerappa A, Guda C. 2026. An explainable-AI framework reveals novel lncRNAs specific for breast cancer subtype
+[48] Zhou 2026  →  Zhou Y, Cui J, Yin H, Liu S, Bing F, Cao R, Wei H, Cao Z. 2026. A novel deep learning-driven framework for improving lnc
+[49] Tani 2025c  →  Tani H. 2025c. Metabolic labeling of RNA using ribonucleoside analogs enables the evaluation of RNA synthesis and decay.

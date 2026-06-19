@@ -37,7 +37,8 @@ CLASS_COLORS = {
 SINGLE_COL = 3.5  # ~89 mm
 DOUBLE_COL = 7.2  # ~183 mm
 
-DEFAULT_DPI = 300
+import os
+DEFAULT_DPI = int(os.environ.get("FIG_DPI", "300"))
 
 
 def apply_style():
@@ -70,7 +71,7 @@ def apply_style():
 def save_figure(fig, basename, formats=("png", "tif")):
     """Save figure in multiple formats. TIF is LZW-compressed for submission."""
     from pathlib import Path
-    out_dir = Path("manuscript/v1_draft/figures")
+    out_dir = Path(os.environ.get("FIG_OUT_DIR", "manuscript/v1_draft/figures"))
     out_dir.mkdir(parents=True, exist_ok=True)
     saved = []
     for fmt in formats:

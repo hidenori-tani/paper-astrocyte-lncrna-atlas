@@ -1,0 +1,1292 @@
+[
+  {
+    "num": 1,
+    "ref_first_author": "Khakh",
+    "year": "2015",
+    "title_hint": "Diversity of astrocyte functions and phenotypes in neural circuits",
+    "source": "PubMed",
+    "query_result": {
+      "status": "ok",
+      "candidates": [
+        {
+          "pmid": "26108722",
+          "title": "Diversity of astrocyte functions and phenotypes in neural circuits.",
+          "doi": "10.1038/nn.4043",
+          "overlap": 1.0
+        },
+        {
+          "pmid": "25894291",
+          "title": "Ca(2+) signaling in astrocytes from Ip3r2(-/-) mice in brain slices and during startle responses in vivo.",
+          "doi": "10.1038/nn.4001",
+          "overlap": 0.0
+        }
+      ],
+      "best": {
+        "pmid": "26108722",
+        "title": "Diversity of astrocyte functions and phenotypes in neural circuits.",
+        "doi": "10.1038/nn.4043",
+        "overlap": 1.0
+      }
+    }
+  },
+  {
+    "num": 2,
+    "ref_first_author": "Liddelow",
+    "year": "2017",
+    "title_hint": "Neurotoxic reactive astrocytes are induced by activated microglia",
+    "source": "PubMed",
+    "query_result": {
+      "status": "ok",
+      "candidates": [
+        {
+          "pmid": "28099414",
+          "title": "Neurotoxic reactive astrocytes are induced by activated microglia.",
+          "doi": "10.1038/nature21029",
+          "overlap": 1.0
+        },
+        {
+          "pmid": "28959956",
+          "title": "ApoE4 markedly exacerbates tau-mediated neurodegeneration in a mouse model of tauopathy.",
+          "doi": "10.1038/nature24016",
+          "overlap": 0.0
+        },
+        {
+          "pmid": "28836597",
+          "title": "Neurobiology: Diversity reaches the stars.",
+          "doi": "10.1038/548396a",
+          "overlap": 0.0
+        }
+      ],
+      "best": {
+        "pmid": "28099414",
+        "title": "Neurotoxic reactive astrocytes are induced by activated microglia.",
+        "doi": "10.1038/nature21029",
+        "overlap": 1.0
+      }
+    }
+  },
+  {
+    "num": 3,
+    "ref_first_author": "Mathys",
+    "year": "2019",
+    "title_hint": "Single-cell transcriptomic analysis of Alzheimer's disease",
+    "source": "PubMed",
+    "query_result": {
+      "status": "ok",
+      "candidates": [
+        {
+          "pmid": "31042697",
+          "title": "Single-cell transcriptomic analysis of Alzheimer's disease.",
+          "doi": "10.1038/s41586-019-1195-2",
+          "overlap": 1.0
+        },
+        {
+          "pmid": "31209304",
+          "title": "Author Correction: Single-cell transcriptomic analysis of Alzheimer's disease.",
+          "doi": "10.1038/s41586-019-1329-6",
+          "overlap": 0.7142857142857143
+        }
+      ],
+      "best": {
+        "pmid": "31042697",
+        "title": "Single-cell transcriptomic analysis of Alzheimer's disease.",
+        "doi": "10.1038/s41586-019-1195-2",
+        "overlap": 1.0
+      }
+    }
+  },
+  {
+    "num": 4,
+    "ref_first_author": "Schirmer",
+    "year": "2019",
+    "title_hint": "Neuronal vulnerability and multilineage diversity in multiple sclerosis",
+    "source": "PubMed",
+    "query_result": {
+      "status": "ok",
+      "candidates": [
+        {
+          "pmid": "31316211",
+          "title": "Neuronal vulnerability and multilineage diversity in multiple sclerosis.",
+          "doi": "10.1038/s41586-019-1404-z",
+          "overlap": 1.0
+        },
+        {
+          "pmid": "31142855",
+          "title": "Multi-omics of the gut microbial ecosystem in inflammatory bowel diseases.",
+          "doi": "10.1038/s41586-019-1237-9",
+          "overlap": 0.0
+        }
+      ],
+      "best": {
+        "pmid": "31316211",
+        "title": "Neuronal vulnerability and multilineage diversity in multiple sclerosis.",
+        "doi": "10.1038/s41586-019-1404-z",
+        "overlap": 1.0
+      }
+    }
+  },
+  {
+    "num": 5,
+    "ref_first_author": "Nagy",
+    "year": "2020",
+    "title_hint": "Single-nucleus transcriptomics of the prefrontal cortex in major depressive disorder implicates olig",
+    "source": "PubMed",
+    "query_result": {
+      "status": "ok",
+      "candidates": [
+        {
+          "pmid": "32341540",
+          "title": "Single-nucleus transcriptomics of the prefrontal cortex in major depressive disorder implicates oligodendrocyte precursor cells and excitatory neurons.",
+          "doi": "10.1038/s41593-020-0621-y",
+          "overlap": 1.0
+        }
+      ],
+      "best": {
+        "pmid": "32341540",
+        "title": "Single-nucleus transcriptomics of the prefrontal cortex in major depressive disorder implicates oligodendrocyte precursor cells and excitatory neurons.",
+        "doi": "10.1038/s41593-020-0621-y",
+        "overlap": 1.0
+      }
+    }
+  },
+  {
+    "num": 6,
+    "ref_first_author": "Escartin",
+    "year": "2021",
+    "title_hint": "Reactive astrocyte nomenclature, definitions, and future directions",
+    "source": "PubMed",
+    "query_result": {
+      "status": "ok",
+      "candidates": [
+        {
+          "pmid": "33589835",
+          "title": "Reactive astrocyte nomenclature, definitions, and future directions.",
+          "doi": "10.1038/s41593-020-00783-4",
+          "overlap": 1.0
+        }
+      ],
+      "best": {
+        "pmid": "33589835",
+        "title": "Reactive astrocyte nomenclature, definitions, and future directions.",
+        "doi": "10.1038/s41593-020-00783-4",
+        "overlap": 1.0
+      }
+    }
+  },
+  {
+    "num": 7,
+    "ref_first_author": "Habib",
+    "year": "2020",
+    "title_hint": "Disease-associated astrocytes in Alzheimer's disease and aging",
+    "source": "PubMed",
+    "query_result": {
+      "status": "ok",
+      "candidates": [
+        {
+          "pmid": "32341542",
+          "title": "Disease-associated astrocytes in Alzheimer's disease and aging.",
+          "doi": "10.1038/s41593-020-0624-8",
+          "overlap": 1.0
+        }
+      ],
+      "best": {
+        "pmid": "32341542",
+        "title": "Disease-associated astrocytes in Alzheimer's disease and aging.",
+        "doi": "10.1038/s41593-020-0624-8",
+        "overlap": 1.0
+      }
+    }
+  },
+  {
+    "num": 8,
+    "ref_first_author": "Sadick",
+    "year": "2022",
+    "title_hint": "Astrocytes and oligodendrocytes undergo subtype-specific transcriptional changes in Alzheimer's dise",
+    "source": "PubMed",
+    "query_result": {
+      "status": "ok",
+      "candidates": [
+        {
+          "pmid": "35381189",
+          "title": "Astrocytes and oligodendrocytes undergo subtype-specific transcriptional changes in Alzheimer's disease.",
+          "doi": "10.1016/j.neuron.2022.03.008",
+          "overlap": 1.0
+        }
+      ],
+      "best": {
+        "pmid": "35381189",
+        "title": "Astrocytes and oligodendrocytes undergo subtype-specific transcriptional changes in Alzheimer's disease.",
+        "doi": "10.1016/j.neuron.2022.03.008",
+        "overlap": 1.0
+      }
+    }
+  },
+  {
+    "num": 9,
+    "ref_first_author": "Statello",
+    "year": "2021",
+    "title_hint": "Gene regulation by long non-coding RNAs and its biological functions",
+    "source": "PubMed",
+    "query_result": {
+      "status": "ok",
+      "candidates": [
+        {
+          "pmid": "33353982",
+          "title": "Gene regulation by long non-coding RNAs and its biological functions.",
+          "doi": "10.1038/s41580-020-00315-9",
+          "overlap": 1.0
+        },
+        {
+          "pmid": "33420484",
+          "title": "Author Correction: Gene regulation by long non-coding RNAs and its biological functions.",
+          "doi": "10.1038/s41580-021-00330-4",
+          "overlap": 0.8
+        }
+      ],
+      "best": {
+        "pmid": "33353982",
+        "title": "Gene regulation by long non-coding RNAs and its biological functions.",
+        "doi": "10.1038/s41580-020-00315-9",
+        "overlap": 1.0
+      }
+    }
+  },
+  {
+    "num": 10,
+    "ref_first_author": "Tani",
+    "year": "2017",
+    "title_hint": "Short-lived non-coding transcripts (SLiTs): Clues to regulatory long non-coding RNA",
+    "source": "PubMed",
+    "query_result": {
+      "status": "ok",
+      "candidates": [
+        {
+          "pmid": "28190799",
+          "title": "Short-lived non-coding transcripts (SLiTs): Clues to regulatory long non-coding RNA.",
+          "doi": "10.5582/ddt.2017.01002",
+          "overlap": 1.0
+        },
+        {
+          "pmid": "29162775",
+          "title": "Effect of methyl p-hydroxybenzoate on the culture of mammalian cell.",
+          "doi": "10.5582/ddt.2017.01054",
+          "overlap": 0.0
+        }
+      ],
+      "best": {
+        "pmid": "28190799",
+        "title": "Short-lived non-coding transcripts (SLiTs): Clues to regulatory long non-coding RNA.",
+        "doi": "10.5582/ddt.2017.01002",
+        "overlap": 1.0
+      }
+    }
+  },
+  {
+    "num": 11,
+    "ref_first_author": "Schröder",
+    "year": "2024",
+    "title_hint": "PRDM16-DT is a novel lncRNA that regulates astrocyte function in Alzheimer's disease",
+    "source": "PubMed",
+    "query_result": {
+      "status": "ok",
+      "candidates": [
+        {
+          "pmid": "39207536",
+          "title": "PRDM16-DT is a novel lncRNA that regulates astrocyte function in Alzheimer's disease.",
+          "doi": "10.1007/s00401-024-02787-x",
+          "overlap": 1.0
+        }
+      ],
+      "best": {
+        "pmid": "39207536",
+        "title": "PRDM16-DT is a novel lncRNA that regulates astrocyte function in Alzheimer's disease.",
+        "doi": "10.1007/s00401-024-02787-x",
+        "overlap": 1.0
+      }
+    }
+  },
+  {
+    "num": 12,
+    "ref_first_author": "Irwin",
+    "year": "2023",
+    "title_hint": "The lncRNA Neat1 is associated with astrocyte reactivity and memory deficits in a mouse model of Alz",
+    "source": "CrossRef",
+    "query_result": {
+      "status": "ok",
+      "best": {
+        "doi": "10.1101/2023.05.10.540214",
+        "title": "Thrombocytopenia Independently Leads to Monocyte Immune Dysfunction",
+        "overlap": 0.0,
+        "type": "posted-content"
+      }
+    }
+  },
+  {
+    "num": 13,
+    "ref_first_author": "Zhang",
+    "year": "2022",
+    "title_hint": "The LncRNA AK018453 regulates TRAP1/Smad signaling in IL-17-activated astrocytes: A potential role i",
+    "source": "PubMed",
+    "query_result": {
+      "status": "ok",
+      "candidates": [
+        {
+          "pmid": "35778934",
+          "title": "The LncRNA AK018453 regulates TRAP1/Smad signaling in IL-17-activated astrocytes: A potential role in EAE pathogenesis.",
+          "doi": "10.1002/glia.24239",
+          "overlap": 1.0
+        },
+        {
+          "pmid": "35775976",
+          "title": "Potassium channel K(ir) 4.1 regulates oligodendrocyte differentiation via intracellular pH regulation.",
+          "doi": "10.1002/glia.24240",
+          "overlap": 0.08333333333333333
+        },
+        {
+          "pmid": "36484493",
+          "title": "Electrical stimulation accelerates Wallerian degeneration and promotes nerve regeneration after sciatic nerve injury.",
+          "doi": "10.1002/glia.24309",
+          "overlap": 0.0
+        }
+      ],
+      "best": {
+        "pmid": "35778934",
+        "title": "The LncRNA AK018453 regulates TRAP1/Smad signaling in IL-17-activated astrocytes: A potential role in EAE pathogenesis.",
+        "doi": "10.1002/glia.24239",
+        "overlap": 1.0
+      }
+    }
+  },
+  {
+    "num": 14,
+    "ref_first_author": "Mathys",
+    "year": "2023",
+    "title_hint": "Single-cell atlas reveals correlates of high cognitive function, dementia, and resilience to Alzheim",
+    "source": "PubMed",
+    "query_result": {
+      "status": "ok",
+      "candidates": [
+        {
+          "pmid": "37774677",
+          "title": "Single-cell atlas reveals correlates of high cognitive function, dementia, and resilience to Alzheimer's disease pathology.",
+          "doi": "10.1016/j.cell.2023.08.039",
+          "overlap": 1.0
+        },
+        {
+          "pmid": "37774680",
+          "title": "Epigenomic dissection of Alzheimer's disease pinpoints causal variants and reveals epigenome erosion.",
+          "doi": "10.1016/j.cell.2023.08.040",
+          "overlap": 0.25
+        },
+        {
+          "pmid": "37774678",
+          "title": "Human microglial state dynamics in Alzheimer's disease progression.",
+          "doi": "10.1016/j.cell.2023.08.037",
+          "overlap": 0.16666666666666666
+        }
+      ],
+      "best": {
+        "pmid": "37774677",
+        "title": "Single-cell atlas reveals correlates of high cognitive function, dementia, and resilience to Alzheimer's disease pathology.",
+        "doi": "10.1016/j.cell.2023.08.039",
+        "overlap": 1.0
+      }
+    }
+  },
+  {
+    "num": 15,
+    "ref_first_author": "Maitra",
+    "year": "2023",
+    "title_hint": "Cell type specific transcriptomic differences in depression show similar patterns between males and ",
+    "source": "PubMed",
+    "query_result": {
+      "status": "ok",
+      "candidates": [
+        {
+          "pmid": "37217515",
+          "title": "Cell type specific transcriptomic differences in depression show similar patterns between males and females but implicate distinct cell types and genes.",
+          "doi": "10.1038/s41467-023-38530-5",
+          "overlap": 1.0
+        }
+      ],
+      "best": {
+        "pmid": "37217515",
+        "title": "Cell type specific transcriptomic differences in depression show similar patterns between males and females but implicate distinct cell types and genes.",
+        "doi": "10.1038/s41467-023-38530-5",
+        "overlap": 1.0
+      }
+    }
+  },
+  {
+    "num": 16,
+    "ref_first_author": "Limone",
+    "year": "2024",
+    "title_hint": "Single-nucleus sequencing reveals enriched expression of genetic risk factors in extratelencephalic ",
+    "source": "PubMed",
+    "query_result": {
+      "status": "ok",
+      "candidates": [
+        {
+          "pmid": "38907103",
+          "title": "Single-nucleus sequencing reveals enriched expression of genetic risk factors in extratelencephalic neurons sensitive to degeneration in ALS.",
+          "doi": "10.1038/s43587-024-00640-0",
+          "overlap": 0.9230769230769231
+        }
+      ],
+      "best": {
+        "pmid": "38907103",
+        "title": "Single-nucleus sequencing reveals enriched expression of genetic risk factors in extratelencephalic neurons sensitive to degeneration in ALS.",
+        "doi": "10.1038/s43587-024-00640-0",
+        "overlap": 0.9230769230769231
+      }
+    }
+  },
+  {
+    "num": 17,
+    "ref_first_author": "Chen",
+    "year": "2022",
+    "title_hint": "Interpretable RNA Foundation Model from Unannotated Data",
+    "source": "CrossRef",
+    "query_result": {
+      "status": "ok",
+      "best": {
+        "doi": "10.1101/2022.08.06.503062",
+        "title": "Interpretable RNA Foundation Model from Unannotated Data for Highly Accurate RNA Structure and Function Predictions",
+        "overlap": 0.5454545454545454,
+        "type": "posted-content"
+      }
+    }
+  },
+  {
+    "num": 18,
+    "ref_first_author": "Lorenz",
+    "year": "2011",
+    "title_hint": "ViennaRNA Package 2.0",
+    "source": "PubMed",
+    "query_result": {
+      "status": "ok",
+      "candidates": [
+        {
+          "pmid": "22115189",
+          "title": "ViennaRNA Package 2.0.",
+          "doi": "10.1186/1748-7188-6-26",
+          "overlap": 1.0
+        }
+      ],
+      "best": {
+        "pmid": "22115189",
+        "title": "ViennaRNA Package 2.0.",
+        "doi": "10.1186/1748-7188-6-26",
+        "overlap": 1.0
+      }
+    }
+  },
+  {
+    "num": 19,
+    "ref_first_author": "Gabitto",
+    "year": "2024",
+    "title_hint": "Integrated multimodal cell atlas of Alzheimer's disease",
+    "source": "PubMed",
+    "query_result": {
+      "status": "ok",
+      "candidates": [
+        {
+          "pmid": "39402379",
+          "title": "Integrated multimodal cell atlas of Alzheimer's disease.",
+          "doi": "10.1038/s41593-024-01774-5",
+          "overlap": 1.0
+        }
+      ],
+      "best": {
+        "pmid": "39402379",
+        "title": "Integrated multimodal cell atlas of Alzheimer's disease.",
+        "doi": "10.1038/s41593-024-01774-5",
+        "overlap": 1.0
+      }
+    }
+  },
+  {
+    "num": 20,
+    "ref_first_author": "Hawrylycz",
+    "year": "2024",
+    "title_hint": "SEA-AD is a multimodal cellular atlas and resource for Alzheimer's disease",
+    "source": "PubMed",
+    "query_result": {
+      "status": "ok",
+      "candidates": [
+        {
+          "pmid": "39402332",
+          "title": "SEA-AD is a multimodal cellular atlas and resource for Alzheimer's disease.",
+          "doi": "10.1038/s43587-024-00719-8",
+          "overlap": 1.0
+        }
+      ],
+      "best": {
+        "pmid": "39402332",
+        "title": "SEA-AD is a multimodal cellular atlas and resource for Alzheimer's disease.",
+        "doi": "10.1038/s43587-024-00719-8",
+        "overlap": 1.0
+      }
+    }
+  },
+  {
+    "num": 21,
+    "ref_first_author": "CZI",
+    "year": "2025",
+    "title_hint": "CZ CELLxGENE Discover: a single-cell data platform for scalable exploration, analysis and modeling o",
+    "source": "PubMed",
+    "query_result": {
+      "status": "no_pmid",
+      "query": "CZI[Author] AND 2025[PDAT] AND (Nucleic Acids Res[Journal])",
+      "expected_doi": "10.1093/nar/gkae1142"
+    }
+  },
+  {
+    "num": 22,
+    "ref_first_author": "Gittings",
+    "year": "2023",
+    "title_hint": "Cryptic exon detection and transcriptomic changes revealed in single-nuclei RNA sequencing of C9ORF7",
+    "source": "PubMed",
+    "query_result": {
+      "status": "ok",
+      "candidates": [
+        {
+          "pmid": "37466726",
+          "title": "Cryptic exon detection and transcriptomic changes revealed in single-nuclei RNA sequencing of C9ORF72 patients spanning the ALS-FTD spectrum.",
+          "doi": "10.1007/s00401-023-02599-5",
+          "overlap": 0.7857142857142857
+        }
+      ],
+      "best": {
+        "pmid": "37466726",
+        "title": "Cryptic exon detection and transcriptomic changes revealed in single-nuclei RNA sequencing of C9ORF72 patients spanning the ALS-FTD spectrum.",
+        "doi": "10.1007/s00401-023-02599-5",
+        "overlap": 0.7857142857142857
+      }
+    }
+  },
+  {
+    "num": 23,
+    "ref_first_author": "Fagiani",
+    "year": "2025",
+    "title_hint": "Spatially-restricted inflammation-induced senescent-like glia in multiple sclerosis and patient-deri",
+    "source": "PubMed",
+    "query_result": {
+      "status": "ok",
+      "candidates": [
+        {
+          "pmid": "41006208",
+          "title": "Spatially-restricted inflammation-induced senescent-like glia in multiple sclerosis and patient-derived organoids.",
+          "doi": "10.1038/s41467-025-63371-9",
+          "overlap": 0.8888888888888888
+        }
+      ],
+      "best": {
+        "pmid": "41006208",
+        "title": "Spatially-restricted inflammation-induced senescent-like glia in multiple sclerosis and patient-derived organoids.",
+        "doi": "10.1038/s41467-025-63371-9",
+        "overlap": 0.8888888888888888
+      }
+    }
+  },
+  {
+    "num": 24,
+    "ref_first_author": "Wolf",
+    "year": "2018",
+    "title_hint": "SCANPY: large-scale single-cell gene expression data analysis",
+    "source": "PubMed",
+    "query_result": {
+      "status": "ok",
+      "candidates": [
+        {
+          "pmid": "29409532",
+          "title": "SCANPY: large-scale single-cell gene expression data analysis.",
+          "doi": "10.1186/s13059-017-1382-0",
+          "overlap": 1.0
+        }
+      ],
+      "best": {
+        "pmid": "29409532",
+        "title": "SCANPY: large-scale single-cell gene expression data analysis.",
+        "doi": "10.1186/s13059-017-1382-0",
+        "overlap": 1.0
+      }
+    }
+  },
+  {
+    "num": 25,
+    "ref_first_author": "Virshup",
+    "year": "2021",
+    "title_hint": "anndata: Annotated data",
+    "source": "CrossRef",
+    "query_result": {
+      "status": "ok",
+      "best": {
+        "doi": "10.1101/2021.12.16.473007",
+        "title": "anndata: Annotated data",
+        "overlap": 1.0,
+        "type": "posted-content"
+      }
+    }
+  },
+  {
+    "num": 26,
+    "ref_first_author": "Love",
+    "year": "2014",
+    "title_hint": "Moderated estimation of fold change and dispersion for RNA-seq data with DESeq2",
+    "source": "PubMed",
+    "query_result": {
+      "status": "ok",
+      "candidates": [
+        {
+          "pmid": "25516281",
+          "title": "Moderated estimation of fold change and dispersion for RNA-seq data with DESeq2.",
+          "doi": "10.1186/s13059-014-0550-8",
+          "overlap": 1.0
+        },
+        {
+          "pmid": "25476604",
+          "title": "MAGeCK enables robust identification of essential genes from genome-scale CRISPR/Cas9 knockout screens.",
+          "doi": "10.1186/s13059-014-0554-4",
+          "overlap": 0.0
+        },
+        {
+          "pmid": "25315429",
+          "title": "Deletions of chromosomal regulatory boundaries are associated with congenital disease.",
+          "doi": "10.1186/s13059-014-0423-1",
+          "overlap": 0.0
+        }
+      ],
+      "best": {
+        "pmid": "25516281",
+        "title": "Moderated estimation of fold change and dispersion for RNA-seq data with DESeq2.",
+        "doi": "10.1186/s13059-014-0550-8",
+        "overlap": 1.0
+      }
+    }
+  },
+  {
+    "num": 27,
+    "ref_first_author": "Muzellec",
+    "year": "2023",
+    "title_hint": "PyDESeq2: a python package for bulk RNA-seq differential expression analysis",
+    "source": "PubMed",
+    "query_result": {
+      "status": "ok",
+      "candidates": [
+        {
+          "pmid": "37669147",
+          "title": "PyDESeq2: a python package for bulk RNA-seq differential expression analysis.",
+          "doi": "10.1093/bioinformatics/btad547",
+          "overlap": 1.0
+        }
+      ],
+      "best": {
+        "pmid": "37669147",
+        "title": "PyDESeq2: a python package for bulk RNA-seq differential expression analysis.",
+        "doi": "10.1093/bioinformatics/btad547",
+        "overlap": 1.0
+      }
+    }
+  },
+  {
+    "num": 28,
+    "ref_first_author": "Raudvere",
+    "year": "2019",
+    "title_hint": "g:Profiler: a web server for functional enrichment analysis and conversions of gene lists (2019 upda",
+    "source": "PubMed",
+    "query_result": {
+      "status": "ok",
+      "candidates": [
+        {
+          "pmid": "31066453",
+          "title": "g:Profiler: a web server for functional enrichment analysis and conversions of gene lists (2019 update).",
+          "doi": "10.1093/nar/gkz369",
+          "overlap": 1.0
+        }
+      ],
+      "best": {
+        "pmid": "31066453",
+        "title": "g:Profiler: a web server for functional enrichment analysis and conversions of gene lists (2019 update).",
+        "doi": "10.1093/nar/gkz369",
+        "overlap": 1.0
+      }
+    }
+  },
+  {
+    "num": 29,
+    "ref_first_author": "Yates",
+    "year": "2020",
+    "title_hint": "Ensembl 2020",
+    "source": "PubMed",
+    "query_result": {
+      "status": "ok",
+      "candidates": [
+        {
+          "pmid": "31691826",
+          "title": "Ensembl 2020.",
+          "doi": "10.1093/nar/gkz966",
+          "overlap": 1.0
+        },
+        {
+          "pmid": "31598706",
+          "title": "Ensembl Genomes 2020-enabling non-vertebrate genomic research.",
+          "doi": "10.1093/nar/gkz890",
+          "overlap": 0.16666666666666666
+        },
+        {
+          "pmid": "31733065",
+          "title": "PHI-base: the pathogen-host interactions database.",
+          "doi": "10.1093/nar/gkz904",
+          "overlap": 0.0
+        }
+      ],
+      "best": {
+        "pmid": "31691826",
+        "title": "Ensembl 2020.",
+        "doi": "10.1093/nar/gkz966",
+        "overlap": 1.0
+      }
+    }
+  },
+  {
+    "num": 30,
+    "ref_first_author": "Paszke",
+    "year": "2019",
+    "title_hint": "PyTorch: An imperative style, high-performance deep learning library",
+    "source": "CrossRef",
+    "query_result": {
+      "status": "ok",
+      "candidates": [
+        {
+          "doi": "10.64898/2026.03.10.710885",
+          "title": "torch-projectors: A High-Performance Differentiable Projection Library for PyTorch",
+          "overlap": 0.42857142857142855,
+          "type": "posted-content"
+        },
+        {
+          "doi": "10.1007/978-1-4842-4258-2_2",
+          "title": "Probability Distributions Using PyTorch",
+          "overlap": 0.14285714285714285,
+          "type": "book-chapter"
+        },
+        {
+          "doi": "10.1007/978-1-4842-4258-2_1",
+          "title": "Introduction to PyTorch, Tensors, and Tensor Operations",
+          "overlap": 0.14285714285714285,
+          "type": "book-chapter"
+        }
+      ],
+      "best": {
+        "doi": "10.64898/2026.03.10.710885",
+        "title": "torch-projectors: A High-Performance Differentiable Projection Library for PyTorch",
+        "overlap": 0.42857142857142855,
+        "type": "posted-content"
+      }
+    }
+  },
+  {
+    "num": 31,
+    "ref_first_author": "Sharova",
+    "year": "2009",
+    "title_hint": "Database for mRNA half-life of 19 977 genes obtained by DNA microarray analysis of pluripotent and d",
+    "source": "PubMed",
+    "query_result": {
+      "status": "ok",
+      "candidates": [
+        {
+          "pmid": "19001483",
+          "title": "Database for mRNA half-life of 19 977 genes obtained by DNA microarray analysis of pluripotent and differentiating mouse embryonic stem cells.",
+          "doi": "10.1093/dnares/dsn030",
+          "overlap": 1.0
+        },
+        {
+          "pmid": "19112179",
+          "title": "Defining developmental potency and cell lineage trajectories by expression profiling of differentiating mouse embryonic stem cells.",
+          "doi": "10.1093/dnares/dsn035",
+          "overlap": 0.3333333333333333
+        }
+      ],
+      "best": {
+        "pmid": "19001483",
+        "title": "Database for mRNA half-life of 19 977 genes obtained by DNA microarray analysis of pluripotent and differentiating mouse embryonic stem cells.",
+        "doi": "10.1093/dnares/dsn030",
+        "overlap": 1.0
+      }
+    }
+  },
+  {
+    "num": 32,
+    "ref_first_author": "Pedregosa",
+    "year": "2011",
+    "title_hint": "Scikit-learn: Machine Learning in Python",
+    "source": "PubMed",
+    "query_result": {
+      "status": "no_pmid",
+      "query": "Pedregosa[Author] AND 2011[PDAT] AND (J Mach Learn Res[Journal])",
+      "expected_doi": null
+    }
+  },
+  {
+    "num": 33,
+    "ref_first_author": "Britsch",
+    "year": "2001",
+    "title_hint": "The transcription factor Sox10 is a key regulator of peripheral glial development",
+    "source": "CrossRef",
+    "query_result": {
+      "status": "ok",
+      "best": {
+        "doi": "10.1101/gad.186601",
+        "title": "The transcription factor Sox10 is a key regulator of peripheral glial development",
+        "overlap": 1.0,
+        "type": "journal-article"
+      }
+    }
+  },
+  {
+    "num": 34,
+    "ref_first_author": "Stolt",
+    "year": "2002",
+    "title_hint": "Terminal differentiation of myelin-forming oligodendrocytes depends on the transcription factor Sox1",
+    "source": "CrossRef",
+    "query_result": {
+      "status": "ok",
+      "best": {
+        "doi": "10.1101/gad.215802",
+        "title": "Terminal differentiation of myelin-forming oligodendrocytes depends on the transcription factor Sox10",
+        "overlap": 1.0,
+        "type": "journal-article"
+      }
+    }
+  },
+  {
+    "num": 35,
+    "ref_first_author": "Ng",
+    "year": "2013",
+    "title_hint": "The long noncoding RNA RMST interacts with SOX2 to regulate neurogenesis",
+    "source": "PubMed",
+    "query_result": {
+      "status": "ok",
+      "candidates": [
+        {
+          "pmid": "23932716",
+          "title": "The long noncoding RNA RMST interacts with SOX2 to regulate neurogenesis.",
+          "doi": "10.1016/j.molcel.2013.07.017",
+          "overlap": 1.0
+        },
+        {
+          "pmid": "23727019",
+          "title": "Genome-wide kinase-chromatin interactions reveal the regulatory network of ERK signaling in human embryonic stem cells.",
+          "doi": "10.1016/j.molcel.2013.04.030",
+          "overlap": 0.0
+        },
+        {
+          "pmid": "23395001",
+          "title": "Sustained PU.1 levels balance cell-cycle regulators to prevent exhaustion of adult hematopoietic stem cells.",
+          "doi": "10.1016/j.molcel.2013.01.007",
+          "overlap": 0.0
+        }
+      ],
+      "best": {
+        "pmid": "23932716",
+        "title": "The long noncoding RNA RMST interacts with SOX2 to regulate neurogenesis.",
+        "doi": "10.1016/j.molcel.2013.07.017",
+        "overlap": 1.0
+      }
+    }
+  },
+  {
+    "num": 36,
+    "ref_first_author": "Tani",
+    "year": "2025a",
+    "title_hint": "RMST: a long noncoding RNA involved in cancer and disease",
+    "source": "PubMed",
+    "query_result": {
+      "status": "ok",
+      "candidates": [
+        {
+          "pmid": "39673327",
+          "title": "RMST: a long noncoding RNA involved in cancer and disease.",
+          "doi": "10.1093/jb/mvae083",
+          "overlap": 1.0
+        }
+      ],
+      "best": {
+        "pmid": "39673327",
+        "title": "RMST: a long noncoding RNA involved in cancer and disease.",
+        "doi": "10.1093/jb/mvae083",
+        "overlap": 1.0
+      }
+    }
+  },
+  {
+    "num": 37,
+    "ref_first_author": "Levey",
+    "year": "2021",
+    "title_hint": "Bi-ancestral depression GWAS in the Million Veteran Program and meta-analysis in >1.2 million indivi",
+    "source": "PubMed",
+    "query_result": {
+      "status": "ok",
+      "candidates": [
+        {
+          "pmid": "34045744",
+          "title": "Bi-ancestral depression GWAS in the Million Veteran Program and meta-analysis in >1.2 million individuals highlight new therapeutic directions.",
+          "doi": "10.1038/s41593-021-00860-2",
+          "overlap": 1.0
+        },
+        {
+          "pmid": "33846625",
+          "title": "Brain proteome-wide association study implicates novel proteins in depression pathogenesis.",
+          "doi": "10.1038/s41593-021-00832-6",
+          "overlap": 0.08333333333333333
+        }
+      ],
+      "best": {
+        "pmid": "34045744",
+        "title": "Bi-ancestral depression GWAS in the Million Veteran Program and meta-analysis in >1.2 million individuals highlight new therapeutic directions.",
+        "doi": "10.1038/s41593-021-00860-2",
+        "overlap": 1.0
+      }
+    }
+  },
+  {
+    "num": 38,
+    "ref_first_author": "Anderson",
+    "year": "2016",
+    "title_hint": "Astrocyte scar formation aids central nervous system axon regeneration",
+    "source": "PubMed",
+    "query_result": {
+      "status": "ok",
+      "candidates": [
+        {
+          "pmid": "27992878",
+          "title": "Aromatic and antiaromatic ring currents in a molecular nanoring.",
+          "doi": "10.1038/nature20798",
+          "overlap": 0.0
+        },
+        {
+          "pmid": "27808204",
+          "title": "Fluid dynamics: Turbulence in a quantum gas.",
+          "doi": "10.1038/539036a",
+          "overlap": 0.0
+        },
+        {
+          "pmid": "27783597",
+          "title": "Transcription of the non-coding RNA upperhand controls Hand2 expression and heart development.",
+          "doi": "10.1038/nature20128",
+          "overlap": 0.0
+        }
+      ],
+      "best": {
+        "pmid": "27992878",
+        "title": "Aromatic and antiaromatic ring currents in a molecular nanoring.",
+        "doi": "10.1038/nature20798",
+        "overlap": 0.0
+      }
+    }
+  },
+  {
+    "num": 39,
+    "ref_first_author": "Mosbach",
+    "year": "2021",
+    "title_hint": "On the stability of fine-tuning BERT: Misconceptions, explanations, and strong baselines",
+    "source": "CrossRef",
+    "query_result": {
+      "status": "ok",
+      "candidates": [
+        {
+          "doi": "10.7717/peerjcs.1248/table-1",
+          "title": "Table 1: Hyperparameters for fine-tuning BERT.",
+          "overlap": 0.2857142857142857,
+          "type": "component"
+        },
+        {
+          "doi": "10.7717/peerjcs.1312/fig-4",
+          "title": "Figure 4: Pre-training and fine-tuning BERT.",
+          "overlap": 0.2857142857142857,
+          "type": "component"
+        },
+        {
+          "doi": "10.7717/peerj-cs.3017/fig-1",
+          "title": "Figure 1: Comprehensive BERT pre-training and fine-tuning.",
+          "overlap": 0.2857142857142857,
+          "type": "component"
+        }
+      ],
+      "best": {
+        "doi": "10.7717/peerjcs.1248/table-1",
+        "title": "Table 1: Hyperparameters for fine-tuning BERT.",
+        "overlap": 0.2857142857142857,
+        "type": "component"
+      }
+    }
+  },
+  {
+    "num": 40,
+    "ref_first_author": "Schwalb",
+    "year": "2016",
+    "title_hint": "TT-seq maps the human transient transcriptome",
+    "source": "PubMed",
+    "query_result": {
+      "status": "ok",
+      "candidates": [
+        {
+          "pmid": "27257258",
+          "title": "TT-seq maps the human transient transcriptome.",
+          "doi": "10.1126/science.aad9841",
+          "overlap": 1.0
+        }
+      ],
+      "best": {
+        "pmid": "27257258",
+        "title": "TT-seq maps the human transient transcriptome.",
+        "doi": "10.1126/science.aad9841",
+        "overlap": 1.0
+      }
+    }
+  },
+  {
+    "num": 41,
+    "ref_first_author": "Herzog",
+    "year": "2017",
+    "title_hint": "Thiol-linked alkylation of RNA to assess expression dynamics",
+    "source": "PubMed",
+    "query_result": {
+      "status": "ok",
+      "candidates": [
+        {
+          "pmid": "28945705",
+          "title": "Thiol-linked alkylation of RNA to assess expression dynamics.",
+          "doi": "10.1038/nmeth.4435",
+          "overlap": 1.0
+        }
+      ],
+      "best": {
+        "pmid": "28945705",
+        "title": "Thiol-linked alkylation of RNA to assess expression dynamics.",
+        "doi": "10.1038/nmeth.4435",
+        "overlap": 1.0
+      }
+    }
+  },
+  {
+    "num": 42,
+    "ref_first_author": "Engreitz",
+    "year": "2016",
+    "title_hint": "Local regulation of gene expression by lncRNA promoters, transcription and splicing",
+    "source": "PubMed",
+    "query_result": {
+      "status": "ok",
+      "candidates": [
+        {
+          "pmid": "27783602",
+          "title": "Local regulation of gene expression by lncRNA promoters, transcription and splicing.",
+          "doi": "10.1038/nature20149",
+          "overlap": 1.0
+        }
+      ],
+      "best": {
+        "pmid": "27783602",
+        "title": "Local regulation of gene expression by lncRNA promoters, transcription and splicing.",
+        "doi": "10.1038/nature20149",
+        "overlap": 1.0
+      }
+    }
+  },
+  {
+    "num": 43,
+    "ref_first_author": "Faghihi",
+    "year": "2008",
+    "title_hint": "Expression of a noncoding RNA is elevated in Alzheimer's disease and drives rapid feed-forward regul",
+    "source": "PubMed",
+    "query_result": {
+      "status": "ok",
+      "candidates": [
+        {
+          "pmid": "18587408",
+          "title": "Expression of a noncoding RNA is elevated in Alzheimer's disease and drives rapid feed-forward regulation of beta-secretase.",
+          "doi": "10.1038/nm1784",
+          "overlap": 1.0
+        }
+      ],
+      "best": {
+        "pmid": "18587408",
+        "title": "Expression of a noncoding RNA is elevated in Alzheimer's disease and drives rapid feed-forward regulation of beta-secretase.",
+        "doi": "10.1038/nm1784",
+        "overlap": 1.0
+      }
+    }
+  },
+  {
+    "num": 44,
+    "ref_first_author": "Tani",
+    "year": "2025b",
+    "title_hint": "Biomolecules Interacting with Long Noncoding RNAs",
+    "source": "PubMed",
+    "query_result": {
+      "status": "ok",
+      "candidates": [
+        {
+          "pmid": "40282307",
+          "title": "Biomolecules Interacting with Long Noncoding RNAs.",
+          "doi": "10.3390/biology14040442",
+          "overlap": 1.0
+        },
+        {
+          "pmid": "40558389",
+          "title": "Broomrapes in Major Mediterranean Crops: From Management Strategies to Novel Approaches for Next-Generation Control.",
+          "doi": "10.3390/biotech14020040",
+          "overlap": 0.0
+        },
+        {
+          "pmid": "40004564",
+          "title": "Exploring the Genotoxic Stress Response in Primed Orphan Legume Seeds Challenged with Heat Stress.",
+          "doi": "10.3390/genes16020235",
+          "overlap": 0.0
+        }
+      ],
+      "best": {
+        "pmid": "40282307",
+        "title": "Biomolecules Interacting with Long Noncoding RNAs.",
+        "doi": "10.3390/biology14040442",
+        "overlap": 1.0
+      }
+    }
+  },
+  {
+    "num": 45,
+    "ref_first_author": "Sofroniew",
+    "year": "2009",
+    "title_hint": "Molecular dissection of reactive astrogliosis and glial scar formation",
+    "source": "PubMed",
+    "query_result": {
+      "status": "ok",
+      "candidates": [
+        {
+          "pmid": "19782411",
+          "title": "Molecular dissection of reactive astrogliosis and glial scar formation.",
+          "doi": "10.1016/j.tins.2009.08.002",
+          "overlap": 1.0
+        }
+      ],
+      "best": {
+        "pmid": "19782411",
+        "title": "Molecular dissection of reactive astrogliosis and glial scar formation.",
+        "doi": "10.1016/j.tins.2009.08.002",
+        "overlap": 1.0
+      }
+    }
+  },
+  {
+    "num": 46,
+    "ref_first_author": "Tani",
+    "year": "2012",
+    "title_hint": "Genome-wide determination of RNA stability reveals hundreds of short-lived noncoding transcripts in ",
+    "source": "CrossRef",
+    "query_result": {
+      "status": "ok",
+      "best": {
+        "doi": "10.1101/gr.130559.111",
+        "title": "Genome-wide determination of RNA stability reveals hundreds of short-lived noncoding transcripts in mammals",
+        "overlap": 1.0,
+        "type": "journal-article"
+      }
+    }
+  },
+  {
+    "num": 47,
+    "ref_first_author": "Patel",
+    "year": "2026",
+    "title_hint": "An explainable-AI framework reveals novel lncRNAs specific for breast cancer subtypes",
+    "source": "CrossRef",
+    "query_result": {
+      "status": "ok",
+      "candidates": [
+        {
+          "doi": "10.3389/fbinf.2026.1760987",
+          "title": "An explainable-AI framework reveals novel lncRNAs specific for breast cancer subtypes",
+          "overlap": 1.0,
+          "type": "journal-article"
+        },
+        {
+          "doi": "10.5220/0014336500004052",
+          "title": "Adaptive Multimodal Temporal Feature Attribution (AMTFA): A Novel Explainable AI Framework for IoT Intrusion Detection",
+          "overlap": 0.16666666666666666,
+          "type": "proceedings-article"
+        },
+        {
+          "doi": "10.1109/southeastcon63549.2026.11476692",
+          "title": "Robust and Explainable RIC-Based AI Controllers for 6G RAN Automation",
+          "overlap": 0.0,
+          "type": "proceedings-article"
+        }
+      ],
+      "best": {
+        "doi": "10.3389/fbinf.2026.1760987",
+        "title": "An explainable-AI framework reveals novel lncRNAs specific for breast cancer subtypes",
+        "overlap": 1.0,
+        "type": "journal-article"
+      }
+    }
+  },
+  {
+    "num": 48,
+    "ref_first_author": "Zhou",
+    "year": "2026",
+    "title_hint": "A novel deep learning-driven framework for improving lncRNA comprehensive annotation with LncADeep 2",
+    "source": "CrossRef",
+    "query_result": {
+      "status": "ok",
+      "candidates": [
+        {
+          "doi": "10.23977/jeis.2026.110106",
+          "title": "Sentiment-Driven Stock Market Forecasting with a Hybrid Deep Learning Framework",
+          "overlap": 0.2222222222222222,
+          "type": "journal-article"
+        },
+        {
+          "doi": "10.54216/jcim.180101",
+          "title": "A Novel Intrusion Detection Framework Combining Light Feature Engineering, GAN-Based Feature Generation, and Attention-Driven Deep Learning for IoT MQTT Security",
+          "overlap": 0.1875,
+          "type": "journal-article"
+        },
+        {
+          "doi": "10.47191/ijmcr/v14ispc3.39",
+          "title": "Decoding Minds through Machines: A Transformer-Driven Deep Learning Framework for Mental Health Text Classification",
+          "overlap": 0.16666666666666666,
+          "type": "journal-article"
+        }
+      ],
+      "best": {
+        "doi": "10.23977/jeis.2026.110106",
+        "title": "Sentiment-Driven Stock Market Forecasting with a Hybrid Deep Learning Framework",
+        "overlap": 0.2222222222222222,
+        "type": "journal-article"
+      }
+    }
+  },
+  {
+    "num": 49,
+    "ref_first_author": "Tani",
+    "year": "2025c",
+    "title_hint": "Metabolic labeling of RNA using ribonucleoside analogs enables the evaluation of RNA synthesis and d",
+    "source": "PubMed",
+    "query_result": {
+      "status": "ok",
+      "candidates": [
+        {
+          "pmid": "39699752",
+          "title": "Metabolic labeling of RNA using ribonucleoside analogs enables the evaluation of RNA synthesis and degradation rates.",
+          "doi": "10.1007/s44211-024-00704-6",
+          "overlap": 0.8181818181818182
+        }
+      ],
+      "best": {
+        "pmid": "39699752",
+        "title": "Metabolic labeling of RNA using ribonucleoside analogs enables the evaluation of RNA synthesis and degradation rates.",
+        "doi": "10.1007/s44211-024-00704-6",
+        "overlap": 0.8181818181818182
+      }
+    }
+  }
+]

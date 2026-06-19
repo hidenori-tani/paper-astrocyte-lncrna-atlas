@@ -1,0 +1,46 @@
+# DOI lookup log (curl-based)
+
+[1] +DOI pmid=26108722 score=1.00: 10.1038/nn.4043
+[2] +DOI pmid=28099414 score=1.00: 10.1038/nature21029
+[3] +DOI pmid=31042697 score=1.00: 10.1038/s41586-019-1195-2
+[4] +DOI pmid=31316211 score=1.00: 10.1038/s41586-019-1404-z
+[5] +DOI pmid=32341540 score=1.00: 10.1038/s41593-020-0621-y
+[6] +DOI pmid=33589835 score=1.00: 10.1038/s41593-020-00783-4
+[7] +DOI pmid=32341542 score=1.00: 10.1038/s41593-020-0624-8
+[8] +DOI pmid=35381189 score=1.00: 10.1016/j.neuron.2022.03.008
+[9] +DOI pmid=33353982 score=1.00: 10.1038/s41580-020-00315-9
+[10] +DOI pmid=28190799 score=1.00: 10.5582/ddt.2017.01002
+[11] +DOI pmid=39207536 score=1.00: 10.1007/s00401-024-02787-x
+[13] +DOI pmid=35778934 score=1.00: 10.1002/glia.24239
+[14] +DOI pmid=37774677 score=1.00: 10.1016/j.cell.2023.08.039
+[15] +DOI pmid=37217515 score=1.00: 10.1038/s41467-023-38530-5
+[16] +DOI pmid=38907103 score=0.92: 10.1038/s43587-024-00640-0
+[18] +DOI pmid=22115189 score=1.00: 10.1186/1748-7188-6-26
+[19] +DOI pmid=39402379 score=1.00: 10.1038/s41593-024-01774-5
+[20] +DOI pmid=39402332 score=1.00: 10.1038/s43587-024-00719-8
+[21] FAIL: no pmid: q=CZI[Author] AND 2025[PDAT] AND (Nucleic Acids Res[Journal]) | CZ CELLxGENE Discover: a single-cell data platform for scala
+[22] +DOI pmid=37466726 score=0.79: 10.1007/s00401-023-02599-5
+[23] +DOI pmid=41006208 score=0.89: 10.1038/s41467-025-63371-9
+[24] +DOI pmid=29409532 score=1.00: 10.1186/s13059-017-1382-0
+[26] +DOI pmid=25516281 score=1.00: 10.1186/s13059-014-0550-8
+[27] +DOI pmid=37669147 score=1.00: 10.1093/bioinformatics/btad547
+[28] +DOI pmid=31066453 score=1.00: 10.1093/nar/gkz369
+[29] +DOI pmid=31691826 score=1.00: 10.1093/nar/gkz966
+[30] FAIL: no pmid: q=Paszke[Author] AND 2019[PDAT] AND (Vol[Journal]) | PyTorch: An imperative style, high-performance deep learning
+[31] +DOI pmid=19001483 score=1.00: 10.1093/dnares/dsn030
+[32] FAIL: no pmid: q=Pedregosa[Author] AND 2011[PDAT] AND (J Mach Learn Res[Journal]) | Scikit-learn: Machine Learning in Python
+[33] +DOI pmid=11156606 score=1.00: 10.1101/gad.186601
+[34] +DOI pmid=11799060 score=1.00: 10.1101/gad.215802
+[35] +DOI pmid=23932716 score=1.00: 10.1016/j.molcel.2013.07.017
+[37] +DOI pmid=34045744 score=1.00: 10.1038/s41593-021-00860-2
+[38] FAIL: low overlap score=0.00 | Astrocyte scar formation aids central nervous system axon re
+[39] SKIP unparseable: 39. Mosbach M, Andriushchenko M, Klakow D (2021) On the stability of fine-tuning
+[40] +DOI pmid=27257258 score=1.00: 10.1126/science.aad9841
+[41] +DOI pmid=28945705 score=1.00: 10.1038/nmeth.4435
+[42] +DOI pmid=27783602 score=1.00: 10.1038/nature20149
+[43] +DOI pmid=18587408 score=1.00: 10.1038/nm1784
+[44] +DOI pmid=40282307 score=1.00: 10.3390/biology14040442
+[45] +DOI pmid=19782411 score=1.00: 10.1016/j.tins.2009.08.002
+[46] +DOI pmid=22369889 score=1.00: 10.1101/gr.130559.111
+[47] SKIP preprint/conf: An explainable-AI framework reveals novel lncRNAs specific f
+[48] SKIP preprint/conf: A novel deep learning-driven framework for improving lncRNA 

@@ -1,0 +1,33 @@
+# Statements and Declarations
+
+## Funding
+
+No funds, grants, or other support were received during the preparation of this manuscript.
+
+## Competing Interests
+
+The author has no relevant financial or non-financial interests to disclose.
+
+## Author Contributions
+
+H.T. conceived the study, designed the analyses, performed all computational work, interpreted the results, and wrote the manuscript.
+
+## Ethics Approval
+
+This study did not involve any new human or animal subjects. All single-nucleus RNA sequencing datasets analysed in this work are publicly available, de-identified human cortical tissue datasets generated and released by the original consortia under their own ethics approvals. No additional institutional review board (IRB) approval was required.
+
+## Consent to Participate
+
+Not applicable. The original studies obtained informed consent from participants or appropriate next of kin; the public releases of these datasets contain only de-identified data.
+
+## Consent to Publish
+
+Not applicable. No individually identifiable participant data are included in this manuscript.
+
+## Data Availability
+
+All single-nucleus RNA sequencing datasets analysed in this study are publicly available through their original sources. Specifically: the Seattle Alzheimer's Disease Brain Cell Atlas (SEA-AD) middle temporal gyrus astrocyte subset is available via the Chan Zuckerberg Initiative CELLxGENE Discover platform (https://cellxgene.cziscience.com); the C9orf72-amyotrophic lateral sclerosis (ALS) dataset is available via CELLxGENE (collection ID aee9c366-f2fb-470b-8937-577d5d87d3fc); the multiple sclerosis (MS) dataset is available via the National Center for Biotechnology Information Gene Expression Omnibus (GEO) accession GSE277430; and the major depressive disorder (MDD) dataset is available via GEO accession GSE262854. Processed analytic output—including the pan-neuroinflammation long non-coding RNA core panel and the F5 ablation results—is provided as Supplementary Tables 1–6.
+
+## Code Availability
+
+All custom analysis code is publicly available at https://github.com/hidenori-tani/paper-astrocyte-lncrna-atlas under an MIT licence. The repository includes the data ingestion, quality control, cross-disorder integration, functional enrichment, F5 multimodal classifier, cross-modal attention variant, reference verification, and figure-builder scripts used in this study.
