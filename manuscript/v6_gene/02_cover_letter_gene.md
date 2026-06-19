@@ -19,7 +19,7 @@ Reactive astrocyte transitions are central to the pathology of many neurological
 
 The main advances are:
 
-1. A **30-lncRNA pan-neuroinflammation core** concordantly dysregulated across at least three of the four disorders (two—ARHGAP5-AS1 and LIFR-AS1—significant in all four).
+1. A **25-lncRNA pan-neuroinflammation core** concordantly down-regulated across at least three of the four disorders, with ARHGAP5-AS1 and LIFR-AS1 the most strongly and broadly affected (significant in AD, ALS, and MS).
 2. Resolution of this panel into two functionally distinct classes: a **disease-associated-astrocyte (DAA)–specific** class (e.g., RMST, LINC01515, MEF2C-AS1) marking reactive-state transitions, and a **globally-suppressed** class reflecting pan-disease astrocyte stress.
 3. The finding that 14 of the 15 most strongly down-regulated lncRNAs arise from **antisense or divergent loci of genes encoding astrocyte–neuron contact and motility regulators**, linking coordinated lncRNA loss to homeostatic process retraction.
 4. A **multimodal computational framework** (pretrained RNA language-model embeddings, secondary-structure features, and sequence-derived turnover proxies) showing task-specific modality effectiveness, with turnover proxies outperforming sequence embeddings for distinguishing the two lncRNA classes.
