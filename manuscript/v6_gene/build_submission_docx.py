@@ -82,3 +82,35 @@ rv.add_paragraph("")
 rv.add_paragraph("Note: institutional emails to be filled by the author before EM entry (not fabricated). No opposed reviewers.")
 rv.save(HERE / "suggested_reviewers.docx")
 print(f"suggested_reviewers.docx: {len(reviewers)} reviewers")
+
+
+def render_md_doc(src, out, title_run=None):
+    """Render a simple markdown file: '## X' -> bold heading, lines -> paragraphs."""
+    doc = base_doc()
+    if title_run:
+        t = doc.add_paragraph().add_run(title_run); t.bold = True; t.font.size = Pt(14)
+    for ln in (HERE / src).read_text().splitlines():
+        ln = ln.rstrip()
+        if ln.startswith("# "):      # top-level title -> skip (use title_run)
+            continue
+        if ln.startswith("## "):
+            r = doc.add_paragraph().add_run(ln[3:].strip()); r.bold = True; r.font.size = Pt(12)
+            continue
+        if not ln:
+            continue
+        add_md_para(doc, ln)
+    doc.save(HERE / out)
+    return out
+
+
+# ---- Title_page.docx (with author details) ----
+render_md_doc("01_title_page_gene.md", "Title_page.docx", title_run="Title Page")
+print("Title_page.docx written")
+
+# ---- Abstract.docx ----
+ab = base_doc()
+h = ab.add_paragraph().add_run("Abstract"); h.bold = True; h.font.size = Pt(13)
+abs_txt = re.sub(r"^#.*\n", "", (HERE / "02_abstract_gene.md").read_text(), count=1).strip()
+ab.add_paragraph(abs_txt)
+ab.save(HERE / "Abstract.docx")
+print(f"Abstract.docx written ({len(abs_txt.split())} words)")
