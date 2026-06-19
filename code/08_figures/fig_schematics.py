@@ -30,7 +30,7 @@ def fig1a_integration():
     diseases = [
         ("Alzheimer's\ndisease (AD)", "SEA-AD MTG\n88 donors\n70,009 astrocytes", DISEASE_COLORS["AD"], 5.0),
         ("Amyotrophic lateral\nsclerosis (ALS)", "C9-ALS frontal cortex\n13 donors\n11,618 astrocytes", DISEASE_COLORS["ALS"], 3.5),
-        ("Multiple sclerosis\n(MS)", "GSE277430 cortex/WM\n23 samples\n14,400 astrocytes", DISEASE_COLORS["MS"], 2.0),
+        ("Multiple sclerosis\n(MS)", "GSE277430 cortex/WM\n23 samples\n20,089 astrocytes", DISEASE_COLORS["MS"], 2.0),
         ("Major depressive\ndisorder (MDD)", "GSE262854 amygdala\n12 patients pooled\n2,065 astrocytes", DISEASE_COLORS["MDD"], 0.5),
     ]
     for name, info, color, y in diseases:
@@ -61,7 +61,7 @@ def fig1a_integration():
     ax.add_patch(integ_box)
     ax.text(11.65, 3.6, "Cross-disorder\nintegration", ha="center", va="center",
             fontsize=10, fontweight="bold", color="white")
-    ax.text(11.65, 2.8, "97,692 astrocytes\n136 donors", ha="center", va="center",
+    ax.text(11.65, 2.8, "103,781 astrocytes\n136 donors", ha="center", va="center",
             fontsize=9, color="#FFD700")
     ax.text(11.65, 2.1, "lncRNA pan-NI atlas", ha="center", va="center",
             fontsize=8, color="white", style="italic")

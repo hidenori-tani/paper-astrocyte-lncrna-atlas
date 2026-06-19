@@ -188,6 +188,14 @@ def correct(text, pairs, label):
 INTRO_FIX = [(
     "This analysis identifies 30 pan-neuroinflammation lncRNAs concordantly dysregulated across at least three of the four disorders—of which two (ARHGAP5-AS1 and LIFR-AS1) reach significance in all four—",
     "This analysis identifies 25 pan-neuroinflammation lncRNAs concordantly down-regulated across at least three of the four disorders—of which one (LINC00174) reaches significance in all four, while ARHGAP5-AS1 and LIFR-AS1 are significant in three and concordantly reduced in the underpowered MDD cohort—",
+), (
+    "comprising 97,692 astrocytes from 136 donors",
+    "comprising 103,781 astrocytes from 136 donors",
+)]
+# ALS donor-count harmonization (cohort = 13 donors; "15 effective donors" was inconsistent)
+METHODS_FIX = [(
+    "For ALS (15 effective donors) and MDD (2 pooled samples)",
+    "For ALS (13 donors) and MDD (2 pooled samples)",
 )]
 DISC_FIX = [(
     "(i) a 30-lncRNA pan-neuroinflammation core—of which two (ARHGAP5-AS1 and LIFR-AS1) reach significance in all four disorders—",
@@ -225,6 +233,7 @@ for para in re.split(r"\n\s*\n", intro.strip()):
 methods = read("04_methods_molneuro.md")
 methods = re.sub(r"^# Methods\s*\n", "", methods, count=1)
 methods = re.split(r"^## Use of large language models\s*$", methods, flags=re.M)[0]
+methods = correct(methods, METHODS_FIX, "methods")
 add_heading(doc, "2. Materials and Methods", 1)
 render_numbered(doc, methods, 2)
 

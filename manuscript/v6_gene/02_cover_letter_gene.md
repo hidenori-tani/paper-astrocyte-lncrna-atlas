@@ -15,7 +15,7 @@ Dear Editors,
 
 I am pleased to submit the manuscript entitled **"Astrocyte long non-coding RNA atlas across Alzheimer's disease, amyotrophic lateral sclerosis, multiple sclerosis, and major depressive disorder"** for consideration as a **full-length Research paper** in *Gene*.
 
-Reactive astrocyte transitions are central to the pathology of many neurological disorders, yet the non-coding component of their gene-regulatory programs has remained poorly defined, and almost never at cross-disease scale. This study addresses that gap by building, from publicly available human cortical single-nucleus RNA-sequencing data, the first cross-disorder reference atlas of astrocyte long non-coding RNAs (lncRNAs) spanning Alzheimer's disease, amyotrophic lateral sclerosis, multiple sclerosis, and major depressive disorder (97,692 astrocytes after quality control).
+Reactive astrocyte transitions are central to the pathology of many neurological disorders, yet the non-coding component of their gene-regulatory programs has remained poorly defined, and almost never at cross-disease scale. This study addresses that gap by building, from publicly available human cortical single-nucleus RNA-sequencing data, the first cross-disorder reference atlas of astrocyte long non-coding RNAs (lncRNAs) spanning Alzheimer's disease, amyotrophic lateral sclerosis, multiple sclerosis, and major depressive disorder (103,781 astrocytes after quality control).
 
 The main advances are:
 
