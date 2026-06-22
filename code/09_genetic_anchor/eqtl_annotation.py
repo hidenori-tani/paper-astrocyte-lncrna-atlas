@@ -14,10 +14,15 @@ Design decisions
       "host"     — GTEx has an eQTL for the host gene, but not for the lncRNA
       "none"     — no brain eQTL found for either
   - Concordance (eqtl_gwas_concordant): for the 5 priority overlapping lncRNAs,
-    test whether any brain eVariant falls within WINDOW_BP of any GWAS-locus boundary
-    at the overlapping disorder.  For GWAS loci that are ranges (start≠end), both
-    endpoints are included as representative positions so the full locus interval is
-    covered.  This is a co-localisation proxy, NOT formal colocalisation (PP4 etc.).
+    test whether any brain eVariant falls inside the FULL GWAS-locus interval
+    extended by ±WINDOW_BP, i.e. within [locus.start - WINDOW_BP, locus.end + WINDOW_BP].
+    (Fixed from the earlier endpoint-only test, which missed an eVariant lying deep
+    inside a wide locus, >WINDOW_BP from both boundaries.)  This is an LD-proxy
+    annotation, NOT formal colocalisation (PP4 etc.).
+    NOTE: As of the v7 honest downgrade these concordance columns are NO LONGER
+    ingested by assemble_table.py or the figures and the manuscript makes no
+    concordance/colocalization claim; they are retained here only as provenance and
+    are computed correctly (full-interval) for hygiene.
   - Honest framing: host-gene eQTLs are NEVER reported as lncRNA eQTLs.
 """
 
@@ -256,11 +261,41 @@ _eqtl_tissue_cache: Dict[str, List[Dict]] = {}
 # GWAS lead-SNP extraction
 # ──────────────────────────────────────────────────────────────────────────────
 
-def _gwas_snps_for_locus(disorder: str, lncrna_name: str) -> List[Tuple[str, int]]:
-    """Return (chr, pos) tuples for all GWAS loci that overlap the given lncRNA locus.
+def evariant_in_locus_interval(
+    evariant: Tuple[str, int],
+    loci: List[Dict],
+    window: int = WINDOW_BP,
+) -> bool:
+    """Return True if evariant falls inside the FULL interval of any locus, ±window.
 
-    For range loci (start ≠ end), both endpoints are returned so the full interval
-    is covered under a ±WINDOW_BP concordance test.
+    Interval membership test: ev_pos ∈ [locus.start - window, locus.end + window]
+    on the same (normalised) chromosome. This correctly handles wide loci, where an
+    eVariant deep inside the locus is concordant even if it is >window bp from both
+    boundaries (the endpoint-only test missed this case).
+
+    Parameters
+    ----------
+    evariant : (chr_str, pos_int) of the GTEx eVariant
+    loci     : list of dicts with keys 'chr', 'start', 'end'
+    window   : bp to extend each locus on both sides (default 100 kb LD proxy)
+    """
+    e_chr = norm_chr(evariant[0])
+    e_pos = int(evariant[1])
+    for loc in loci:
+        if norm_chr(loc["chr"]) != e_chr:
+            continue
+        lo = int(loc["start"]) - window
+        hi = int(loc["end"]) + window
+        if lo <= e_pos <= hi:
+            return True
+    return False
+
+
+def _gwas_intervals_for_locus(disorder: str, lncrna_name: str) -> List[Dict]:
+    """Return the full GWAS-locus intervals ({chr,start,end}) that overlap the lncRNA.
+
+    Returns the actual locus intervals (NOT just endpoints) so that
+    evariant_in_locus_interval can test full-interval membership ±WINDOW_BP.
     """
     from overlap_enrichment import load_core_loci, locus_overlaps, FLANK_BP
 
@@ -270,16 +305,11 @@ def _gwas_snps_for_locus(disorder: str, lncrna_name: str) -> List[Tuple[str, int
     gene = core_rows[lncrna_name]
 
     gwas_rows = load_gwas_loci(disorder)
-    snps: List[Tuple[str, int]] = []
-    for loc in gwas_rows:
-        if locus_overlaps(gene, [loc], flank=FLANK_BP):
-            chrom = norm_chr(loc["chr"])
-            s = int(loc["start"])
-            e = int(loc["end"])
-            snps.append((chrom, s))
-            if s != e:
-                snps.append((chrom, e))
-    return snps
+    return [
+        {"chr": norm_chr(loc["chr"]), "start": int(loc["start"]), "end": int(loc["end"])}
+        for loc in gwas_rows
+        if locus_overlaps(gene, [loc], flank=FLANK_BP)
+    ]
 
 
 # ──────────────────────────────────────────────────────────────────────────────
@@ -377,11 +407,12 @@ def main() -> None:
         concordance_flags: Dict[str, bool] = {}
         if symbol in PRIORITY_LNCRNAS:
             for dis in PRIORITY_LNCRNAS[symbol]:
-                gwas_snps = _gwas_snps_for_locus(dis, symbol)
-                # Test concordance using the lncRNA-level eVariants first; fall back to host
+                gwas_intervals = _gwas_intervals_for_locus(dis, symbol)
+                # Test concordance using the lncRNA-level eVariants first; fall back to host.
+                # Full-interval membership ±WINDOW_BP (fixed from endpoint-only test).
                 eqtl_source = lnc_eqtls if lnc_present else host_eqtls
                 concordant = any(
-                    snp_concordant((h["chr"], h["pos"]), gwas_snps, window=WINDOW_BP)
+                    evariant_in_locus_interval((h["chr"], h["pos"]), gwas_intervals, window=WINDOW_BP)
                     for h in eqtl_source
                 )
                 concordance_flags[dis] = concordant

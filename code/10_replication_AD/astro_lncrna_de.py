@@ -9,8 +9,12 @@ NOT Mathys et al. 2019 (Nature 570:332-337; ROSMAP prefrontal cortex).
 
 Methods (mirroring M1 discovery):
   1. Cell-level: Wilcoxon rank-sum on log-normalised counts (AD vs control).
-  2. Donor-level pseudobulk: sum raw counts per batch (~donor pair) → 3 AD vs
-     3 control pseudo-samples; pydeseq2 DESeq2-equivalent (available v0.5.4).
+     SUPPORTING ONLY — nuclei within a donor are not statistically independent.
+  2. Donor-pair batch pseudobulk (3 AD vs 3 control batches): sum raw counts per
+     batch (donor pair) → 3 AD vs 3 control pseudo-samples; pydeseq2 DESeq2-equivalent
+     (available v0.5.4). This is NOT a 6-vs-6 donor-level analysis — the public Grubman
+     GSE138852 release is batch-pooled. The batch pseudobulk and the across-gene
+     directional binomial test are the PRIMARY statistical summaries.
 
 lncRNA identification: pattern-based (LINC prefix, -AS/-DT suffix, SNHG, TTTY,
 NEAT1, MALAT1, XIST, HOTAIR, GAS, NORAD, MIR*HG) supplemented by an optional
@@ -243,9 +247,10 @@ def _pseudobulk_deseq2(
     lnc_counts: pd.DataFrame,
     batch_s: pd.Series,
 ) -> pd.DataFrame:
-    """Pseudobulk DESeq2 via pydeseq2.
+    """Donor-pair batch pseudobulk DESeq2 via pydeseq2.
 
-    Sums raw counts per batch (donor pair), giving 3 AD vs 3 control samples.
+    Sums raw counts per batch (donor pair), giving 3 AD vs 3 control batch samples
+    (NOT a 6-vs-6 donor-level analysis; the public Grubman release is batch-pooled).
 
     Parameters
     ----------

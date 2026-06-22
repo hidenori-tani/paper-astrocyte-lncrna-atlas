@@ -138,10 +138,15 @@ def resolve_coords(
 ) -> tuple[dict[str, tuple[str, int, int, str, str]], list[str]]:
     """Query mygene.info to build coords dict for each symbol.
 
+    Requires an EXACT match: a mygene hit whose symbol equals the query symbol, or an
+    Ensembl record whose canonical symbol equals the query symbol. Symbols without an
+    exact match (after applying _COORD_OVERRIDES) are returned in `unresolved` rather
+    than guessed from the first mygene hit.
+
     Returns
     -------
     coords : {symbol: (chr, start, end, strand, ensembl_id)}
-    unresolved : list of symbols that could not be mapped
+    unresolved : list of symbols that could not be mapped to an exact match
     """
     coords: dict[str, tuple[str, int, int, str, str]] = {}
     unresolved: list[str] = []
@@ -215,9 +220,12 @@ def resolve_coords(
                     )
                     r2.raise_for_status()
                     gene_data = r2.json()
+                    # Exact-match guard: only accept the Ensembl record if its canonical
+                    # symbol equals the query symbol (do not silently take a different gene).
+                    gene_sym = (gene_data.get("symbol") or "").upper()
                     gpos = gene_data.get("genomic_pos")
                     parsed = _parse_genomic_pos(gpos)
-                    if parsed:
+                    if parsed and gene_sym == sym.upper():
                         chr_, start, end, strand = parsed
                         coords[sym] = (chr_, start, end, strand, eid)
                         fallback_done = True
@@ -226,27 +234,12 @@ def resolve_coords(
                     print(f"  [WARN] mygene gene/{eid} failed for {sym!r}: {exc2}")
                 time.sleep(0.2)
 
+            # No first-hit-on-mismatch fallback: require an exact symbol/Ensembl match.
+            # Symbols that mygene cannot resolve to an exact match go to the explicit
+            # `unresolved` list (the _COORD_OVERRIDES dict already covers the 2 known
+            # mygene gaps: LINC00844 and ZFHX4-AS1).
             if not fallback_done:
-                # Last resort: accept first hit regardless of symbol match
-                for hit in hits[:1]:
-                    gpos = hit.get("genomic_pos")
-                    parsed = _parse_genomic_pos(gpos)
-                    if parsed:
-                        chr_, start, end, strand = parsed
-                        ensembl_raw = hit.get("ensembl", {})
-                        if isinstance(ensembl_raw, list):
-                            eid = ensembl_raw[0].get("gene", "") if ensembl_raw else ""
-                        elif isinstance(ensembl_raw, dict):
-                            eid = ensembl_raw.get("gene", "")
-                        else:
-                            eid = ""
-                        coords[sym] = (chr_, start, end, strand, eid)
-                        print(f"  [INFO] {sym!r}: used first-hit fallback (hit symbol={hit.get('symbol')!r})")
-                        fallback_done = True
-                        break
-
-            if not fallback_done:
-                print(f"  [UNRESOLVED] {sym!r}: no usable hit in mygene response")
+                print(f"  [UNRESOLVED] {sym!r}: no exact symbol/Ensembl match in mygene response")
                 unresolved.append(sym)
 
         time.sleep(0.15)  # polite rate-limit

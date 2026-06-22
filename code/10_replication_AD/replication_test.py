@@ -26,12 +26,13 @@ from scipy.stats import binomtest
 # Public API
 # ---------------------------------------------------------------------------
 
-# Y-linked sex-chromosome lncRNAs excluded from the replication test for
-# consistency with the discovery atlas's exclusion of XIST (sex-chromosome
-# artifact). TTTY10 and TTTY14 reside on chromosome Y and are known to show
-# sex-biased expression; keeping them in a mixed-sex cohort would introduce
-# the same artifact class as XIST.
-_Y_LINKED_SEX_CHROM = {"TTTY10", "TTTY14"}
+# Y-linked sex-chromosome lncRNAs are excluded from the replication test for
+# consistency with the discovery atlas's exclusion of XIST (sex-chromosome artifact).
+# The excluded set is DERIVED from core_loci.tsv (chromosome == 'Y') by
+# _load_y_linked_lncrnas() below — NOT hard-coded by gene name. For the current pan-NI
+# core it evaluates to {TTTY10, TTTY14} (both chr Y), which are known to show
+# sex-biased expression; keeping them in a mixed-sex cohort would introduce the same
+# artifact class as XIST.
 
 GRUBMAN_CITATION = {
     "accession": "GSE138852",
@@ -164,6 +165,24 @@ def _load_core_lncrnas() -> list[str]:
     return df.loc[df["kind"] == "lncRNA", "lncRNA"].tolist()
 
 
+def _load_y_linked_lncrnas() -> set[str]:
+    """Return the set of core lncRNAs on chromosome Y, derived from core_loci.tsv.
+
+    Computed from the chromosome column (chr == 'Y' after stripping any 'chr' prefix),
+    NOT hard-coded by gene name. For the current pan-NI core this is {TTTY10, TTTY14}.
+    These are excluded from the directional replication test for consistency with the
+    discovery atlas's exclusion of XIST (sex-chromosome artifact).
+    """
+    df = pd.read_csv(_CORE_LOCI, sep="\t")
+    lnc = df[df["kind"] == "lncRNA"].copy()
+    chrom = (
+        lnc["chr"].astype(str)
+        .str.replace("chr", "", case=False, regex=False)
+        .str.upper()
+    )
+    return set(lnc.loc[chrom == "Y", "lncRNA"])
+
+
 def _build_per_gene_table(
     core_genes: list[str],
     repl_df: pd.DataFrame,
@@ -235,15 +254,17 @@ def main() -> None:
     # The 16 testable genes are in cohort2_meta.json; derive programmatically
     present_in_cohort = set(repl_df["gene"])
     core_present = [g for g in core_all if g in present_in_cohort]
-    # Exclude Y-linked sex-chromosome lncRNAs (TTTY10, TTTY14) for consistency
-    # with the discovery atlas's exclusion of XIST (chrX sex-chromosome artifact).
-    # These genes show sex-biased expression and would confound directional testing
-    # in a mixed-sex cohort.
-    core_testable = [g for g in core_present if g not in _Y_LINKED_SEX_CHROM]
+    # Exclude Y-linked sex-chromosome lncRNAs for consistency with the discovery atlas's
+    # exclusion of XIST (chrX sex-chromosome artifact). The excluded set is DERIVED from
+    # core_loci.tsv (chromosome == 'Y'), not hard-coded; it evaluates to {TTTY10, TTTY14}.
+    y_linked = _load_y_linked_lncrnas()
+    excluded_present = sorted(y_linked & set(core_present))
+    core_testable = [g for g in core_present if g not in y_linked]
     n_excluded_sex_chrom = len(core_present) - len(core_testable)
+    exclusion_rule = "chromosome == 'Y' in core_loci.tsv (XIST-consistent sex-chromosome exclusion)"
     print(f"[INFO] Core lncRNAs: {len(core_all)} total, {len(core_present)} present in cohort, "
-          f"{n_excluded_sex_chrom} excluded (Y-linked sex-chromosome: {_Y_LINKED_SEX_CHROM & set(core_present)}), "
-          f"{len(core_testable)} retained for concordance test")
+          f"{n_excluded_sex_chrom} excluded (Y-linked, rule='{exclusion_rule}': {excluded_present}), "
+          f"{len(core_testable)} retained for the directional replication test")
 
     # ------------------------------------------------------------------
     # 3. Compute replication stats for cell-level and pseudobulk
@@ -287,14 +308,15 @@ def main() -> None:
     # 5. Write replication_summary.json
     # ------------------------------------------------------------------
     n_present = len(core_present)
-    n_excluded_sc = len(_Y_LINKED_SEX_CHROM & set(core_present))
+    n_excluded_sc = len(excluded_present)
     summary = {
         "cohort": GRUBMAN_CITATION,
         "n_discovery_core_lncrnas": len(core_all),
         "n_present_in_cohort": n_present,
         "n_absent_in_cohort": len(core_all) - n_present,
         "n_excluded_sex_chromosome": n_excluded_sc,
-        "excluded_sex_chromosome_genes": sorted(_Y_LINKED_SEX_CHROM & set(core_present)),
+        "excluded_sex_chromosome_genes": excluded_present,
+        "sex_chromosome_exclusion_rule": exclusion_rule,
         "n_testable_in_cohort": len(core_testable),
         "discovery_direction_all": "down",
         "cell_level": stats_cell,
@@ -302,16 +324,18 @@ def main() -> None:
         "interpretation": (
             f"Of {n_present} AD pan-NI core lncRNAs present in the "
             f"Grubman 2019 entorhinal cortex cohort, {n_excluded_sc} "
-            f"Y-linked sex-chromosome lncRNAs (TTTY10, TTTY14) were excluded "
+            f"Y-linked sex-chromosome lncRNAs ({', '.join(excluded_present)}; "
+            f"derived as {exclusion_rule}) were excluded "
             f"for consistency with the discovery atlas's exclusion of XIST "
             f"(sex-chromosome artifact with known sex-biased expression), "
             f"leaving {len(core_testable)} tested. "
             f"Of these, {stats_cell['n_concordant_direction']} "
-            f"({stats_cell['direction_concordance_rate']:.0%}) showed concordant "
-            f"downregulation at the cell level "
+            f"({stats_cell['direction_concordance_rate']:.0%}) were down-regulated in "
+            f"the same direction as discovery at the cell level "
             f"(binomial two-sided p = {stats_cell['binomial_p']:.4e}; "
             f"n_nominal_p05 = {stats_cell['n_sig_concordant']}). "
-            "Pseudobulk analysis (n=6 batches) was underpowered for most genes."
+            "Batch pseudobulk analysis (3 AD vs 3 control batches) was underpowered "
+            "for most genes."
         ),
     }
 
@@ -325,7 +349,7 @@ def main() -> None:
     # ------------------------------------------------------------------
     per_gene_df = _build_per_gene_table(
         core_testable, repl_df,
-        excluded_sex_chrom=_Y_LINKED_SEX_CHROM & set(core_present),
+        excluded_sex_chrom=set(excluded_present),
     )
     per_gene_df.to_csv(_OUT_TABLE, sep="\t", index=False)
     print(f"[OK] Written: {_OUT_TABLE}")

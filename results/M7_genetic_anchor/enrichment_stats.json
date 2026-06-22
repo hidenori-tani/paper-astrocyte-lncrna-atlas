@@ -1,6 +1,7 @@
 {
   "description": "Per-disorder permutation enrichment of core lncRNA loci (n=25) vs GWAS loci. Overlap window: gene body \u00b1100,000 bp.",
-  "background_note": "Random-interval null: for each permutation, core_n random GRCh38 intervals length-matched to the core genes are drawn uniformly and tested for overlap with GWAS loci. This is conservative because gene-dense regions near GWAS signals would inflate a gene-matched null.",
+  "permutation_seed": 0,
+  "background_note": "Random-interval null: for each permutation, core_n random GRCh38 intervals length-matched to the core genes are drawn uniformly and tested for overlap with GWAS loci. This null is permissive: gene-dense regions near GWAS signals would make a gene-matched null overlap GWAS loci more often, so the random-interval null yields lower permutation overlap (and thus a lower, more permissive empirical p) than a gene-matched null would.",
   "disorders": {
     "AD": {
       "core_overlap_count": 3,
@@ -8,6 +9,7 @@
       "core_overlap_frac": 0.12,
       "enrichment_p": 0.7872,
       "n_perm": 1000,
+      "seed": 0,
       "flank_bp": 100000,
       "background_kind": "random_interval_null_length_matched"
     },
@@ -17,6 +19,7 @@
       "core_overlap_frac": 0.0,
       "enrichment_p": 1.0,
       "n_perm": 1000,
+      "seed": 0,
       "flank_bp": 100000,
       "background_kind": "random_interval_null_length_matched"
     },
@@ -26,6 +29,7 @@
       "core_overlap_frac": 0.0,
       "enrichment_p": 1.0,
       "n_perm": 1000,
+      "seed": 0,
       "flank_bp": 100000,
       "background_kind": "random_interval_null_length_matched"
     },
@@ -35,6 +39,7 @@
       "core_overlap_frac": 0.16,
       "enrichment_p": 0.3007,
       "n_perm": 1000,
+      "seed": 0,
       "flank_bp": 100000,
       "background_kind": "random_interval_null_length_matched"
     }

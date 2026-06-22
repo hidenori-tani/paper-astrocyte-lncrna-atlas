@@ -43,6 +43,7 @@ UNIVERSE_CACHE = _M7 / "_universe_loci.tsv"
 
 DISORDERS = ["AD", "ALS", "MS", "MDD"]
 FLANK_BP = 100_000  # 100 kb window flanking each core-lncRNA gene body
+PERM_SEED = 0       # permutation RNG seed (recorded in enrichment_stats.json for reproducibility)
 
 # GRCh38 chromosome lengths (primary assembly, April 2024 patch 14)
 CHR_LENGTHS: Dict[str, int] = {
@@ -265,7 +266,7 @@ def main(n_perm: int = 1000, flank: int = FLANK_BP) -> None:
         core_frac = core_hits / core_n if core_n > 0 else 0.0
 
         bg_fracs, bg_kind = build_background(
-            lncrna_rows, gwas[d], n_perm=n_perm, flank=flank
+            lncrna_rows, gwas[d], n_perm=n_perm, flank=flank, seed=PERM_SEED
         )
         p = enrichment_pvalue(core_hits, core_n, bg_fracs, n_perm)
 
@@ -275,6 +276,7 @@ def main(n_perm: int = 1000, flank: int = FLANK_BP) -> None:
             "core_overlap_frac": round(core_frac, 4),
             "enrichment_p": round(p, 4),
             "n_perm": n_perm,
+            "seed": PERM_SEED,
             "flank_bp": flank,
             "background_kind": bg_kind,
         }
@@ -297,11 +299,15 @@ def main(n_perm: int = 1000, flank: int = FLANK_BP) -> None:
             f"(n={core_n}) vs GWAS loci. "
             f"Overlap window: gene body ±{flank:,} bp."
         ),
+        "permutation_seed": PERM_SEED,
         "background_note": (
             "Random-interval null: for each permutation, core_n random GRCh38 "
             "intervals length-matched to the core genes are drawn uniformly and "
-            "tested for overlap with GWAS loci. This is conservative because "
-            "gene-dense regions near GWAS signals would inflate a gene-matched null."
+            "tested for overlap with GWAS loci. This null is permissive: gene-dense "
+            "regions near GWAS signals would make a gene-matched null overlap GWAS "
+            "loci more often, so the random-interval null yields lower permutation "
+            "overlap (and thus a lower, more permissive empirical p) than a "
+            "gene-matched null would."
         ),
         "disorders": enrichment,
     }

@@ -12,11 +12,11 @@
   },
   "n_total_cells": 13214,
   "n_astrocytes": 2171,
-  "n_donors_batches": 6,
+  "n_batches": 6,
   "n_AD_batches": 3,
   "n_control_batches": 3,
   "n_individuals_estimated": 12,
-  "note_donors": "Donors were multiplexed as pairs; 6 batches correspond to ~12 individuals (6 AD, 6 control per Grubman et al. 2019).",
+  "note_batches": "The public Grubman GSE138852 release is batch-pooled: individuals were multiplexed as pairs, so this counts pooled BATCHES, not donors. 6 batches correspond to ~12 individuals (6 AD, 6 control per Grubman et al. 2019).",
   "n_genes_features": 10850,
   "astrocyte_markers_present": [
     "AQP4",

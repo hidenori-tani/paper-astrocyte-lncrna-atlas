@@ -79,7 +79,12 @@ MONDO_MAP = {
     "MDD": "MONDO_0002009",
 }
 
-# Primary curated bulk download
+# Primary curated bulk download.
+# NOTE: the `releases/latest/` path is a moving pointer. At fetch time it resolved to
+# the EBI GWAS Catalog release dated below (verified: rs429358/APOE → chr19:44,908,684,
+# GRCh38). The release date + URL are recorded in results/.../gwas_loci_source.json by
+# main() so that reruns are traceable even though `latest` is not itself pinnable.
+GWAS_CATALOG_RELEASE = "2026-06-01"  # EBI GWAS Catalog release that `latest` pointed to
 GWAS_CATALOG_BULK_ZIP = (
     "https://ftp.ebi.ac.uk/pub/databases/gwas/releases/latest/"
     "gwas-catalog-associations_ontology-annotated-full.zip"
@@ -396,6 +401,17 @@ def main():
     )
     os.makedirs(out_dir, exist_ok=True)
 
+    # Source-provenance metadata so reruns are traceable (the `latest/` URL moves).
+    source_meta = {
+        "gwas_catalog_release": GWAS_CATALOG_RELEASE,
+        "source_url": GWAS_CATALOG_BULK_ZIP,
+        "genome_build": "GRCh38",
+        "pmax": PMAX,
+        "merge_window_bp": WINDOW,
+        "mondo_ids": MONDO_MAP,
+        "disorders": {},
+    }
+
     for disorder in EFO_MAP:
         efo_id   = EFO_MAP[disorder]
         mondo_id = MONDO_MAP[disorder]
@@ -417,11 +433,19 @@ def main():
             writer.writeheader()
             writer.writerows(loci)
 
+        source_meta["disorders"][disorder] = {"n_loci": len(loci), "route": route}
         print(f"  {disorder}: {len(loci)} loci [{route}] -> {out_path}")
         if loci:
             ex = loci[0]
             print(f"  Example: chr{ex['chr']}:{ex['start']}-{ex['end']}  "
                   f"{ex['lead_rsid']}  p={ex['min_p']:.2e}")
+
+    # Write provenance metadata
+    meta_path = os.path.join(out_dir, "gwas_loci_source.json")
+    with open(meta_path, "w") as fh:
+        json.dump(source_meta, fh, indent=2)
+    print(f"\nWrote source provenance -> {meta_path} "
+          f"(GWAS Catalog release {GWAS_CATALOG_RELEASE})")
 
 
 if __name__ == "__main__":

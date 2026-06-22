@@ -31,6 +31,7 @@ def test_build_fig4_dataframe_eqtl_level_present():
     assert set(df["eqtl_level"].unique()).issubset(valid_levels)
 
 
-def test_build_fig4_dataframe_concordant_col():
+def test_build_fig4_dataframe_has_no_concordance_column():
+    """Honest downgrade: the figure encodes positional overlap + eQTL only."""
     df = build_fig4_dataframe(MASTER_TSV)
-    assert "concordant" in df.columns
+    assert "concordant" not in df.columns

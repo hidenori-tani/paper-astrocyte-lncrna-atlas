@@ -55,49 +55,33 @@ OUT_DIR = Path("manuscript/v7_genetic_anchor/figures")
 # ---------------------------------------------------------------------------
 
 def build_fig4_dataframe(master_tsv: str) -> pd.DataFrame:
-    """Return long-form frame {lncRNA, disorder, gwas_overlap, eqtl_level, concordant}.
+    """Return long-form frame {lncRNA, disorder, gwas_overlap, eqtl_level}.
 
     Each lncRNA is repeated 4 times (once per disorder).
-    gwas_overlap is per-disorder (from overlap_matrix), NOT the global flag.
-    concordant is per-(lncRNA, disorder) — True only when the eQTL direction
-    matches the GWAS risk direction for that specific disorder.
+    gwas_overlap is per-disorder POSITIONAL overlap (from overlap_matrix), NOT the
+    global flag. No eVariant–GWAS concordance or colocalization is encoded (honest
+    downgrade): the figure shows positional GWAS overlap and descriptive eQTL level only.
     """
     master = pd.read_csv(master_tsv, sep="\t")
 
-    # Per-disorder overlap matrix
+    # Per-disorder POSITIONAL overlap matrix
     overlap_path = Path(master_tsv).parent / "overlap_matrix.tsv"
     matrix = pd.read_csv(overlap_path, sep="\t", index_col=0)
-
-    # Per-disorder concordance from eqtl_annotation.tsv
-    eqtl_path = Path(master_tsv).parent / "eqtl_annotation.tsv"
-    eqtl_df = pd.read_csv(eqtl_path, sep="\t")
-    eqtl_df = eqtl_df.set_index("gene")
 
     rows = []
     for _, row in master.iterrows():
         lnc = row["lncRNA"]
         eqtl_level = str(row["eqtl_level"]) if pd.notna(row["eqtl_level"]) else "none"
         for disorder in DISORDERS:
-            # per-disorder GWAS overlap from matrix
             if lnc in matrix.index and disorder in matrix.columns:
                 gwas_ov = bool(matrix.loc[lnc, disorder])
             else:
                 gwas_ov = False
-
-            # per-disorder concordance
-            concordant = False
-            if lnc in eqtl_df.index:
-                col_name = f"concordant_{disorder}"
-                if col_name in eqtl_df.columns:
-                    val = eqtl_df.loc[lnc, col_name]
-                    concordant = (str(val).lower() == "yes")
-
             rows.append({
                 "lncRNA": lnc,
                 "disorder": disorder,
                 "gwas_overlap": gwas_ov,
                 "eqtl_level": eqtl_level,
-                "concordant": concordant,
             })
 
     return pd.DataFrame(rows)
@@ -224,20 +208,18 @@ def build_fig4(
 
 def _draw_panel_a(ax: plt.Axes, df: pd.DataFrame) -> None:
     """
-    Dotplot: rows = 5 GWAS lncRNAs, cols = AD/ALS/MS/MDD.
-    Marker encoding:
-      - Marker present   → GWAS overlap for that disorder
-      - Fill (solid)     → lncRNA-level eQTL
-      - Ring (unfilled)  → host-level eQTL
-      - Open × (blank)   → no eQTL (sparse marker)
-      - Star outline     → concordant (eQTL direction matches GWAS risk)
+    Dotplot: rows = 5 GWAS-overlapping lncRNAs, cols = AD/ALS/MS/MDD.
+    Marker encoding (positional overlap + descriptive eQTL only — no concordance):
+      - Marker present   → POSITIONAL GWAS overlap (±100 kb) for that disorder
+      - Fill (solid)     → lncRNA-level brain eQTL
+      - Ring (unfilled)  → host-gene-level brain eQTL
+      - Open × (blank)   → no brain eQTL (sparse marker)
     """
     disorders = DISORDERS
     lncrnas = GWAS_OVERLAP_LNCRNAS
 
     # Marker size for dots
     DOT_SIZE = 180
-    STAR_SIZE = 50
 
     # eQTL level → face color / edge style
     # filled disk = lncRNA eQTL; ring = host eQTL; x = no eQTL
@@ -262,10 +244,9 @@ def _draw_panel_a(ax: plt.Axes, df: pd.DataFrame) -> None:
         dis = row.disorder
         gw = row.gwas_overlap
         el = row.eqtl_level
-        conc = row.concordant
 
         if not gw:
-            continue  # only plot dots where GWAS overlap exists
+            continue  # only plot dots where positional GWAS overlap exists
         plotted_any = True
 
         xi = disorders.index(dis)
@@ -299,15 +280,6 @@ def _draw_panel_a(ax: plt.Axes, df: pd.DataFrame) -> None:
                 linewidth=1.2, alpha=style["alpha"], zorder=3,
             )
 
-        # concordance star overlay
-        if conc:
-            ax.scatter(
-                xi, yi, s=STAR_SIZE * 3.5,
-                marker="*",
-                facecolor="gold", edgecolor="black",
-                linewidth=0.6, zorder=4,
-            )
-
     # Axes formatting
     ax.set_xticks(range(len(disorders)))
     ax.set_xticklabels(disorders, fontsize=8)
@@ -322,10 +294,10 @@ def _draw_panel_a(ax: plt.Axes, df: pd.DataFrame) -> None:
         fontsize=9, pad=10,
     )
 
-    # --- coloc annotation box ---
+    # --- annotation note (positional + eQTL only; no concordance/coloc) ---
     ax.text(
         0.99, -0.12,
-        "No formal colocalization (PP4 < 0.05 for all; approximate analysis only)",
+        "Positional GWAS overlap (±100 kb) and brain-eQTL annotation only",
         transform=ax.transAxes,
         fontsize=6, color="#666666", ha="right", va="top",
         style="italic",
@@ -336,8 +308,6 @@ def _draw_panel_a(ax: plt.Axes, df: pd.DataFrame) -> None:
         mpatches.Patch(facecolor="#555555", edgecolor="#555555", label="GWAS overlap + lncRNA eQTL (filled)"),
         mpatches.Patch(facecolor="white", edgecolor="#555555", linewidth=1.8, label="GWAS overlap + host eQTL (ring)"),
         mpatches.Patch(facecolor="none", edgecolor="#555555", linewidth=1.0, label="GWAS overlap, no eQTL (×)"),
-        plt.Line2D([0], [0], marker="*", color="w", markerfacecolor="gold",
-                   markeredgecolor="black", markersize=10, label="eQTL direction concordant with GWAS risk"),
     ]
     # disorder color patches
     for dis in DISORDERS:

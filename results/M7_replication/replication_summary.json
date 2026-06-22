@@ -15,6 +15,7 @@
     "TTTY10",
     "TTTY14"
   ],
+  "sex_chromosome_exclusion_rule": "chromosome == 'Y' in core_loci.tsv (XIST-consistent sex-chromosome exclusion)",
   "n_testable_in_cohort": 14,
   "discovery_direction_all": "down",
   "cell_level": {
@@ -33,5 +34,5 @@
     "direction_concordance_rate": 0.8571428571428571,
     "binomial_p": 0.012939453125
   },
-  "interpretation": "Of 16 AD pan-NI core lncRNAs present in the Grubman 2019 entorhinal cortex cohort, 2 Y-linked sex-chromosome lncRNAs (TTTY10, TTTY14) were excluded for consistency with the discovery atlas's exclusion of XIST (sex-chromosome artifact with known sex-biased expression), leaving 14 tested. Of these, 13 (93%) showed concordant downregulation at the cell level (binomial two-sided p = 1.8311e-03; n_nominal_p05 = 10). Pseudobulk analysis (n=6 batches) was underpowered for most genes."
+  "interpretation": "Of 16 AD pan-NI core lncRNAs present in the Grubman 2019 entorhinal cortex cohort, 2 Y-linked sex-chromosome lncRNAs (TTTY10, TTTY14; derived as chromosome == 'Y' in core_loci.tsv (XIST-consistent sex-chromosome exclusion)) were excluded for consistency with the discovery atlas's exclusion of XIST (sex-chromosome artifact with known sex-biased expression), leaving 14 tested. Of these, 13 (93%) were down-regulated in the same direction as discovery at the cell level (binomial two-sided p = 1.8311e-03; n_nominal_p05 = 10). Batch pseudobulk analysis (3 AD vs 3 control batches) was underpowered for most genes."
 }

@@ -2,7 +2,7 @@
 
 Legends for:
   Supplementary Figures S1–S5
-  Supplementary Tables S1–S8 (S7 = genetic colocation, S8 = cohort-2 replication)
+  Supplementary Tables S1–S8 (S7 = genetic annotation, S8 = cohort-2 replication)
 
 Output: same directory as this script.
 """
@@ -30,7 +30,7 @@ SF_LEGENDS = [
     (
         "Supplementary Figure S2. Pan-neuroinflammation core lncRNA log2 fold-change across the four disorders.",
         "Heatmap of log2 fold-change values (disease versus control) for every member of the pan-neuroinflammation core panel, "
-        "including the 25 lncRNAs concordantly down-regulated in three or more disorders and the single concordantly up-regulated "
+        "including the 25 lncRNAs consistently down-regulated (same direction) in three or more disorders and the single consistently up-regulated "
         "lncRNA MIR4300HG. Rows are sorted by mean log2 fold-change (most strongly down-regulated at the top). Em-dashes denote "
         "cells in which the lncRNA was not testable in that disorder (typically MDD, owing to the limited sample size of the public "
         "release). Compared with the curated heatmap shown in main Figure 1d, this expanded view shows the full quantitative "
@@ -82,9 +82,9 @@ ST_LEGENDS = [
     ),
     (
         "Supplementary Table S2. Pan-neuroinflammation core lncRNA panel.",
-        "Complete list of pan-neuroinflammation core long non-coding RNAs concordantly altered across at least three of the "
+        "Complete list of pan-neuroinflammation core long non-coding RNAs consistently altered (same direction) across at least three of the "
         "four disorders. Each row reports the gene symbol, direction of change, Ensembl gene identifier, per-disorder log2 "
-        "fold-change and Benjamini–Hochberg adjusted P-value (FDR), and concordance summary statistics (number of disorders "
+        "fold-change and Benjamini–Hochberg adjusted P-value (FDR), and direction-consistency summary statistics (number of disorders "
         "down-regulated / up-regulated / significant; mean log2 fold-change).",
     ),
     (
@@ -118,27 +118,30 @@ ST_LEGENDS = [
         "turnover proxy or other), and Gradient Boosting importance value. This table complements Supplementary Figure S5.",
     ),
     (
-        "Supplementary Table S7. Genetic colocation annotation for pan-neuroinflammation core lncRNAs.",
-        "Per-lncRNA annotation from the M7 genetic anchor analysis. Columns: chromosome, GWAS locus overlap (Boolean), "
-        "overlapping disorders (if any), eQTL presence, eQTL level (lncRNA-level or host-gene-level eQTL), eQTL concordance "
-        "with discovery differential expression direction, host-gene eQTL concordance, and colocalization posterior probability "
-        "PP4 (coloc; NA if GWAS overlap was absent). NOTE: GWAS-locus enrichment was tested by permutation against "
+        "Supplementary Table S7. Genetic annotation for pan-neuroinflammation core lncRNAs.",
+        "Per-lncRNA annotation from the M7 genetic analysis (honest downgrade: positional overlap and descriptive eQTL only). "
+        "Columns: lncRNA, locus chromosome, positional GWAS locus overlap (±100 kb, Boolean), "
+        "overlapping disorders (if any), brain eQTL presence, and brain eQTL level (lncRNA-level or host-gene-level). "
+        "The unsound eVariant–GWAS matching and approximate posterior-probability columns were removed. "
+        "NOTE: GWAS-locus enrichment was tested by permutation against "
         "length-matched random genomic intervals and was non-significant for every disorder (all permutation P > 0.05; "
-        "AD P = 0.79, ALS P = 1.0, MS P = 1.0, MDD P = 0.30), and the approximate colocalization analysis was "
-        "inconclusive (maximum PP4 = 0.0154 for NCK1-DT; 0.0031 for MEF2C-AS1; both far below conventional thresholds, "
-        "so formal colocalization was not performed). These data are provided for "
-        "completeness; genetic support for the pan-NI core panel remains inconclusive at this stage.",
+        "AD P = 0.79, ALS P = 1.0, MS P = 1.0, MDD P = 0.30). Formal colocalization was not performed (the public GTEx "
+        "interface returns only significant variant–gene pairs, not the full cis-window summary statistics required); no "
+        "eVariant–GWAS matching is claimed. The genetic layer provides genetic context for individual members, not "
+        "germline-risk evidence across the panel.",
     ),
     (
         "Supplementary Table S8. Independent-cohort replication in Grubman 2019 AD snRNA-seq data.",
         "Replication results for pan-neuroinflammation core lncRNAs in an independent Alzheimer's disease single-nucleus "
         "RNA-seq cohort (Grubman et al., 2019; NCBI GEO GSE138852; entorhinal cortex). Columns: lncRNA gene symbol, "
         "discovery direction (from the four-disorder atlas), cell-level log2 fold-change and P-value in cohort 2, "
-        "pseudobulk log2 fold-change and P-value in cohort 2, and concordance with discovery direction (cell-level). "
-        "16 of 25 pan-NI core lncRNAs were present in the Grubman cohort; 2 Y-linked sex-chromosome lncRNAs (TTTY10, TTTY14) "
+        "batch pseudobulk log2 fold-change and P-value in cohort 2, and same-direction agreement with discovery (cell-level). "
+        "16 of 25 pan-NI core lncRNAs were present in the Grubman cohort; 2 Y-linked sex-chromosome lncRNAs (TTTY10, TTTY14; "
+        "derived as chromosome == Y in the core-locus table) "
         "were excluded for consistency with the discovery atlas's exclusion of XIST, leaving 14 tested; "
-        "13 of 14 showed concordant direction of change "
-        "(binomial P = 1.8 × 10⁻³, two-sided, H0: concordance = 0.5). "
+        "13 of 14 moved in the same direction as discovery "
+        "(binomial P = 1.8 × 10⁻³, two-sided, H0: probability of same direction = 0.5). "
+        "Pseudobulk is a donor-pair batch analysis (3 AD vs 3 control batches; the public release is batch-pooled). "
         "Rows with excluded_sex_chromosome=True are retained for transparency.",
     ),
 ]

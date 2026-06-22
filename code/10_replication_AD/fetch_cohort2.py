@@ -228,12 +228,13 @@ def main() -> dict:
     # 5. Donor/batch stats
     print("[5] Extracting donor/batch info ...")
     batches_ad, batches_ct = extract_donors(cov_df)
-    # Each batch = 2 pooled individuals; report batch count
-    n_donors = len(batches_ad) + len(batches_ct)
+    # Each batch = 2 pooled individuals; this counts pooled BATCHES, not donors
+    # (the public Grubman GSE138852 release is batch-pooled).
+    n_batches = len(batches_ad) + len(batches_ct)
     n_ad = len(batches_ad)
     n_ct = len(batches_ct)
-    # Estimated individual count
-    n_individuals_estimated = n_donors * 2
+    # Estimated individual count (each batch ~2 individuals)
+    n_individuals_estimated = n_batches * 2
 
     # 6. Core lncRNA coverage
     print("[6] Computing core lncRNA coverage ...")
@@ -258,13 +259,14 @@ def main() -> dict:
         },
         "n_total_cells": len(cov_df),
         "n_astrocytes": n_astrocytes,
-        "n_donors_batches": n_donors,
+        "n_batches": n_batches,
         "n_AD_batches": n_ad,
         "n_control_batches": n_ct,
         "n_individuals_estimated": n_individuals_estimated,
-        "note_donors": (
-            "Donors were multiplexed as pairs; 6 batches correspond to ~12 individuals "
-            "(6 AD, 6 control per Grubman et al. 2019)."
+        "note_batches": (
+            "The public Grubman GSE138852 release is batch-pooled: individuals were "
+            "multiplexed as pairs, so this counts pooled BATCHES, not donors. "
+            "6 batches correspond to ~12 individuals (6 AD, 6 control per Grubman et al. 2019)."
         ),
         "n_genes_features": len(genes),
         "astrocyte_markers_present": sorted(ASTROCYTE_MARKERS),

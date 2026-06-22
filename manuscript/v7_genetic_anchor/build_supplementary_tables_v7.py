@@ -1,7 +1,7 @@
 """Build Supplementary Tables ST1–ST8 as a single multi-sheet XLSX for the v7 Brain Research submission.
 
 ST1–ST6 are carried over from the Glia resubmission builder.
-ST7 — Genetic colocation annotation (results/M7_genetic_anchor/genetic_anchor_master.tsv)
+ST7 — Genetic annotation (results/M7_genetic_anchor/genetic_anchor_master.tsv)
 ST8 — Independent-cohort replication   (results/M7_replication/Supplementary_replication_table.tsv)
 
 Output: submission/07_brain_research_submission/Supplementary_Tables.xlsx
@@ -26,7 +26,7 @@ SHEET_NAMES = {
     4: "ST4 GO enrichment",
     5: "ST5 F5 ablation",
     6: "ST6 Feature importance top50",
-    7: "ST7 Genetic colocation",
+    7: "ST7 Genetic annotation",
     8: "ST8 Cohort-2 replication",
 }
 
@@ -255,44 +255,43 @@ def st6_feature_importance() -> pd.DataFrame:
 # ── ST7 ─────────────────────────────────────────────────────────────────────
 
 def st7_genetic_anchor() -> pd.DataFrame:
-    """Genetic colocation annotation for pan-NI core lncRNAs.
+    """Genetic annotation for pan-NI core lncRNAs (honest downgrade).
 
-    Note: GWAS-locus enrichment was tested by permutation against length-matched
-    random genomic intervals and was non-significant for every disorder (all
-    permutation P > 0.05), and the approximate colocalization analysis was
-    inconclusive (max PP4 = 0.0154 for NCK1-DT; 0.0031 for MEF2C-AS1; Tier-2 annotation).
+    Positional GWAS overlap (±100 kb) and DESCRIPTIVE brain cis-eQTL level only.
+    The unsound eVariant–GWAS matching and approximate posterior-probability columns were
+    removed (the host-gene-body proxy manufactured spurious matches, and the public GTEx
+    interface returns only significant variant–gene pairs, not the full cis-window summary
+    statistics a formal analysis requires). No such genetic matching is claimed.
     """
     df = pd.read_csv(M7G / "genetic_anchor_master.tsv", sep="\t")
 
-    # Select and rename the columns required by the submission brief
+    # Positional overlap + descriptive eQTL columns only
     keep = [
-        "lncRNA", "gwas_overlap", "overlap_disorders",
+        "lncRNA", "chr", "gwas_overlap", "overlap_disorders",
         "eqtl_present", "eqtl_level",
-        "eqtl_concordant", "host_eqtl_concordant", "coloc_pp4",
     ]
-    # Keep only columns that actually exist (defensive)
     keep = [c for c in keep if c in df.columns]
     df = df[keep].copy()
 
     df = df.rename(columns={
-        "lncRNA":               "lncRNA",
-        "gwas_overlap":         "GWAS locus overlap",
-        "overlap_disorders":    "Overlapping disorders",
-        "eqtl_present":         "eQTL present",
-        "eqtl_level":           "eQTL level",
-        "eqtl_concordant":      "eQTL concordant with DE",
-        "host_eqtl_concordant": "Host-gene eQTL concordant",
-        "coloc_pp4":            "Coloc PP4",
+        "lncRNA":            "lncRNA",
+        "chr":               "Locus (chromosome)",
+        "gwas_overlap":      "GWAS locus overlap (±100 kb)",
+        "overlap_disorders": "Overlapping disorders",
+        "eqtl_present":      "Brain eQTL present",
+        "eqtl_level":        "Brain eQTL level",
     })
 
-    # Prepend a note row
+    # Prepend a note row (positional overlap + descriptive eQTL only)
     note = (
-        "NOTE: GWAS-locus enrichment was tested by permutation against length-matched random genomic intervals "
-        "and was non-significant for every disorder (all permutation P > 0.05; AD P = 0.79, ALS P = 1.0, "
-        "MS P = 1.0, MDD P = 0.30). The approximate colocalization analysis was inconclusive "
-        "(maximum PP4 = 0.0154 for NCK1-DT; 0.0031 for MEF2C-AS1; both far below conventional thresholds, "
-        "so formal colocalization was not performed; all loci classified Tier-2). "
-        "These data are provided for completeness; genetic support for the pan-NI core panel remains inconclusive."
+        "NOTE: Positional GWAS overlap (±100 kb) and descriptive brain cis-eQTL level only. "
+        "GWAS-locus enrichment was tested by permutation against length-matched random genomic "
+        "intervals and was non-significant for every disorder (all permutation P > 0.05; "
+        "AD P = 0.79, ALS P = 1.0, MS P = 1.0, MDD P = 0.30). Formal colocalization was not performed "
+        "(the public GTEx interface returns only significant variant–gene pairs, not "
+        "the full cis-window summary statistics required), and no eVariant–GWAS matching is "
+        "claimed. The genetic layer provides genetic context for individual members, not "
+        "germline-risk evidence across the panel."
     )
     note_row = pd.DataFrame({col: [""] for col in df.columns})
     note_row.iloc[0, 0] = note
@@ -304,11 +303,12 @@ def st7_genetic_anchor() -> pd.DataFrame:
 def st8_replication() -> pd.DataFrame:
     """Independent-cohort replication results (Grubman 2019, GSE138852).
 
-    Note (M4 fix): 16 of 25 pan-NI core lncRNAs were present; 2 Y-linked
-    sex-chromosome lncRNAs (TTTY10, TTTY14) were excluded for consistency
-    with the discovery atlas's XIST exclusion, leaving 14 tested; 13/14
-    showed concordant direction of change (binomial P = 1.8e-3).
-    Excluded rows are retained with excluded_sex_chromosome=True.
+    Note: 16 of 25 pan-NI core lncRNAs were present; 2 Y-linked sex-chromosome lncRNAs
+    (TTTY10, TTTY14; derived as chromosome == Y in the core-locus table) were excluded
+    for consistency with the discovery atlas's XIST exclusion, leaving 14 tested; 13/14
+    moved in the same direction as discovery (binomial P = 1.8e-3).
+    Pseudobulk is a donor-pair batch analysis (3 AD vs 3 control batches; batch-pooled
+    public release). Excluded rows are retained with excluded_sex_chromosome=True.
     """
     df = pd.read_csv(M7R / "Supplementary_replication_table.tsv", sep="\t")
 
@@ -317,20 +317,22 @@ def st8_replication() -> pd.DataFrame:
         "discovery_dir":     "Discovery direction",
         "log2FC_cell":       "log2FC (cell-level, cohort 2)",
         "p_cell":            "P (cell-level)",
-        "log2FC_pseudobulk": "log2FC (pseudobulk, cohort 2)",
-        "p_pseudobulk":      "P (pseudobulk)",
-        "concordant_cell":   "Concordant (cell-level)",
+        "log2FC_pseudobulk": "log2FC (batch pseudobulk, cohort 2)",
+        "p_pseudobulk":      "P (batch pseudobulk)",
+        "concordant_cell":   "Same direction as discovery (cell-level)",
     })
 
     # Prepend a note row
     note = (
         "NOTE: Independent-cohort replication in Grubman 2019 AD snRNA-seq data (NCBI GEO GSE138852). "
         "16 of 25 pan-NI core lncRNAs were present in this cohort; "
-        "2 Y-linked sex-chromosome lncRNAs (TTTY10, TTTY14) were excluded for consistency "
+        "2 Y-linked sex-chromosome lncRNAs (TTTY10, TTTY14; derived as chromosome == Y in the core-locus "
+        "table) were excluded for consistency "
         "with the discovery atlas's exclusion of XIST (sex-chromosome artifact with known sex-biased expression), "
         "leaving 14 tested. "
-        "13 of 14 tested lncRNAs showed concordant direction of change "
-        "(binomial P = 1.8e-3, two-sided; H0: concordance = 0.5). "
+        "13 of 14 tested lncRNAs moved in the same direction as discovery "
+        "(binomial P = 1.8e-3, two-sided; H0: probability of same direction = 0.5). "
+        "Pseudobulk is a donor-pair batch analysis (3 AD vs 3 control batches; the public release is batch-pooled). "
         "Rows with excluded_sex_chromosome=True are retained for transparency but were not counted in the test."
     )
     note_row = pd.DataFrame({col: [""] for col in df.columns})

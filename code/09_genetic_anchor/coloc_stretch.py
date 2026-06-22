@@ -1,8 +1,18 @@
 """
 coloc_stretch.py
 ────────────────
-Task 7 STRETCH: Wakefield Approximate Bayes Factor (ABF) colocalization for
-two priority concordant hits:
+⚠️ EXPLORATORY — NOT USED IN THE MANUSCRIPT. ⚠️
+This module's approximate-Bayes-factor implementation is NOT a valid colocalization:
+(i) it scales priors by the number of SNPs, (ii) it does not properly exclude the
+shared-SNP configuration in H3, and (iii) it approximates the standard error as 1/√N.
+The GTEx public API also returns only nominally significant variant–gene pairs, not the
+full cis-window summary statistics that colocalization requires. Accordingly, the v7
+honest downgrade REMOVED all PP4 numbers from the manuscript, figures, and supplementary
+tables; assemble_table.py and ST7 no longer ingest coloc_pp4.tsv. This file is retained
+only for provenance of what was attempted and explicitly does NOT support any claim.
+
+Task 7 STRETCH (historical): Wakefield Approximate Bayes Factor (ABF) colocalization for
+two priority hits:
   1. NCK1-DT × MDD  — lncRNA-level brain eQTL (Brain_Cerebellar_Hemisphere)
   2. MEF2C × MDD    — host-level brain eQTL   (Brain_Cerebellum)
 

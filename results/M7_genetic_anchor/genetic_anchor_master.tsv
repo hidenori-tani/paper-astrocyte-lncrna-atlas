@@ -1,26 +1,26 @@
-lncRNA	chr	direction	host_gene	gwas_overlap	overlap_disorders	eqtl_present	eqtl_level	eqtl_concordant	host_eqtl_concordant	coloc_pp4
-ARHGAP5-AS1	14	down	ARHGAP5	False		True	lncRNA	False	False	NaN
-FZD4-DT	11	down	FZD4	False		True	lncRNA	False	False	NaN
-GNA14-AS1	9	down	GNA14	False		True	host	False	False	NaN
-LIFR-AS1	5	down	LIFR	False		True	lncRNA	False	False	NaN
-LINC00174	7	down		False		True	lncRNA	False	False	NaN
-LINC00511	17	down		False		True	lncRNA	False	False	NaN
-LINC00844	10	down		False		True	lncRNA	False	False	NaN
-LINC01515	10	down		False		True	lncRNA	False	False	NaN
-LINC01572	16	down		True	AD,MDD	False	none	False	False	NaN
-LINC02256	15	down		False		True	lncRNA	False	False	NaN
-LINC02328	14	down		False		True	lncRNA	False	False	NaN
-LINC02774	1	down		False		True	lncRNA	False	False	NaN
-MEF2C-AS1	5	down	MEF2C	True	AD,MDD	True	host	False	True	0.0031
-NCK1-DT	3	down	NCK1	True	MDD	True	lncRNA	True	False	0.0154
-PAXBP1-AS1	21	down	PAXBP1	True	AD	True	lncRNA	False	False	NaN
-PKN2-AS1	1	down	PKN2	False		True	host	False	False	NaN
-PTPRG-AS1	3	down	PTPRG	False		True	lncRNA	False	False	NaN
-RAP2C-AS1	X	down	RAP2C	False		True	lncRNA	False	False	NaN
-RASSF8-AS1	12	down	RASSF8	False		True	lncRNA	False	False	NaN
-RMST	12	down		False		True	lncRNA	False	False	NaN
-TTTY10	Y	down		False		False	none	False	False	NaN
-TTTY14	Y	down		False		False	none	False	False	NaN
-UFL1-AS1	6	down	UFL1	False		True	lncRNA	False	False	NaN
-ZFHX4-AS1	8	down	ZFHX4	True	MDD	True	lncRNA	False	False	NaN
-ZFPM2-AS1	8	down	ZFPM2	False		True	host	False	False	NaN
+lncRNA	chr	direction	host_gene	gwas_overlap	overlap_disorders	eqtl_present	eqtl_level
+ARHGAP5-AS1	14	down	ARHGAP5	False		True	lncRNA
+FZD4-DT	11	down	FZD4	False		True	lncRNA
+GNA14-AS1	9	down	GNA14	False		True	host
+LIFR-AS1	5	down	LIFR	False		True	lncRNA
+LINC00174	7	down		False		True	lncRNA
+LINC00511	17	down		False		True	lncRNA
+LINC00844	10	down		False		True	lncRNA
+LINC01515	10	down		False		True	lncRNA
+LINC01572	16	down		True	AD,MDD	False	none
+LINC02256	15	down		False		True	lncRNA
+LINC02328	14	down		False		True	lncRNA
+LINC02774	1	down		False		True	lncRNA
+MEF2C-AS1	5	down	MEF2C	True	AD,MDD	True	host
+NCK1-DT	3	down	NCK1	True	MDD	True	lncRNA
+PAXBP1-AS1	21	down	PAXBP1	True	AD	True	lncRNA
+PKN2-AS1	1	down	PKN2	False		True	host
+PTPRG-AS1	3	down	PTPRG	False		True	lncRNA
+RAP2C-AS1	X	down	RAP2C	False		True	lncRNA
+RASSF8-AS1	12	down	RASSF8	False		True	lncRNA
+RMST	12	down		False		True	lncRNA
+TTTY10	Y	down		False		False	none
+TTTY14	Y	down		False		False	none
+UFL1-AS1	6	down	UFL1	False		True	lncRNA
+ZFHX4-AS1	8	down	ZFHX4	True	MDD	True	lncRNA
+ZFPM2-AS1	8	down	ZFPM2	False		True	host
