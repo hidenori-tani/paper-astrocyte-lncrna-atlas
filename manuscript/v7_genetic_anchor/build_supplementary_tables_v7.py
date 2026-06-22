@@ -317,8 +317,10 @@ def st8_replication() -> pd.DataFrame:
         "discovery_dir":     "Discovery direction",
         "log2FC_cell":       "log2FC (cell-level, cohort 2)",
         "p_cell":            "P (cell-level)",
+        "fdr_cell":          "FDR (cell-level)",
         "log2FC_pseudobulk": "log2FC (batch pseudobulk, cohort 2)",
         "p_pseudobulk":      "P (batch pseudobulk)",
+        "fdr_pseudobulk":    "FDR (batch pseudobulk)",
         "concordant_cell":   "Same direction as discovery (cell-level)",
     })
 
@@ -331,7 +333,10 @@ def st8_replication() -> pd.DataFrame:
         "with the discovery atlas's exclusion of XIST (sex-chromosome artifact with known sex-biased expression), "
         "leaving 14 tested. "
         "13 of 14 tested lncRNAs moved in the same direction as discovery "
-        "(binomial P = 1.8e-3, two-sided; H0: probability of same direction = 0.5). "
+        "(binomial P = 1.8e-3, two-sided; H0: probability of same direction = 0.5); "
+        "of the 14 tested, 9 survive Benjamini-Hochberg FDR < 0.05 at the cell level "
+        "(recomputable from the FDR (cell-level) column over concordant tested genes), "
+        "and 1 (GNA14-AS1) survives at the batch pseudobulk level. "
         "Pseudobulk is a donor-pair batch analysis (3 AD vs 3 control batches; the public release is batch-pooled). "
         "Rows with excluded_sex_chromosome=True are retained for transparency but were not counted in the test."
     )

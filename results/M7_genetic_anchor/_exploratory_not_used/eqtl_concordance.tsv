@@ -1,0 +1,6 @@
+gene	host_gene	eqtl_level	concordant_AD	concordant_ALS	concordant_MS	concordant_MDD
+LINC01572		none	no	NA	NA	no
+MEF2C-AS1	MEF2C	host	no	NA	NA	yes
+NCK1-DT	NCK1	lncRNA	NA	NA	NA	yes
+PAXBP1-AS1	PAXBP1	lncRNA	no	NA	NA	NA
+ZFHX4-AS1	ZFHX4	lncRNA	NA	NA	NA	no

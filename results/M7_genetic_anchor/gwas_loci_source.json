@@ -1,0 +1,38 @@
+{
+  "source": "NHGRI-EBI GWAS Catalog",
+  "source_url": "https://ftp.ebi.ac.uk/pub/databases/gwas/releases/latest/gwas-catalog-associations_ontology-annotated-full.zip",
+  "endpoint_description": "GWAS Catalog ontology-annotated full associations (releases/latest/), aggregated per disorder by MONDO disease-ontology term; genome-wide-significant lead variants (p <= 5e-8) merged into loci within a 500-kb window",
+  "access_date": "2026-06-01",
+  "genome_build": "GRCh38",
+  "pmax": 5e-08,
+  "merge_window_bp": 500000,
+  "mondo_ids": {
+    "AD": "MONDO_0004975",
+    "ALS": "MONDO_0004976",
+    "MS": "MONDO_0005301",
+    "MDD": "MONDO_0002009"
+  },
+  "reproducibility_note": "`releases/latest/` is a moving pointer and is NOT immutable. For exact reproduction, use the dated archive for access_date together with the per-disorder SHA256 checksums recorded here; do not assume re-resolving `latest` returns identical loci.",
+  "disorders": {
+    "AD": {
+      "file": "gwas_loci_AD.tsv",
+      "n_loci": 862,
+      "sha256": "f940cd16fb9146d3d2b23df181a4eaa5ccf550455afdb885c697f298e748c348"
+    },
+    "ALS": {
+      "file": "gwas_loci_ALS.tsv",
+      "n_loci": 32,
+      "sha256": "780a13ca0d6e1c00adf5824c6084b7b708dc87d82990f0115760e6893ee6d240"
+    },
+    "MS": {
+      "file": "gwas_loci_MS.tsv",
+      "n_loci": 180,
+      "sha256": "a1f3e6950704734b8840d611a318bda42743fc0491f2779871c18f60edb82808"
+    },
+    "MDD": {
+      "file": "gwas_loci_MDD.tsv",
+      "n_loci": 583,
+      "sha256": "016a8a6b76d9afc7440e26c49b9467a7e247558023d66bd5740a6c68843a54ee"
+    }
+  }
+}

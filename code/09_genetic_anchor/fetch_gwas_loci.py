@@ -39,9 +39,11 @@ Outputs:
 import io
 import os
 import csv
+import sys
 import json
 import time
 import ssl
+import hashlib
 import zipfile
 import urllib.request
 import urllib.error
@@ -80,11 +82,15 @@ MONDO_MAP = {
 }
 
 # Primary curated bulk download.
-# NOTE: the `releases/latest/` path is a moving pointer. At fetch time it resolved to
-# the EBI GWAS Catalog release dated below (verified: rs429358/APOE → chr19:44,908,684,
-# GRCh38). The release date + URL are recorded in results/.../gwas_loci_source.json by
-# main() so that reruns are traceable even though `latest` is not itself pinnable.
-GWAS_CATALOG_RELEASE = "2026-06-01"  # EBI GWAS Catalog release that `latest` pointed to
+# NOTE: the `releases/latest/` path is a MOVING pointer and is NOT immutable. At the time
+# the loci on disk were fetched it resolved to the EBI GWAS Catalog release dated below
+# (verified: rs429358/APOE → chr19:44,908,684, GRCh38). Because `latest` can change, this
+# code does NOT claim a pinned/immutable release. Instead, build_source_provenance() records
+# the endpoint used, the access date, the per-disorder locus counts, and a SHA256 checksum
+# of each gwas_loci_{disorder}.tsv (computed from the files already on disk) into
+# results/.../gwas_loci_source.json. For exact reproduction, use the dated archive plus the
+# checksums in that JSON rather than re-resolving `latest`.
+GWAS_CATALOG_RELEASE = "2026-06-01"  # access date: the date `releases/latest/` was fetched
 GWAS_CATALOG_BULK_ZIP = (
     "https://ftp.ebi.ac.uk/pub/databases/gwas/releases/latest/"
     "gwas-catalog-associations_ontology-annotated-full.zip"
@@ -383,6 +389,101 @@ def fetch_trait_loci(efo_id):
 
 
 # ---------------------------------------------------------------------------
+# Source provenance (built from files ON DISK — no network)
+# ---------------------------------------------------------------------------
+
+def _tsv_n_loci(path) -> int:
+    """Count data rows (exclude the single header line) of a gwas_loci TSV."""
+    with open(path, "r", encoding="utf-8") as fh:
+        n = sum(1 for _ in fh)
+    return max(0, n - 1)  # subtract header
+
+
+def _sha256_file(path) -> str:
+    """Return the hex SHA256 of a file's bytes."""
+    h = hashlib.sha256()
+    with open(path, "rb") as fh:
+        for chunk in iter(lambda: fh.read(65536), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def build_source_provenance(out_dir) -> dict:
+    """Build the GWAS-loci source-provenance metadata from the files ALREADY on disk.
+
+    This does NOT re-download anything. It records the truthful provenance of the
+    gwas_loci_{AD,ALS,MS,MDD}.tsv files that already exist in `out_dir`:
+      * the GWAS Catalog endpoint that was used (releases/latest/, aggregated by MONDO term),
+      * the access date (the date `latest` was fetched),
+      * the genome build and the p-value / merge-window parameters,
+      * the MONDO IDs aggregated per disorder,
+      * the per-disorder locus count (counted from each TSV on disk), and
+      * a SHA256 checksum of each TSV on disk.
+
+    The returned dict is JSON-serializable. Reproduction note: `releases/latest` is a
+    moving pointer and is NOT immutable; for exact reproduction use the dated archive +
+    these checksums rather than re-resolving `latest`.
+
+    Parameters
+    ----------
+    out_dir : str | os.PathLike
+        Directory containing gwas_loci_{AD,ALS,MS,MDD}.tsv.
+
+    Returns
+    -------
+    dict  -- the provenance metadata.
+    """
+    meta = {
+        "source": "NHGRI-EBI GWAS Catalog",
+        "source_url": GWAS_CATALOG_BULK_ZIP,
+        "endpoint_description": (
+            "GWAS Catalog ontology-annotated full associations (releases/latest/), "
+            "aggregated per disorder by MONDO disease-ontology term; genome-wide-significant "
+            "lead variants (p <= 5e-8) merged into loci within a 500-kb window"
+        ),
+        "access_date": GWAS_CATALOG_RELEASE,
+        "genome_build": "GRCh38",
+        "pmax": PMAX,
+        "merge_window_bp": WINDOW,
+        "mondo_ids": MONDO_MAP,
+        "reproducibility_note": (
+            "`releases/latest/` is a moving pointer and is NOT immutable. For exact "
+            "reproduction, use the dated archive for access_date together with the "
+            "per-disorder SHA256 checksums recorded here; do not assume re-resolving "
+            "`latest` returns identical loci."
+        ),
+        "disorders": {},
+    }
+    for disorder in MONDO_MAP:
+        tsv_path = os.path.join(out_dir, f"gwas_loci_{disorder}.tsv")
+        if not os.path.exists(tsv_path):
+            meta["disorders"][disorder] = {"n_loci": None, "sha256": None,
+                                           "file": f"gwas_loci_{disorder}.tsv (MISSING)"}
+            continue
+        meta["disorders"][disorder] = {
+            "file":   f"gwas_loci_{disorder}.tsv",
+            "n_loci": _tsv_n_loci(tsv_path),
+            "sha256": _sha256_file(tsv_path),
+        }
+    return meta
+
+
+def write_source_provenance(out_dir) -> str:
+    """Write gwas_loci_source.json into out_dir from the files on disk; return its path."""
+    meta = build_source_provenance(out_dir)
+    meta_path = os.path.join(out_dir, "gwas_loci_source.json")
+    with open(meta_path, "w", encoding="utf-8") as fh:
+        json.dump(meta, fh, indent=2)
+    return meta_path
+
+
+def _default_out_dir() -> str:
+    return os.path.join(
+        os.path.dirname(__file__), "..", "..", "results", "M7_genetic_anchor"
+    )
+
+
+# ---------------------------------------------------------------------------
 # main
 # ---------------------------------------------------------------------------
 
@@ -400,17 +501,6 @@ def main():
         os.path.dirname(__file__), "..", "..", "results", "M7_genetic_anchor"
     )
     os.makedirs(out_dir, exist_ok=True)
-
-    # Source-provenance metadata so reruns are traceable (the `latest/` URL moves).
-    source_meta = {
-        "gwas_catalog_release": GWAS_CATALOG_RELEASE,
-        "source_url": GWAS_CATALOG_BULK_ZIP,
-        "genome_build": "GRCh38",
-        "pmax": PMAX,
-        "merge_window_bp": WINDOW,
-        "mondo_ids": MONDO_MAP,
-        "disorders": {},
-    }
 
     for disorder in EFO_MAP:
         efo_id   = EFO_MAP[disorder]
@@ -433,20 +523,29 @@ def main():
             writer.writeheader()
             writer.writerows(loci)
 
-        source_meta["disorders"][disorder] = {"n_loci": len(loci), "route": route}
         print(f"  {disorder}: {len(loci)} loci [{route}] -> {out_path}")
         if loci:
             ex = loci[0]
             print(f"  Example: chr{ex['chr']}:{ex['start']}-{ex['end']}  "
                   f"{ex['lead_rsid']}  p={ex['min_p']:.2e}")
 
-    # Write provenance metadata
-    meta_path = os.path.join(out_dir, "gwas_loci_source.json")
-    with open(meta_path, "w") as fh:
-        json.dump(source_meta, fh, indent=2)
+    # Write provenance metadata from the files just written (counts + SHA256 from disk).
+    meta_path = write_source_provenance(out_dir)
     print(f"\nWrote source provenance -> {meta_path} "
-          f"(GWAS Catalog release {GWAS_CATALOG_RELEASE})")
+          f"(GWAS Catalog accessed {GWAS_CATALOG_RELEASE})")
 
 
 if __name__ == "__main__":
-    main()
+    # --provenance-only: (re)build gwas_loci_source.json from the gwas_loci_*.tsv files
+    # ALREADY on disk, WITHOUT re-downloading. Use this to record counts + checksums for
+    # loci that were fetched in a prior run (the `latest/` URL is a moving pointer, so
+    # refetching could change the loci and is unnecessary for provenance).
+    if "--provenance-only" in sys.argv:
+        out_dir = _default_out_dir()
+        path = write_source_provenance(out_dir)
+        meta = build_source_provenance(out_dir)
+        print(f"Wrote {path} (from files on disk; no download)")
+        for d, info in meta["disorders"].items():
+            print(f"  {d}: n_loci={info.get('n_loci')} sha256={str(info.get('sha256'))[:16]}…")
+    else:
+        main()

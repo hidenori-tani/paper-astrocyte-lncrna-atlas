@@ -8,8 +8,11 @@ shared-SNP configuration in H3, and (iii) it approximates the standard error as 
 The GTEx public API also returns only nominally significant variant–gene pairs, not the
 full cis-window summary statistics that colocalization requires. Accordingly, the v7
 honest downgrade REMOVED all PP4 numbers from the manuscript, figures, and supplementary
-tables; assemble_table.py and ST7 no longer ingest coloc_pp4.tsv. This file is retained
-only for provenance of what was attempted and explicitly does NOT support any claim.
+tables; assemble_table.py and ST7 no longer ingest coloc_pp4.tsv. This module now writes
+its output to results/M7_genetic_anchor/_exploratory_not_used/coloc_pp4.tsv and NEVER
+mutates genetic_anchor_master.tsv (_update_master_coloc is a disabled no-op). It is
+retained only for provenance of what was attempted and explicitly does NOT support any
+claim.
 
 Task 7 STRETCH (historical): Wakefield Approximate Bayes Factor (ABF) colocalization for
 two priority hits:
@@ -71,7 +74,12 @@ except ImportError:
 _REPO = Path(__file__).resolve().parent.parent.parent
 _M7   = _REPO / "results" / "M7_genetic_anchor"
 
-COLOC_TSV  = _M7 / "coloc_pp4.tsv"
+# EXPLORATORY-ONLY output. This module's PP4 is not a valid colocalization (see the
+# module docstring), so its output is written to the _exploratory_not_used/ directory and
+# is NEVER ingested into genetic_anchor_master.tsv. The manuscript states only that
+# "colocalization was not performed".
+_EXPLORATORY = _M7 / "_exploratory_not_used"
+COLOC_TSV  = _EXPLORATORY / "coloc_pp4.tsv"
 MASTER_TSV = _M7 / "genetic_anchor_master.tsv"
 
 # ──────────────────────────────────────────────────────────────────────────────
@@ -611,27 +619,22 @@ def main() -> None:
               f"PP4={res['pp4']}, PP3={res['pp3']}")
         print(f"  note: {res['note'][:120]}")
 
-    # ── Write coloc_pp4.tsv ───────────────────────────────────────────────────
+    # ── Write coloc_pp4.tsv to the EXPLORATORY dir (never the active results) ──
+    COLOC_TSV.parent.mkdir(parents=True, exist_ok=True)
     cols = ["locus", "gene", "level", "disorder", "n_shared_snps",
             "pp3", "pp4", "feasible", "note"]
     with open(COLOC_TSV, "w", newline="") as fh:
         writer = csv.DictWriter(fh, fieldnames=cols, delimiter="\t")
         writer.writeheader()
         writer.writerows(rows)
-    print(f"\nWrote {COLOC_TSV}")
+    print(f"\nWrote {COLOC_TSV}  (EXPLORATORY — not used in the manuscript)")
 
-    # ── Update master table coloc_pp4 column if any PP4 > threshold ──────────
-    any_updated = False
-    for res in rows:
-        if res["feasible"] and not math.isnan(res["pp4"]):
-            any_updated = True
-            break
-
-    if any_updated:
-        print("\nUpdating genetic_anchor_master.tsv coloc_pp4 column...")
-        _update_master_coloc(rows)
-    else:
-        print("\nNo feasible coloc results — master table coloc_pp4 stays NaN.")
+    # ── Master table is NOT updated ──────────────────────────────────────────
+    # The v7 honest downgrade removed every PP4 number from the manuscript, figures,
+    # and supplementary tables. coloc PP4 is NOT a valid colocalization, so this output
+    # is exploratory-only and is never written into genetic_anchor_master.tsv.
+    print("\ngenetic_anchor_master.tsv is NOT modified (coloc is exploratory-only; "
+          "the manuscript states colocalization was not performed).")
 
     # ── Summary ───────────────────────────────────────────────────────────────
     print("\n" + "=" * 70)
@@ -653,32 +656,17 @@ def main() -> None:
 
 
 def _update_master_coloc(coloc_rows: List[Dict]) -> None:
-    """Update coloc_pp4 in genetic_anchor_master.tsv for feasible loci."""
-    # Build lookup: gene → pp4
-    pp4_by_gene = {}
-    for r in coloc_rows:
-        if r["feasible"] and not math.isnan(r["pp4"]):
-            # For host-level (MEF2C), the lncRNA to update is MEF2C-AS1
-            lncrna_name = r["locus"]   # e.g. "NCK1-DT" or "MEF2C"
-            pp4_by_gene[lncrna_name] = r["pp4"]
+    """DISABLED (v7 honest downgrade): no longer mutates genetic_anchor_master.tsv.
 
-    with open(MASTER_TSV, newline="") as fh:
-        rows = list(csv.DictReader(fh, delimiter="\t"))
-
-    for row in rows:
-        lnc = row["lncRNA"]
-        if lnc in pp4_by_gene:
-            row["coloc_pp4"] = str(pp4_by_gene[lnc])
-        elif lnc == "MEF2C-AS1" and "MEF2C" in pp4_by_gene:
-            # MEF2C eQTL is the host gene for MEF2C-AS1
-            row["coloc_pp4"] = str(pp4_by_gene["MEF2C"])
-
-    cols = list(rows[0].keys()) if rows else []
-    with open(MASTER_TSV, "w", newline="") as fh:
-        writer = csv.DictWriter(fh, fieldnames=cols, delimiter="\t")
-        writer.writeheader()
-        writer.writerows(rows)
-    print(f"  Updated {MASTER_TSV}")
+    The earlier version of this function injected a `coloc_pp4` column into
+    genetic_anchor_master.tsv. coloc PP4 here is NOT a valid colocalization (see the
+    module docstring), and the manuscript states colocalization was not performed, so
+    this function intentionally does nothing — the exploratory coloc output never enters
+    the master table. Retained only so historical call sites are explicit no-ops.
+    """
+    print("  [skip] _update_master_coloc is disabled: coloc is exploratory-only and is "
+          "NOT written into genetic_anchor_master.tsv.")
+    return
 
 
 if __name__ == "__main__":

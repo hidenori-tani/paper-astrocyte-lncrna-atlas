@@ -134,13 +134,15 @@ ST_LEGENDS = [
         "Supplementary Table S8. Independent-cohort replication in Grubman 2019 AD snRNA-seq data.",
         "Replication results for pan-neuroinflammation core lncRNAs in an independent Alzheimer's disease single-nucleus "
         "RNA-seq cohort (Grubman et al., 2019; NCBI GEO GSE138852; entorhinal cortex). Columns: lncRNA gene symbol, "
-        "discovery direction (from the four-disorder atlas), cell-level log2 fold-change and P-value in cohort 2, "
-        "batch pseudobulk log2 fold-change and P-value in cohort 2, and same-direction agreement with discovery (cell-level). "
+        "discovery direction (from the four-disorder atlas), cell-level log2 fold-change, nominal P-value and "
+        "Benjamini-Hochberg FDR in cohort 2, batch pseudobulk log2 fold-change, nominal P-value and FDR in cohort 2, "
+        "and same-direction agreement with discovery (cell-level). "
         "16 of 25 pan-NI core lncRNAs were present in the Grubman cohort; 2 Y-linked sex-chromosome lncRNAs (TTTY10, TTTY14; "
         "derived as chromosome == Y in the core-locus table) "
         "were excluded for consistency with the discovery atlas's exclusion of XIST, leaving 14 tested; "
         "13 of 14 moved in the same direction as discovery "
-        "(binomial P = 1.8 × 10⁻³, two-sided, H0: probability of same direction = 0.5). "
+        "(binomial P = 1.8 × 10⁻³, two-sided, H0: probability of same direction = 0.5); of the 14 tested, 9 survive "
+        "FDR < 0.05 at the cell level and 1 (GNA14-AS1) at the batch pseudobulk level (both recomputable from the deposited FDR columns). "
         "Pseudobulk is a donor-pair batch analysis (3 AD vs 3 control batches; the public release is batch-pooled). "
         "Rows with excluded_sex_chromosome=True are retained for transparency.",
     ),

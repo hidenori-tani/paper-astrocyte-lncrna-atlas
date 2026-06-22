@@ -5,7 +5,7 @@ TDD: written BEFORE implementation.
 import math
 import pytest
 import pandas as pd
-from replication_test import replication_rate
+from replication_test import replication_rate, _build_per_gene_table
 
 
 # ---------------------------------------------------------------------------
@@ -291,3 +291,53 @@ def test_sex_chrom_exclusion_reduces_n_tested():
     assert result_excl["binomial_p"] < 0.01, (
         f"Expected binomial_p < 0.01 for 13/14, got {result_excl['binomial_p']:.6f}"
     )
+
+
+# ---------------------------------------------------------------------------
+# SF-4: per-gene supplementary table carries fdr_cell / fdr_pseudobulk so the
+# Fig 5 "9 FDR survivors" claim is substantiated in the deposited table.
+# ---------------------------------------------------------------------------
+
+def _repl_frame_with_fdr():
+    """Minimal replication frame containing the FDR columns the table must surface."""
+    return pd.DataFrame({
+        "gene":              ["GENE_A", "GENE_B", "TTTY10"],
+        "log2FC_cell":       [-0.5,     -0.2,      -0.3],
+        "p_cell":            [0.001,     0.04,      0.002],
+        "fdr_cell":          [0.01,      0.20,      0.03],
+        "log2FC_pseudobulk": [-1.0,     -0.1,       0.05],
+        "p_pseudobulk":      [0.02,      0.60,      0.95],
+        "fdr_pseudobulk":    [0.04,      0.80,      0.98],
+    })
+
+
+def test_per_gene_table_has_fdr_columns():
+    df = _build_per_gene_table(["GENE_A", "GENE_B"], _repl_frame_with_fdr())
+    assert "fdr_cell" in df.columns
+    assert "fdr_pseudobulk" in df.columns
+
+
+def test_per_gene_table_fdr_values_match_input():
+    df = _build_per_gene_table(["GENE_A", "GENE_B"], _repl_frame_with_fdr())
+    row_a = df[df["gene"] == "GENE_A"].iloc[0]
+    assert abs(float(row_a["fdr_cell"]) - 0.01) < 1e-9
+    assert abs(float(row_a["fdr_pseudobulk"]) - 0.04) < 1e-9
+
+
+def test_per_gene_table_fdr_survivor_count_reproducible():
+    """A reader can recompute the FDR-survivor count from the deposited columns."""
+    df = _build_per_gene_table(["GENE_A", "GENE_B"], _repl_frame_with_fdr())
+    # concordant (down) AND fdr_cell < 0.05 → only GENE_A here
+    survivors = df[(df["concordant_cell"]) & (df["fdr_cell"] < 0.05)]
+    assert len(survivors) == 1
+    assert survivors.iloc[0]["gene"] == "GENE_A"
+
+
+def test_per_gene_table_excluded_sex_chrom_still_carries_fdr():
+    """Excluded rows are retained transparently and also carry the FDR columns."""
+    df = _build_per_gene_table(
+        ["GENE_A"], _repl_frame_with_fdr(), excluded_sex_chrom={"TTTY10"}
+    )
+    tt = df[df["gene"] == "TTTY10"].iloc[0]
+    assert tt["excluded_sex_chromosome"] == True  # noqa: E712
+    assert abs(float(tt["fdr_cell"]) - 0.03) < 1e-9

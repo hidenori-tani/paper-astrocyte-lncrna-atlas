@@ -194,6 +194,10 @@ def _build_per_gene_table(
     excluded_sex_chromosome=True for transparency, but are NOT counted in the
     concordance test.  This mirrors the discovery atlas's transparent treatment
     of XIST (sex-chromosome artifact).
+
+    The table reports both nominal P and BH-adjusted FDR for the cell-level and batch
+    pseudobulk arms (fdr_cell, fdr_pseudobulk) so that the Fig 5 "9 FDR survivors" claim
+    is substantiated directly from the deposited table (ST8).
     """
     if excluded_sex_chrom is None:
         excluded_sex_chrom = set()
@@ -210,8 +214,10 @@ def _build_per_gene_table(
         row = df.loc[gene]
         lfc_cell = float(row["log2FC_cell"])
         p_cell = float(row["p_cell"])
+        fdr_cell = float(row["fdr_cell"])
         lfc_pb = float(row["log2FC_pseudobulk"])
         p_pb = float(row["p_pseudobulk"])
+        fdr_pb = float(row["fdr_pseudobulk"])
         concordant_cell = lfc_cell < 0  # discovery direction = "down"
         is_excluded = gene in excluded_sex_chrom
         rows.append({
@@ -219,8 +225,10 @@ def _build_per_gene_table(
             "discovery_dir": "down",
             "log2FC_cell": round(lfc_cell, 4),
             "p_cell": round(p_cell, 6),
+            "fdr_cell": round(fdr_cell, 6),
             "log2FC_pseudobulk": round(lfc_pb, 4),
             "p_pseudobulk": round(p_pb, 6),
+            "fdr_pseudobulk": round(fdr_pb, 6),
             "concordant_cell": concordant_cell,
             "excluded_sex_chromosome": is_excluded,
         })

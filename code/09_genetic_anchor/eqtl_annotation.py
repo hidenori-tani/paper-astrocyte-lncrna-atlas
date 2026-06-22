@@ -19,9 +19,12 @@ Design decisions
     (Fixed from the earlier endpoint-only test, which missed an eVariant lying deep
     inside a wide locus, >WINDOW_BP from both boundaries.)  This is an LD-proxy
     annotation, NOT formal colocalisation (PP4 etc.).
-    NOTE: As of the v7 honest downgrade these concordance columns are NO LONGER
-    ingested by assemble_table.py or the figures and the manuscript makes no
-    concordance/colocalization claim; they are retained here only as provenance and
+    NOTE: As of the v7 honest downgrade these concordance flags are DROPPED from the
+    active eqtl_annotation.tsv (which now carries gene/host_gene/kind/eqtl_present/
+    eqtl_level/tissues/n_eqtl only) and are routed to
+    results/M7_genetic_anchor/_exploratory_not_used/eqtl_concordance.tsv. They are NOT
+    ingested by assemble_table.py, ST7, or the figures, and the manuscript makes no
+    concordance/colocalization claim; they are retained there only as provenance and
     are computed correctly (full-interval) for hygiene.
   - Honest framing: host-gene eQTLs are NEVER reported as lncRNA eQTLs.
 """
@@ -52,6 +55,11 @@ from overlap_enrichment import norm_chr, DISORDERS, load_core_loci, load_gwas_lo
 _REPO = Path(__file__).resolve().parent.parent.parent
 _M7   = _REPO / "results" / "M7_genetic_anchor"
 EQTL_TSV = _M7 / "eqtl_annotation.tsv"
+# Exploratory eVariant-vs-GWAS concordance flags are routed OUT of the active results dir
+# (v7 honest downgrade): the manuscript makes no eVariant–GWAS concordance claim, and
+# assemble_table.py / ST7 do not read these columns.
+_EXPLORATORY = _M7 / "_exploratory_not_used"
+EQTL_CONCORDANCE_TSV = _EXPLORATORY / "eqtl_concordance.tsv"
 
 # ──────────────────────────────────────────────────────────────────────────────
 # Constants
@@ -369,6 +377,7 @@ def main() -> None:
     ensembl_by_symbol: Dict[str, str] = {r["lncRNA"]: r.get("ensembl", "") for r in all_rows}
 
     output_rows: List[Dict] = []
+    concordance_rows: List[Dict] = []
     concordance_summary: List[str] = []
 
     print("Fetching brain eQTLs from GTEx v8 (GRCh38)…")
@@ -424,7 +433,7 @@ def main() -> None:
                     f"  {symbol} × {dis}: {status} ({evar_level_label})"
                 )
 
-        # ── Assemble output row ──
+        # ── Assemble ACTIVE output row (descriptive only — NO concordance) ──
         out = {
             "gene":          symbol,
             "host_gene":     host_sym,
@@ -434,13 +443,21 @@ def main() -> None:
             "tissues":       tissues_str,
             "n_eqtl":        n_eqtl,
         }
-        for dis in DISORDERS:
-            if symbol in PRIORITY_LNCRNAS and dis in PRIORITY_LNCRNAS[symbol]:
-                out[f"concordant_{dis}"] = "yes" if concordance_flags.get(dis, False) else "no"
-            else:
-                out[f"concordant_{dis}"] = "NA"
-
         output_rows.append(out)
+
+        # ── Assemble EXPLORATORY concordance row (NOT used in the manuscript) ──
+        # The eVariant-vs-GWAS-locus concordance flags are routed to
+        # _exploratory_not_used/eqtl_concordance.tsv. The manuscript makes no claim that
+        # any eVariant coincides with a GWAS signal, so these columns are dropped from the
+        # active eqtl_annotation.tsv (see SF-3 / v7 honest downgrade).
+        if symbol in PRIORITY_LNCRNAS:
+            conc = {"gene": symbol, "host_gene": host_sym, "eqtl_level": eqtl_level}
+            for dis in DISORDERS:
+                if dis in PRIORITY_LNCRNAS[symbol]:
+                    conc[f"concordant_{dis}"] = "yes" if concordance_flags.get(dis, False) else "no"
+                else:
+                    conc[f"concordant_{dis}"] = "NA"
+            concordance_rows.append(conc)
 
         # Print progress line
         flag_str = " ".join(
@@ -452,14 +469,23 @@ def main() -> None:
             f"{eqtl_level:<8} {tissues_str[:58]:<60} {n_eqtl:>4}  {flag_str}"
         )
 
-    # ── Write TSV ──
-    cols = ["gene", "host_gene", "kind", "eqtl_present", "eqtl_level", "tissues", "n_eqtl"] + \
-           [f"concordant_{d}" for d in DISORDERS]
+    # ── Write ACTIVE TSV (descriptive eQTL annotation only — NO concordance) ──
+    cols = ["gene", "host_gene", "kind", "eqtl_present", "eqtl_level", "tissues", "n_eqtl"]
     with open(EQTL_TSV, "w", newline="") as fh:
         writer = csv.DictWriter(fh, fieldnames=cols, delimiter="\t")
         writer.writeheader()
         writer.writerows(output_rows)
-    print(f"\nWrote {EQTL_TSV}")
+    print(f"\nWrote {EQTL_TSV}  (descriptive eQTL annotation only)")
+
+    # ── Write EXPLORATORY concordance TSV (NOT used in the manuscript) ──
+    EQTL_CONCORDANCE_TSV.parent.mkdir(parents=True, exist_ok=True)
+    conc_cols = ["gene", "host_gene", "eqtl_level"] + [f"concordant_{d}" for d in DISORDERS]
+    with open(EQTL_CONCORDANCE_TSV, "w", newline="") as fh:
+        writer = csv.DictWriter(fh, fieldnames=conc_cols, delimiter="\t")
+        writer.writeheader()
+        writer.writerows(concordance_rows)
+    print(f"Wrote {EQTL_CONCORDANCE_TSV}  (EXPLORATORY — eVariant–GWAS concordance, "
+          "not used in the manuscript)")
 
     # ── Summary ──
     n_lncrna_level = sum(1 for r in output_rows if r["eqtl_level"] == "lncRNA")

@@ -37,11 +37,13 @@ DISORDER_COLORS = {
     "MDD": "#CC79A7",  # reddish purple
 }
 
-# lncRNAs with ≥1 GWAS overlap, ordered by total genetic support (gwas N + eqtl)
+# lncRNAs with ≥1 GWAS overlap, ordered by total genetic support (gwas N + eqtl).
+# Comments below describe the descriptive eQTL annotation only; no eVariant–GWAS
+# concordance is claimed (v7 honest downgrade).
 GWAS_OVERLAP_LNCRNAS = [
-    "MEF2C-AS1",   # AD+MDD, host-level eQTL concordant to MDD
+    "MEF2C-AS1",   # AD+MDD, host-level eQTL annotation (no lncRNA-level eQTL)
     "LINC01572",   # AD+MDD, no eQTL
-    "NCK1-DT",     # MDD, lncRNA-level eQTL concordant to MDD
+    "NCK1-DT",     # MDD, lncRNA-level eQTL annotation
     "PAXBP1-AS1",  # AD, lncRNA-level eQTL
     "ZFHX4-AS1",   # MDD, lncRNA-level eQTL
 ]
