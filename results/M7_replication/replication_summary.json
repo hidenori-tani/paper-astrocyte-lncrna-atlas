@@ -1,0 +1,31 @@
+{
+  "cohort": {
+    "accession": "GSE138852",
+    "reference": "Grubman A et al. (2019) A single-cell atlas of entorhinal cortex from individuals with Alzheimer's disease reveals cell-type-specific gene expression regulation. Nature Neuroscience 22:2087-2097.",
+    "pmid": 31768052,
+    "doi": "10.1038/s41593-019-0539-4",
+    "brain_region": "entorhinal cortex",
+    "note_provenance": "CORRECTED: previously mislabeled as Mathys et al. 2019 Nature 570:332-337 (ROSMAP prefrontal cortex). GSE138852 is Grubman et al. 2019 (entorhinal cortex, Nature Neuroscience)."
+  },
+  "n_discovery_core_lncrnas": 25,
+  "n_testable_in_cohort": 16,
+  "n_absent_in_cohort": 9,
+  "discovery_direction_all": "down",
+  "cell_level": {
+    "n_tested": 16,
+    "n_concordant_direction": 15,
+    "n_sig_concordant": 12,
+    "n_sig_fdr_concordant": 11,
+    "direction_concordance_rate": 0.9375,
+    "binomial_p": 0.000518798828125
+  },
+  "pseudobulk": {
+    "n_tested": 16,
+    "n_concordant_direction": 13,
+    "n_sig_concordant": 3,
+    "n_sig_fdr_concordant": 1,
+    "direction_concordance_rate": 0.8125,
+    "binomial_p": 0.021270751953125
+  },
+  "interpretation": "Of 16 AD pan-NI core lncRNAs testable in the Grubman 2019 entorhinal cortex cohort, 15 (94%) showed concordant downregulation at the cell level (binomial two-sided p = 0.0005; n_nominal_p05 = 12). Pseudobulk analysis (n=6 batches) was underpowered for most genes."
+}

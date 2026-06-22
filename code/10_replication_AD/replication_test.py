@@ -1,0 +1,291 @@
+"""replication_test.py — Task 11: AD pan-NI core replication in Grubman 2019 cohort.
+
+Provenance note
+---------------
+Independent replication cohort: Grubman et al. (2019) Nature Neuroscience 22:2087-2097.
+"A single-cell atlas of entorhinal cortex from individuals with Alzheimer's disease
+ reveals cell-type-specific gene expression regulation."
+GEO accession: GSE138852.  PMID: 31768052.
+DOI: 10.1038/s41593-019-0539-4.
+
+This is NOT Mathys et al. 2019 (Nature 570:332-337; ROSMAP prefrontal cortex).
+GSE138852 is entorhinal cortex (Grubman).
+"""
+
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+from typing import Sequence
+
+import pandas as pd
+from scipy.stats import binomtest
+
+# ---------------------------------------------------------------------------
+# Public API
+# ---------------------------------------------------------------------------
+
+GRUBMAN_CITATION = {
+    "accession": "GSE138852",
+    "reference": (
+        "Grubman A et al. (2019) A single-cell atlas of entorhinal cortex from "
+        "individuals with Alzheimer's disease reveals cell-type-specific gene "
+        "expression regulation. Nature Neuroscience 22:2087-2097."
+    ),
+    "pmid": 31768052,
+    "doi": "10.1038/s41593-019-0539-4",
+    "brain_region": "entorhinal cortex",
+    "note_provenance": (
+        "CORRECTED: previously mislabeled as Mathys et al. 2019 Nature 570:332-337 "
+        "(ROSMAP prefrontal cortex). GSE138852 is Grubman et al. 2019 "
+        "(entorhinal cortex, Nature Neuroscience)."
+    ),
+}
+
+
+def replication_rate(
+    discovery_dir: str,
+    repl_df: pd.DataFrame,
+    gene_col: str,
+    lfc_col: str,
+    p_col: str,
+    core_genes: Sequence[str],
+    fdr_col: str,
+    fdr_thresh: float = 0.05,
+    p_nominal: float = 0.05,
+) -> dict:
+    """Compute replication statistics for a set of core lncRNAs.
+
+    Parameters
+    ----------
+    discovery_dir : str
+        Discovery direction for ALL core genes: "down" or "up".
+    repl_df : pd.DataFrame
+        DE table from the replication cohort. Must contain gene_col, lfc_col, p_col,
+        and fdr_col.
+    gene_col : str
+        Name of the gene-name column in repl_df.
+    lfc_col : str
+        Name of the log2 fold-change column in repl_df.
+    p_col : str
+        Name of the nominal p-value column in repl_df.
+    core_genes : sequence of str
+        Gene names to test (e.g. the 16 testable AD pan-NI core lncRNAs).
+    fdr_col : str
+        Name of the FDR/BH-adjusted p-value column.
+    fdr_thresh : float
+        FDR significance threshold (default 0.05).
+    p_nominal : float
+        Nominal p-value threshold (default 0.05).
+
+    Returns
+    -------
+    dict with keys:
+        n_tested                  — number of core genes present in repl_df
+        n_concordant_direction    — concordant with discovery direction (any p)
+        n_sig_concordant          — concordant AND p < p_nominal
+        n_sig_fdr_concordant      — concordant AND fdr < fdr_thresh
+        direction_concordance_rate — n_concordant_direction / n_tested
+        binomial_p                — two-sided binomial test vs p=0.5
+    """
+    if discovery_dir not in ("down", "up"):
+        raise ValueError(f"discovery_dir must be 'down' or 'up', got {discovery_dir!r}")
+
+    # Index the replication DF by gene name for fast lookup
+    df = repl_df.set_index(gene_col)
+
+    # Restrict to core genes that exist in the replication cohort
+    testable = [g for g in core_genes if g in df.index]
+    n_tested = len(testable)
+
+    if n_tested == 0:
+        return {
+            "n_tested": 0,
+            "n_concordant_direction": 0,
+            "n_sig_concordant": 0,
+            "n_sig_fdr_concordant": 0,
+            "direction_concordance_rate": float("nan"),
+            "binomial_p": float("nan"),
+        }
+
+    subset = df.loc[testable]
+
+    # Concordance: lfc sign must match discovery direction
+    if discovery_dir == "down":
+        concordant_mask = subset[lfc_col] < 0
+    else:
+        concordant_mask = subset[lfc_col] > 0
+
+    n_concordant = int(concordant_mask.sum())
+    n_sig_concordant = int((concordant_mask & (subset[p_col] < p_nominal)).sum())
+    n_sig_fdr_concordant = int((concordant_mask & (subset[fdr_col] < fdr_thresh)).sum())
+
+    direction_rate = n_concordant / n_tested
+
+    binom_result = binomtest(n_concordant, n_tested, 0.5, alternative="two-sided")
+    binomial_p = float(binom_result.pvalue)
+
+    return {
+        "n_tested": n_tested,
+        "n_concordant_direction": n_concordant,
+        "n_sig_concordant": n_sig_concordant,
+        "n_sig_fdr_concordant": n_sig_fdr_concordant,
+        "direction_concordance_rate": direction_rate,
+        "binomial_p": binomial_p,
+    }
+
+
+# ---------------------------------------------------------------------------
+# Main: load data, compute, write outputs
+# ---------------------------------------------------------------------------
+
+# Paths relative to repo root (resolved from this file's location)
+_REPO_ROOT = Path(__file__).resolve().parents[2]
+_CORE_LOCI = _REPO_ROOT / "results" / "M7_genetic_anchor" / "core_loci.tsv"
+_COHORT2_DE = _REPO_ROOT / "results" / "M7_replication" / "cohort2_astro_lncRNA_DE.csv"
+_COHORT2_META = _REPO_ROOT / "results" / "M7_replication" / "cohort2_meta.json"
+_OUT_SUMMARY = _REPO_ROOT / "results" / "M7_replication" / "replication_summary.json"
+_OUT_TABLE = (
+    _REPO_ROOT / "results" / "M7_replication" / "Supplementary_replication_table.tsv"
+)
+
+
+def _load_core_lncrnas() -> list[str]:
+    """Return the 25 AD pan-NI core lncRNA gene names (lncRNA rows only)."""
+    df = pd.read_csv(_CORE_LOCI, sep="\t")
+    return df.loc[df["kind"] == "lncRNA", "lncRNA"].tolist()
+
+
+def _build_per_gene_table(
+    core_genes: list[str],
+    repl_df: pd.DataFrame,
+) -> pd.DataFrame:
+    """Build per-gene supplementary table for the 16 testable core lncRNAs."""
+    df = repl_df.set_index("gene")
+    rows = []
+    for gene in core_genes:
+        if gene not in df.index:
+            continue
+        row = df.loc[gene]
+        lfc_cell = float(row["log2FC_cell"])
+        p_cell = float(row["p_cell"])
+        lfc_pb = float(row["log2FC_pseudobulk"])
+        p_pb = float(row["p_pseudobulk"])
+        concordant_cell = lfc_cell < 0  # discovery direction = "down"
+        rows.append({
+            "gene": gene,
+            "discovery_dir": "down",
+            "log2FC_cell": round(lfc_cell, 4),
+            "p_cell": round(p_cell, 6),
+            "log2FC_pseudobulk": round(lfc_pb, 4),
+            "p_pseudobulk": round(p_pb, 6),
+            "concordant_cell": concordant_cell,
+        })
+    return pd.DataFrame(rows)
+
+
+def main() -> None:
+    # ------------------------------------------------------------------
+    # 1. Update cohort2_meta.json: fix Mathys → Grubman provenance
+    # ------------------------------------------------------------------
+    with open(_COHORT2_META) as fh:
+        meta = json.load(fh)
+
+    # Replace the erroneous Mathys reference
+    if "source" in meta:
+        meta["source"]["reference"] = GRUBMAN_CITATION["reference"]
+        meta["source"]["pmid"] = GRUBMAN_CITATION["pmid"]
+        meta["source"]["doi"] = GRUBMAN_CITATION["doi"]
+        meta["source"]["provenance_note"] = GRUBMAN_CITATION["note_provenance"]
+
+    with open(_COHORT2_META, "w") as fh:
+        json.dump(meta, fh, indent=2)
+    print(f"[OK] cohort2_meta.json updated (Mathys→Grubman PMID {GRUBMAN_CITATION['pmid']})")
+
+    # ------------------------------------------------------------------
+    # 2. Load inputs
+    # ------------------------------------------------------------------
+    core_all = _load_core_lncrnas()          # 25 lncRNAs
+    repl_df = pd.read_csv(_COHORT2_DE)
+
+    # The 16 testable genes are in cohort2_meta.json; derive programmatically
+    present_in_cohort = set(repl_df["gene"])
+    core_testable = [g for g in core_all if g in present_in_cohort]
+    print(f"[INFO] Core lncRNAs: {len(core_all)} total, {len(core_testable)} testable in cohort")
+
+    # ------------------------------------------------------------------
+    # 3. Compute replication stats for cell-level and pseudobulk
+    # ------------------------------------------------------------------
+    stats_cell = replication_rate(
+        discovery_dir="down",
+        repl_df=repl_df,
+        gene_col="gene",
+        lfc_col="log2FC_cell",
+        p_col="p_cell",
+        core_genes=core_testable,
+        fdr_col="fdr_cell",
+        fdr_thresh=0.05,
+    )
+
+    stats_pb = replication_rate(
+        discovery_dir="down",
+        repl_df=repl_df,
+        gene_col="gene",
+        lfc_col="log2FC_pseudobulk",
+        p_col="p_pseudobulk",
+        core_genes=core_testable,
+        fdr_col="fdr_pseudobulk",
+        fdr_thresh=0.05,
+    )
+
+    # ------------------------------------------------------------------
+    # 4. Print headline numbers
+    # ------------------------------------------------------------------
+    print("\n=== AD pan-NI core replication (Grubman 2019 entorhinal cortex) ===")
+    print(f"  Cell-level  : {stats_cell['n_concordant_direction']}/{stats_cell['n_tested']} "
+          f"concordant ({stats_cell['direction_concordance_rate']:.0%}), "
+          f"{stats_cell['n_sig_concordant']} nominally sig., "
+          f"binomial p = {stats_cell['binomial_p']:.4f}")
+    print(f"  Pseudobulk  : {stats_pb['n_concordant_direction']}/{stats_pb['n_tested']} "
+          f"concordant ({stats_pb['direction_concordance_rate']:.0%}), "
+          f"{stats_pb['n_sig_concordant']} nominally sig., "
+          f"binomial p = {stats_pb['binomial_p']:.4f}")
+
+    # ------------------------------------------------------------------
+    # 5. Write replication_summary.json
+    # ------------------------------------------------------------------
+    summary = {
+        "cohort": GRUBMAN_CITATION,
+        "n_discovery_core_lncrnas": len(core_all),
+        "n_testable_in_cohort": len(core_testable),
+        "n_absent_in_cohort": len(core_all) - len(core_testable),
+        "discovery_direction_all": "down",
+        "cell_level": stats_cell,
+        "pseudobulk": stats_pb,
+        "interpretation": (
+            f"Of {len(core_testable)} AD pan-NI core lncRNAs testable in the "
+            f"Grubman 2019 entorhinal cortex cohort, "
+            f"{stats_cell['n_concordant_direction']} "
+            f"({stats_cell['direction_concordance_rate']:.0%}) showed concordant "
+            f"downregulation at the cell level "
+            f"(binomial two-sided p = {stats_cell['binomial_p']:.4f}; "
+            f"n_nominal_p05 = {stats_cell['n_sig_concordant']}). "
+            "Pseudobulk analysis (n=6 batches) was underpowered for most genes."
+        ),
+    }
+
+    with open(_OUT_SUMMARY, "w") as fh:
+        json.dump(summary, fh, indent=2)
+    print(f"\n[OK] Written: {_OUT_SUMMARY}")
+
+    # ------------------------------------------------------------------
+    # 6. Write per-gene supplementary table
+    # ------------------------------------------------------------------
+    per_gene_df = _build_per_gene_table(core_testable, repl_df)
+    per_gene_df.to_csv(_OUT_TABLE, sep="\t", index=False)
+    print(f"[OK] Written: {_OUT_TABLE}")
+
+
+if __name__ == "__main__":
+    main()

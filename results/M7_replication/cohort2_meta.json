@@ -1,11 +1,14 @@
 {
   "source": {
     "accession": "GSE138852",
-    "reference": "Mathys et al. (2019) Nature 570:332-337",
+    "reference": "Grubman A et al. (2019) A single-cell atlas of entorhinal cortex from individuals with Alzheimer's disease reveals cell-type-specific gene expression regulation. Nature Neuroscience 22:2087-2097.",
     "brain_region": "entorhinal cortex",
     "format": "processed cell x gene CSV (genes as rows)",
     "counts_file_mb": 12.5,
-    "covariates_file_kb": 86.8
+    "covariates_file_kb": 86.8,
+    "pmid": 31768052,
+    "doi": "10.1038/s41593-019-0539-4",
+    "provenance_note": "CORRECTED: previously mislabeled as Mathys et al. 2019 Nature 570:332-337 (ROSMAP prefrontal cortex). GSE138852 is Grubman et al. 2019 (entorhinal cortex, Nature Neuroscience)."
   },
   "n_total_cells": 13214,
   "n_astrocytes": 2171,
