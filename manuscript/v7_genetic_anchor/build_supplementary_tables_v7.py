@@ -257,8 +257,10 @@ def st6_feature_importance() -> pd.DataFrame:
 def st7_genetic_anchor() -> pd.DataFrame:
     """Genetic colocation annotation for pan-NI core lncRNAs.
 
-    Note: GWAS-locus enrichment was non-significant (Fisher's exact P > 0.05)
-    and colocalization (coloc PP4) was inconclusive (max PP4 = 0.031; Tier-2 annotation).
+    Note: GWAS-locus enrichment was tested by permutation against length-matched
+    random genomic intervals and was non-significant for every disorder (all
+    permutation P > 0.05), and the approximate colocalization analysis was
+    inconclusive (max PP4 = 0.0154 for NCK1-DT; 0.0031 for MEF2C-AS1; Tier-2 annotation).
     """
     df = pd.read_csv(M7G / "genetic_anchor_master.tsv", sep="\t")
 
@@ -285,8 +287,11 @@ def st7_genetic_anchor() -> pd.DataFrame:
 
     # Prepend a note row
     note = (
-        "NOTE: GWAS-locus enrichment analysis was non-significant (Fisher's exact P > 0.05). "
-        "Colocalization analysis (coloc PP4) was inconclusive (maximum PP4 = 0.031; all loci classified Tier-2). "
+        "NOTE: GWAS-locus enrichment was tested by permutation against length-matched random genomic intervals "
+        "and was non-significant for every disorder (all permutation P > 0.05; AD P = 0.79, ALS P = 1.0, "
+        "MS P = 1.0, MDD P = 0.30). The approximate colocalization analysis was inconclusive "
+        "(maximum PP4 = 0.0154 for NCK1-DT; 0.0031 for MEF2C-AS1; both far below conventional thresholds, "
+        "so formal colocalization was not performed; all loci classified Tier-2). "
         "These data are provided for completeness; genetic support for the pan-NI core panel remains inconclusive."
     )
     note_row = pd.DataFrame({col: [""] for col in df.columns})

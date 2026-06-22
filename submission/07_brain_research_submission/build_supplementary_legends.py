@@ -54,18 +54,22 @@ SF_LEGENDS = [
         "significant. Top-ranked symbols are labelled. (b) Donor-level pseudobulk DESeq2 analysis of the MS dataset (16 samples; "
         "chronic active demyelinated cortex versus control cortex) identified 44 lncRNAs at FDR < 0.05; critically, LIFR-AS1, "
         "the strongest pan-neuroinflammation core down-regulated candidate, was independently confirmed at the donor level "
-        "(log2 fold-change = −1.37; FDR = 5.9 × 10⁻³). For ALS (15 effective donors) and MDD (2 pooled samples), pseudobulk "
+        "(log2 fold-change = −1.37; FDR = 5.9 × 10⁻³). For ALS (13 donors) and MDD (2 pooled samples), pseudobulk "
         "analysis was underpowered and is therefore not shown; the corresponding cell-level Wilcoxon results are presented in "
         "main Figure 1.",
     ),
     (
-        "Supplementary Figure S5. F5 multimodal feature framework overview.",
-        "Schematic overview of the F5 five-modality feature framework used to classify pan-neuroinflammation core lncRNAs. "
-        "The five modalities are: (1) RNA-FM sequence embeddings (640 dimensions); (2) secondary structure features "
-        "(minimum free energy, paired-nucleotide ratio, normalised folding energy); (3) k-mer frequency profiles; "
-        "(4) turnover proxy features (GC content, log-transformed transcript length); and (5) coexpression network "
-        "connectivity (degree, betweenness centrality). Feature modality ablation results are summarised in Supplementary "
-        "Table S5, and the top 50 features ranked by Gradient Boosting importance are listed in Supplementary Table S6.",
+        "Supplementary Figure S5. Exploratory F5 multimodal analytical framework probing the predictive value of "
+        "feature modalities for lncRNA classification.",
+        "Schematic overview of the exploratory F5 multimodal analytical framework used to probe feature-modality "
+        "effectiveness for pan-neuroinflammation core lncRNA classification. The framework integrates three feature "
+        "modalities per lncRNA: (1) RNA-FM sequence embeddings (640-dimensional mean-pooled token representations); "
+        "(2) RNA secondary structure features from ViennaRNA RNAfold (minimum free energy, normalised energy, "
+        "paired-base ratio, length); and (3) sequence-derived turnover proxy features (GC content, log-transformed "
+        "transcript length). Outputs feed a Gradient Boosting classifier under stratified five-fold cross-validation. "
+        "Feature-modality ablation results are summarised in Supplementary Table S5, and the top 50 features ranked by "
+        "Gradient Boosting importance are listed in Supplementary Table S6. All cross-validated AUCs fall in the "
+        "0.44–0.64 range; this analysis is exploratory and is not central to the conclusions of the main text.",
     ),
 ]
 
@@ -118,8 +122,11 @@ ST_LEGENDS = [
         "Per-lncRNA annotation from the M7 genetic anchor analysis. Columns: chromosome, GWAS locus overlap (Boolean), "
         "overlapping disorders (if any), eQTL presence, eQTL level (lncRNA-level or host-gene-level eQTL), eQTL concordance "
         "with discovery differential expression direction, host-gene eQTL concordance, and colocalization posterior probability "
-        "PP4 (coloc; NA if GWAS overlap was absent). NOTE: GWAS-locus enrichment was non-significant (Fisher's exact P > 0.05) "
-        "and colocalization analysis was inconclusive (maximum PP4 = 0.031; Tier-2 annotation). These data are provided for "
+        "PP4 (coloc; NA if GWAS overlap was absent). NOTE: GWAS-locus enrichment was tested by permutation against "
+        "length-matched random genomic intervals and was non-significant for every disorder (all permutation P > 0.05; "
+        "AD P = 0.79, ALS P = 1.0, MS P = 1.0, MDD P = 0.30), and the approximate colocalization analysis was "
+        "inconclusive (maximum PP4 = 0.0154 for NCK1-DT; 0.0031 for MEF2C-AS1; both far below conventional thresholds, "
+        "so formal colocalization was not performed). These data are provided for "
         "completeness; genetic support for the pan-NI core panel remains inconclusive at this stage.",
     ),
     (

@@ -10,7 +10,7 @@
 
 ## 1. Before you start
 
-- [ ] Insert your ORCID in `cover_letter.docx` where `[ORCID — author to insert]` appears (ORCID: 0000-0001-6390-4136)
+- [x] ORCID 0000-0001-6390-4136 inserted in `cover_letter.docx` (placeholder replaced)
 - [ ] Make GitHub repo public: https://github.com/hidenori-tani/paper-astrocyte-lncrna-atlas
 
 ---
