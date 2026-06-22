@@ -81,6 +81,22 @@ For each task, ablation across modality combinations (sequence-only, structure-o
 
 To test whether learned cross-modal fusion improves over feature concatenation, a deep fine-tuned variant of F5 was additionally implemented in PyTorch. The architecture consisted of: (i) the RNA-FM model (multimolecule/rnafm) with selective unfreezing of the last two transformer encoder layers (~6M trainable parameters of the 99M total), (ii) an auxiliary feature projection layer mapping the six structure+turnover features to the 640-dimensional sequence embedding space, (iii) an 8-head multi-head cross-attention module with the auxiliary projection as query and RNA-FM token representations (with attention masking) as key/value, (iv) layer normalization with residual connection, and (v) a two-layer multi-layer perceptron (MLP) classification head with ReLU activation and dropout 0.3. Models were trained with AdamW (learning rate 1 × 10⁻⁴) for three epochs, batch size 4, with cross-entropy loss. Five-fold stratified cross-validation was performed identically to the classical pipeline. This experiment was executed on the Google Colab Free tier (NVIDIA T4 GPU, 16 GB VRAM) using the multimolecule library (https://huggingface.co/multimolecule/rnafm).
 
+## Genetic colocation analysis
+
+Pan-neuroinflammation core lncRNA and host-gene GRCh38 genomic coordinates were resolved via the mygene.info REST API; two loci that lacked genomic position information in mygene.info were confirmed via the Ensembl REST API [29].
+
+Disorder risk loci were obtained from the NHGRI-EBI GWAS Catalog curated associations (ontology-annotated full release) for Alzheimer's disease [50], amyotrophic lateral sclerosis [51], multiple sclerosis [52], and major depressive disorder [53]. Genome-wide-significant lead SNPs (P < 5 × 10⁻⁸) were merged into loci within a 500-kb window (GRCh38 coordinates). A core locus was scored as overlapping a disorder risk locus when its interval fell within a ±100-kb flank of the lead SNP. Enrichment of the core set near risk loci was tested by permutation (1,000 iterations) against a set of length-matched random genomic intervals, yielding an empirical P value per disorder.
+
+Brain *cis*-eQTLs were annotated from GTEx v8 [54] across 13 brain tissues using versioned GENCODE identifiers. eQTLs for the lncRNA transcript itself were recorded separately from host-gene eQTLs. An eQTL variant was scored as concordant with a disorder when it fell within the risk locus interval ±100 kb (an LD proxy). Colocalization at the two concordant loci (NCK1-DT and MEF2C with MDD) was attempted using an approximate-Bayes-factor framework (priors p₁ = p₂ = 1 × 10⁻⁴, p₁₂ = 1 × 10⁻⁵); because the public GTEx API returns only significant variant–gene pairs rather than full *cis*-window summary statistics, formal colocalization could not be completed and posterior probabilities are reported as inconclusive.
+
+## Independent-cohort replication
+
+An independent Alzheimer's disease single-nucleus RNA-seq cohort (Grubman et al. [55]; GEO accession GSE138852; entorhinal cortex; 6 AD and 6 control individuals) was used for replication. Astrocytes were selected using the dataset's cell-type annotation, yielding 2,171 astrocytes (472 AD and 1,699 control).
+
+Differential expression of lncRNAs (AD versus control astrocytes) was computed both at the cell level (Wilcoxon rank-sum test on log-normalised counts, Benjamini–Hochberg FDR) and by donor pseudobulk (DESeq2 [26] via pyDESeq2 [27]; 3 AD versus 3 control batches).
+
+Replication of the AD pan-neuroinflammation core was assessed as concordance of effect direction with discovery (all core lncRNAs predicted to be down-regulated) and a two-sided binomial test against 0.5. Of the 25 pan-neuroinflammation core lncRNAs, 16 were present in the cohort's gene matrix and therefore testable; the remaining 9 were absent from the cohort's feature set.
+
 ## Computational environment
 
 All analyses were performed on Apple M1 (8 GB RAM) running macOS 26.4 with Python 3.12.13 in an isolated virtual environment. Key package versions: scanpy 1.12.1, anndata 0.12.11, scikit-learn ≥ 1.5, PyTorch 2.11, transformers ≥ 4.40, multimolecule (latest), ViennaRNA 2.7, pyDESeq2 ≥ 0.4. R 4.5.0 was used for the multiple sclerosis (MS) RDS-to-MatrixMarket conversion. Data availability, code availability, and supplementary materials are detailed in the Statements and Declarations section.
