@@ -1,0 +1,26 @@
+gene	host_gene	kind	eqtl_present	eqtl_level	tissues	n_eqtl	concordant_AD	concordant_ALS	concordant_MS	concordant_MDD
+ARHGAP5-AS1	ARHGAP5	lncRNA	yes	lncRNA	Brain_Caudate_basal_ganglia|Brain_Cerebellar_Hemisphere|Brain_Cortex	3	NA	NA	NA	NA
+FZD4-DT	FZD4	lncRNA	yes	lncRNA	Brain_Cerebellar_Hemisphere	1	NA	NA	NA	NA
+GNA14-AS1	GNA14	lncRNA	yes	host	Brain_Hypothalamus|Brain_Spinal_cord_cervical_c-1|Brain_Substantia_nigra	3	NA	NA	NA	NA
+LIFR-AS1	LIFR	lncRNA	yes	lncRNA	Brain_Cortex|Brain_Hypothalamus	2	NA	NA	NA	NA
+LINC00174		lncRNA	yes	lncRNA	Brain_Anterior_cingulate_cortex_BA24|Brain_Caudate_basal_ganglia|Brain_Cerebellar_Hemisphere|Brain_Cerebellum|Brain_Cortex|Brain_Frontal_Cortex_BA9|Brain_Hippocampus|Brain_Hypothalamus|Brain_Nucleus_accumbens_basal_ganglia|Brain_Putamen_basal_ganglia|Brain_Substantia_nigra	12	NA	NA	NA	NA
+LINC00511		lncRNA	yes	lncRNA	Brain_Anterior_cingulate_cortex_BA24	1	NA	NA	NA	NA
+LINC00844		lncRNA	yes	lncRNA	Brain_Anterior_cingulate_cortex_BA24|Brain_Caudate_basal_ganglia	2	NA	NA	NA	NA
+LINC01515		lncRNA	yes	lncRNA	Brain_Amygdala|Brain_Anterior_cingulate_cortex_BA24|Brain_Caudate_basal_ganglia|Brain_Cortex|Brain_Hypothalamus|Brain_Nucleus_accumbens_basal_ganglia|Brain_Spinal_cord_cervical_c-1|Brain_Substantia_nigra	15	NA	NA	NA	NA
+LINC01572		lncRNA	no	none		0	no	NA	NA	no
+LINC02256		lncRNA	yes	lncRNA	Brain_Amygdala|Brain_Anterior_cingulate_cortex_BA24|Brain_Caudate_basal_ganglia|Brain_Cerebellar_Hemisphere|Brain_Cortex|Brain_Frontal_Cortex_BA9|Brain_Nucleus_accumbens_basal_ganglia|Brain_Putamen_basal_ganglia|Brain_Spinal_cord_cervical_c-1	10	NA	NA	NA	NA
+LINC02328		lncRNA	yes	lncRNA	Brain_Caudate_basal_ganglia|Brain_Cortex|Brain_Putamen_basal_ganglia	3	NA	NA	NA	NA
+LINC02774		lncRNA	yes	lncRNA	Brain_Caudate_basal_ganglia|Brain_Nucleus_accumbens_basal_ganglia|Brain_Putamen_basal_ganglia	3	NA	NA	NA	NA
+MEF2C-AS1	MEF2C	lncRNA	yes	host	Brain_Amygdala|Brain_Cerebellar_Hemisphere|Brain_Cerebellum|Brain_Hypothalamus	6	no	NA	NA	yes
+NCK1-DT	NCK1	lncRNA	yes	lncRNA	Brain_Caudate_basal_ganglia|Brain_Cerebellar_Hemisphere|Brain_Cerebellum|Brain_Hippocampus|Brain_Nucleus_accumbens_basal_ganglia|Brain_Spinal_cord_cervical_c-1	6	NA	NA	NA	yes
+PAXBP1-AS1	PAXBP1	lncRNA	yes	lncRNA	Brain_Amygdala|Brain_Frontal_Cortex_BA9|Brain_Hippocampus	3	no	NA	NA	NA
+PKN2-AS1	PKN2	lncRNA	yes	host	Brain_Cerebellum	2	NA	NA	NA	NA
+PTPRG-AS1	PTPRG	lncRNA	yes	lncRNA	Brain_Cerebellar_Hemisphere|Brain_Cerebellum|Brain_Cortex|Brain_Substantia_nigra	4	NA	NA	NA	NA
+RAP2C-AS1	RAP2C	lncRNA	yes	lncRNA	Brain_Cerebellar_Hemisphere|Brain_Hippocampus	2	NA	NA	NA	NA
+RASSF8-AS1	RASSF8	lncRNA	yes	lncRNA	Brain_Cerebellar_Hemisphere|Brain_Cerebellum	2	NA	NA	NA	NA
+RMST		lncRNA	yes	lncRNA	Brain_Frontal_Cortex_BA9	1	NA	NA	NA	NA
+TTTY10		lncRNA	no	none		0	NA	NA	NA	NA
+TTTY14		lncRNA	no	none		0	NA	NA	NA	NA
+UFL1-AS1	UFL1	lncRNA	yes	lncRNA	Brain_Caudate_basal_ganglia	1	NA	NA	NA	NA
+ZFHX4-AS1	ZFHX4	lncRNA	yes	lncRNA	Brain_Nucleus_accumbens_basal_ganglia	1	NA	NA	NA	no
+ZFPM2-AS1	ZFPM2	lncRNA	yes	host	Brain_Caudate_basal_ganglia|Brain_Cerebellar_Hemisphere|Brain_Hypothalamus	3	NA	NA	NA	NA
