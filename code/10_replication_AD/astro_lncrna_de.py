@@ -170,8 +170,15 @@ def _batch_condition(batch_id: str) -> str:
 def _cell_level_wilcoxon(
     lnc_counts: pd.DataFrame,
     batch_s: pd.Series,
+    full_lib_sizes: pd.Series,
 ) -> pd.DataFrame:
     """Wilcoxon rank-sum on log-normalised counts per gene.
+
+    Normalisation: standard total-count (CP10K) using the FULL-transcriptome
+    per-cell library size, matching the discovery pipeline (SF-4 fix). The
+    library size MUST be computed on the full count matrix BEFORE subsetting to
+    lncRNAs; normalising by the lncRNA-subset sum is non-standard because the
+    total lncRNA content per cell can shift systematically between conditions.
 
     Parameters
     ----------
@@ -179,16 +186,20 @@ def _cell_level_wilcoxon(
         cells × lncRNA_genes, raw counts.
     batch_s : pd.Series
         batch_id per cell (aligned index).
+    full_lib_sizes : pd.Series
+        Full-transcriptome library size per cell (sum over ALL genes, computed
+        before lncRNA subsetting), indexed by cell barcode.
 
     Returns
     -------
     pd.DataFrame with columns: gene, log2FC_cell, p_cell, fdr_cell
     """
-    print("[cell-DE] Log-normalising counts …")
-    # Per-cell library size normalisation to 10,000 (log1p)
-    lib_sizes = lnc_counts.sum(axis=1)
+    print("[cell-DE] Log-normalising counts (full-transcriptome library size, CP10K) …")
+    # Per-cell library size normalisation to 10,000 (log1p), using the FULL
+    # transcriptome library size (standard total-count normalisation).
+    lib_sizes = full_lib_sizes.reindex(lnc_counts.index).astype(float)
     # Avoid division by zero
-    lib_sizes = lib_sizes.replace(0, 1)
+    lib_sizes = lib_sizes.replace(0, 1.0)
     lognorm = np.log1p(lnc_counts.div(lib_sizes, axis=0) * 1e4)
 
     # Condition labels per cell
@@ -349,11 +360,16 @@ def main() -> None:
     print(f"\n[lncRNA] Genes in matrix: {len(all_genes)}")
     print(f"[lncRNA] lncRNA genes (pattern-based): {len(lncrna_genes)}")
 
+    # Full-transcriptome per-cell library size (SF-4): computed on the FULL
+    # count matrix BEFORE subsetting to lncRNAs, for standard CP10K normalisation
+    # consistent with the discovery pipeline.
+    full_lib_sizes = counts_astro.sum(axis=1)
+
     lnc_counts = counts_astro[lncrna_genes]
 
     # 3. Cell-level Wilcoxon
     print("\n" + "-" * 40)
-    cell_de = _cell_level_wilcoxon(lnc_counts, batch_s)
+    cell_de = _cell_level_wilcoxon(lnc_counts, batch_s, full_lib_sizes=full_lib_sizes)
 
     # 4. Pseudobulk DESeq2 (pydeseq2)
     print("\n" + "-" * 40)
