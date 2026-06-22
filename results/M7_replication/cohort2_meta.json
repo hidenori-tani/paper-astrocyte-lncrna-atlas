@@ -16,7 +16,7 @@
   "n_AD_batches": 3,
   "n_control_batches": 3,
   "n_individuals_estimated": 12,
-  "note_donors": "Donors were multiplexed as pairs; 6 batches correspond to ~12 individuals (6 AD, 6 control per Mathys 2019 paper).",
+  "note_donors": "Donors were multiplexed as pairs; 6 batches correspond to ~12 individuals (6 AD, 6 control per Grubman et al. 2019).",
   "n_genes_features": 10850,
   "astrocyte_markers_present": [
     "AQP4",

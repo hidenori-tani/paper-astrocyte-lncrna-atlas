@@ -11,10 +11,8 @@ Design decisions
       but no pre-resolved GRCh38 coords in this repo, and mygene batch resolution
       over ~10 k symbols is feasible but would add ~30-60 s of network latency per run.
       Instead we draw length-matched random genomic intervals on standard autosomal +
-      sex chromosomes as the null distribution.  This is conservative: a gene-matched
-      null (which preserves clustering around transcribed regions) would be *more*
-      enriched in gene-dense GWAS signal regions, so a random-interval null that
-      shows p < 0.05 is a lower bound on the real enrichment p-value.
+      sex chromosomes as the null distribution (see build_background docstring for
+      details on the directionality of this choice relative to a gene-matched null).
       The choice is explicitly logged in enrichment_stats.json["background_kind"].
   - Chromosome lengths (GRCh38 / hg38 primary assembly):
       https://www.ncbi.nlm.nih.gov/grc/human/data?asm=GRCh38.p14
@@ -157,11 +155,14 @@ def build_background(
       - count how many overlap gwas_loci within flank bp
     Returns (list_of_fracs, background_kind_string).
 
-    NOTE: We use a random-interval null (not gene-matched) because the universe of
-    ~37 k tested lncRNAs from the DE CSVs lacks pre-resolved GRCh38 coordinates in
-    this repo.  A random-interval null is conservative: gene-dense GWAS regions would
-    inflate permutation counts relative to a random background, so the empirical p-value
-    here is an upper bound on the enrichment significance.
+    NOTE: The null is a length-matched random-interval distribution: for each permutation,
+    len(core_rows) random GRCh38 intervals are drawn uniformly at random with lengths
+    matched to the core genes, then tested for GWAS-locus overlap.  This null does NOT
+    preserve the gene-body / transcribed-region clustering of the real data; because GWAS
+    loci are enriched near genes, a gene-matched null would overlap GWAS loci more often
+    than these random intervals do, making the random-interval null more permissive (lower
+    permutation overlap → lower empirical p) for enrichment testing.  The non-significant
+    results (p ≥ 0.30 for all four disorders) are therefore robust to this choice.
     """
     rng = random.Random(seed)
     lengths = _core_gene_lengths(core_rows)

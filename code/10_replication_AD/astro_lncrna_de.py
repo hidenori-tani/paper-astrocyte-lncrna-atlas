@@ -1,6 +1,11 @@
 """
 astro_lncrna_de.py — Astrocyte lncRNA differential expression in the independent
-Mathys 2019 (GSE138852) AD replication cohort.
+Grubman et al. 2019 (GSE138852) AD replication cohort (entorhinal cortex).
+
+Reference: Grubman A et al. (2019) Nature Neuroscience 22:2087-2097.
+PMID: 31768052.  DOI: 10.1038/s41593-019-0539-4.  GEO: GSE138852.
+NOTE: GSE138852 is Grubman et al. 2019 (entorhinal cortex),
+NOT Mathys et al. 2019 (Nature 570:332-337; ROSMAP prefrontal cortex).
 
 Methods (mirroring M1 discovery):
   1. Cell-level: Wilcoxon rank-sum on log-normalised counts (AD vs control).
@@ -41,7 +46,7 @@ COUNTS_GZ = DATA_DIR / "GSE138852_counts.csv.gz"
 COVARIATES_GZ = DATA_DIR / "GSE138852_covariates.csv.gz"
 OUTPUT_CSV = RESULTS_DIR / "cohort2_astro_lncRNA_DE.csv"
 
-# Label used by Mathys 2019 covariates for astrocytes
+# Label used by Grubman 2019 (GSE138852) covariates for astrocytes
 ASTROCYTE_LABEL = "astro"
 
 # Batch → condition mapping (3 AD, 3 control donor-pairs)
@@ -53,7 +58,7 @@ CT_BATCHES = {"Ct1_Ct2", "Ct3_Ct4", "Ct5_Ct6"}
 # lncRNA annotation
 # ---------------------------------------------------------------------------
 
-# Compiled pattern covering HGNC lncRNA naming conventions present in Mathys 2019
+# Compiled pattern covering HGNC lncRNA naming conventions present in Grubman 2019 (GSE138852)
 _LNCRNA_PAT = re.compile(
     r"(^LINC\d"         # LINC##### prefix
     r"|-AS\d+$"         # gene-AS1, gene-AS2 ... (antisense)
@@ -204,8 +209,11 @@ def _cell_level_wilcoxon(
             pval = 1.0
         mean_ad = ad_vals.mean()
         mean_ct = ct_vals.mean()
-        # log2FC: AD relative to control (positive = up in AD)
-        log2fc = mean_ad - mean_ct  # already in log1p space; treat as pseudo-log2FC
+        # log2FC: AD relative to control (positive = up in AD).
+        # lognorm uses np.log1p (natural log); convert to log2 scale by multiplying
+        # the natural-log difference by 1/log(2) ≈ 1.4427.  Sign is preserved.
+        lnfc = mean_ad - mean_ct
+        log2fc = lnfc * (1.0 / np.log(2))
         results.append({"gene": gene, "log2FC_cell": log2fc, "p_cell": pval})
 
     df = pd.DataFrame(results)
@@ -329,7 +337,7 @@ def main() -> None:
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
 
     print("=" * 65)
-    print("Task 10: Astrocyte lncRNA DE in Mathys 2019 (GSE138852)")
+    print("Task 10: Astrocyte lncRNA DE in Grubman et al. 2019 (GSE138852, entorhinal cortex)")
     print("=" * 65)
 
     # 1. Load data

@@ -1,14 +1,18 @@
 """
-fetch_cohort2.py — Download and validate the Mathys et al. 2019 (GSE138852)
+fetch_cohort2.py — Download and validate the Grubman et al. 2019 (GSE138852)
 AD snRNA-seq replication cohort (entorhinal cortex, 12 individuals).
 
 Dataset:
-  Mathys H et al. (2019) Nature 570:332-337.
+  Grubman A et al. (2019) Nature Neuroscience 22:2087-2097.
+  PMID: 31768052.  DOI: 10.1038/s41593-019-0539-4.
   GEO accession: GSE138852
   Brain region: entorhinal cortex
   Nuclei: 13,214 (post-QC)
   Subjects: 12 (6 AD, 6 control)
   Cell-type labels: oupSample.cellType (astro / oligo / neuron / mg / OPC / endo / unID / doublet)
+
+NOTE: GSE138852 is Grubman et al. 2019 (entorhinal cortex, Nature Neuroscience),
+NOT Mathys et al. 2019 (Nature 570:332-337; ROSMAP prefrontal cortex).
 
 This cohort is INDEPENDENT of SEA-AD/Gabitto (discovery cohort).
 
@@ -244,7 +248,9 @@ def main() -> dict:
     meta = {
         "source": {
             "accession": "GSE138852",
-            "reference": "Mathys et al. (2019) Nature 570:332-337",
+            "reference": "Grubman A et al. (2019) A single-cell atlas of entorhinal cortex from individuals with Alzheimer's disease reveals cell-type-specific gene expression regulation. Nature Neuroscience 22:2087-2097.",
+            "pmid": 31768052,
+            "doi": "10.1038/s41593-019-0539-4",
             "brain_region": "entorhinal cortex",
             "format": "processed cell x gene CSV (genes as rows)",
             "counts_file_mb": round(os.path.getsize(COUNTS_LOCAL) / 1e6, 1),
@@ -258,7 +264,7 @@ def main() -> dict:
         "n_individuals_estimated": n_individuals_estimated,
         "note_donors": (
             "Donors were multiplexed as pairs; 6 batches correspond to ~12 individuals "
-            "(6 AD, 6 control per Mathys 2019 paper)."
+            "(6 AD, 6 control per Grubman et al. 2019)."
         ),
         "n_genes_features": len(genes),
         "astrocyte_markers_present": sorted(ASTROCYTE_MARKERS),
