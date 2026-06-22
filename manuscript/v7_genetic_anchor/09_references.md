@@ -109,3 +109,5 @@
 54. GTEx Consortium (2020) The GTEx Consortium atlas of genetic regulatory effects across human tissues. Science 369:1318–1330. https://doi.org/10.1126/science.aaz1776
 
 55. Grubman A, Chew G, Ouyang JF, Sun G, Choo XY, McLean C, Simmons RK, Buckberry S, Vargas-Landin DB, Poppe D, et al (2019) A single-cell atlas of entorhinal cortex from individuals with Alzheimer's disease reveals cell-type-specific gene expression regulation. Nat Neurosci 22:2087–2097. https://doi.org/10.1038/s41593-019-0539-4
+
+56. Herrmann JE, Imura T, Song B, Qi J, Ao Y, Nguyen TK, Korsak RA, Takeda K, Akira S, Sofroniew MV (2008) STAT3 is a critical regulator of astrogliosis and scar formation after spinal cord injury. J Neurosci 28:7231–7243. https://doi.org/10.1523/JNEUROSCI.1709-08.2008

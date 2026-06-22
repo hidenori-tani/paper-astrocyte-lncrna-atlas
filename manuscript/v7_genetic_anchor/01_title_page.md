@@ -12,7 +12,7 @@ Astrocyte lncRNA atlas across four disorders
 
 **Hidenori Tani, Ph.D.**
 
-Department of Molecular Biology, School of Pharmaceutical Sciences, Yokohama University of Pharmacy, 601 Matano-cho, Totsuka-ku, Yokohama, Kanagawa 245-0066, Japan
+Department of Health Pharmacy, Yokohama University of Pharmacy, 601 Matano-cho, Totsuka-ku, Yokohama, Kanagawa 245-0066, Japan
 
 ORCID: 0000-0001-6390-4136
 
