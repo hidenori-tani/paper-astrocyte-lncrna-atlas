@@ -3,8 +3,9 @@ Independent-cohort replication figure (Figure 5).
 
 Discovery cohort: Pan-NI core astrocyte lncRNAs (this study, 25 genes).
 Replication cohort: Grubman et al. 2019, GSE138852, entorhinal cortex.
-Result (M4 fix): 13/14 tested autosomal core lncRNAs show concordant DOWN
+Result (M4 fix): 13/14 tested non-Y-linked core lncRNAs show concordant DOWN
 in cohort-2 AD astrocytes (cell-level, binomial p = 1.8e-3).
+(RAP2C-AS1 is X-linked but retained — only the Y-linked TTTY10/TTTY14 are excluded.)
 
 M4 fix: TTTY10 and TTTY14 (Y-linked sex-chromosome lncRNAs) are excluded
 from the figure for consistency with the discovery atlas's exclusion of XIST.
