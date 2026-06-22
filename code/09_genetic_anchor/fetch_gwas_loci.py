@@ -2,9 +2,27 @@
 fetch_gwas_loci.py
 ==================
 Fetch genome-wide-significant GWAS loci (p <= 5e-8) for four neurological/
-psychiatric disorders from the GWAS Catalog Summary Statistics API (GRCh38).
+psychiatric disorders from the GWAS Catalog curated associations (GRCh38).
 
-Disorder EFO IDs
+PRIMARY route (fetch_trait_loci_curated):
+  Downloads the full ontology-annotated associations file from EBI FTP:
+    https://ftp.ebi.ac.uk/pub/databases/gwas/releases/latest/
+        gwas-catalog-associations_ontology-annotated-full.zip
+  Filters rows by MONDO ID (column MAPPED_TRAIT_URI), p <= 5e-8,
+  then calls merge_loci (window=500 kb).
+
+  Genome build: GRCh38 (verified: rs429358/APOE → chr19:44,908,684).
+  MONDO IDs used (more complete coverage than EFO IDs in this file):
+    AD  MONDO_0004975  (Alzheimer disease)
+    ALS MONDO_0004976  (amyotrophic lateral sclerosis)
+    MS  MONDO_0005301  (multiple sclerosis)
+    MDD MONDO_0002009  (major depressive disorder)
+
+FALLBACK routes (kept for reference, not used by default):
+  fetch_trait_loci_tsv  — GWAS Catalog alternative search endpoint (EFO ID)
+  fetch_trait_loci      — GWAS Summary Statistics API + TSV fallback
+
+Disorder EFO IDs (kept for reference / fallback):
   AD  : EFO_0000249
   ALS : EFO_0000253
   MS  : EFO_0003885
@@ -18,15 +36,16 @@ Outputs:
   Columns: chr, start, end, lead_rsid, min_p
 """
 
+import io
 import os
 import csv
 import json
 import time
 import ssl
+import zipfile
 import urllib.request
 import urllib.error
 import urllib.parse
-import io
 
 # macOS Python 3.x does not use the system keychain by default.
 # certifi ships its own CA bundle; use it when available.
@@ -52,13 +71,24 @@ EFO_MAP = {
     "MDD": "EFO_0003761",
 }
 
-SUMSTATS_BASE = "https://www.ebi.ac.uk/gwas/summary-statistics/api/traits"
-GWAS_TSV_URL  = ("https://www.ebi.ac.uk/gwas/api/search/downloads/alternative"
-                 "?q=traitName%3A{trait_name}&pvalfilter=5e-8&datefilter="
-                 "&stagefilter=gwas&genomicfilter=&traitfilter%5B%5D={efo_id}"
-                 "&genotypingfilter%5B%5D=&ethnicsfilter%5B%5D=")
+# MONDO IDs used in the curated catalog (more complete than EFO for these traits)
+MONDO_MAP = {
+    "AD":  "MONDO_0004975",
+    "ALS": "MONDO_0004976",
+    "MS":  "MONDO_0005301",
+    "MDD": "MONDO_0002009",
+}
 
-TIMEOUT = 60  # seconds per HTTP request
+# Primary curated bulk download
+GWAS_CATALOG_BULK_ZIP = (
+    "https://ftp.ebi.ac.uk/pub/databases/gwas/releases/latest/"
+    "gwas-catalog-associations_ontology-annotated-full.zip"
+)
+GWAS_CATALOG_TSV_NAME = "gwas-catalog-download-associations-alt-full.tsv"
+
+SUMSTATS_BASE = "https://www.ebi.ac.uk/gwas/summary-statistics/api/traits"
+
+TIMEOUT = 120  # seconds per HTTP request
 
 # ---------------------------------------------------------------------------
 # Core logic: merge_loci
@@ -131,6 +161,98 @@ def merge_loci(snps, window=WINDOW, pmax=PMAX):
 # ---------------------------------------------------------------------------
 # HTTP helper
 # ---------------------------------------------------------------------------
+
+def _parse_curated_row(row: dict):
+    """Parse one row from the GWAS Catalog ontology-annotated TSV.
+
+    Parameters
+    ----------
+    row : dict  -- DictReader row with keys including CHR_ID, CHR_POS, SNPS, P-VALUE,
+                   MAPPED_TRAIT_URI.
+
+    Returns
+    -------
+    (chr_str, pos_int, rsid_str, pvalue_float) if the row is parseable
+    and has valid genomic coordinates and a non-missing rsid; otherwise None.
+
+    Notes
+    -----
+    P-values like '4E-497' underflow to 0.0 in Python floats; these are treated
+    as effectively 0 (p < 5e-8 is trivially satisfied) and are accepted.
+    """
+    try:
+        pv = float(row.get("P-VALUE", "1"))
+    except (ValueError, TypeError):
+        return None
+    chr_id = str(row.get("CHR_ID", "")).strip()
+    pos_str = str(row.get("CHR_POS", "")).strip()
+    rsid = str(row.get("SNPS", "")).strip()
+    if not chr_id or not pos_str or not rsid:
+        return None
+    try:
+        pos = int(pos_str)
+    except ValueError:
+        return None
+    if pos <= 0:
+        return None
+    return (chr_id, pos, rsid, pv)
+
+
+# ---------------------------------------------------------------------------
+# PRIMARY: curated bulk download
+# ---------------------------------------------------------------------------
+
+def fetch_trait_loci_curated(mondo_id: str, efo_id: str | None = None):
+    """Download the GWAS Catalog full ontology-annotated associations file
+    and extract all GWS associations (p <= 5e-8) for the given MONDO ID.
+
+    The bulk file is ~65 MB compressed (released 2026-06-01). Genome build
+    is GRCh38 (verified: rs429358/APOE → chr19:44,908,684).
+
+    Parameters
+    ----------
+    mondo_id : str  e.g. "MONDO_0004975"
+    efo_id   : str  e.g. "EFO_0000249" (used to broaden match if provided,
+                    but MONDO IDs cover the vast majority of rows for these
+                    four neurological/psychiatric traits in the 2026 release)
+
+    Returns
+    -------
+    (loci_list, route_str)  -- loci_list is a list of dicts {chr,start,end,
+                               lead_rsid,min_p}; route_str is "curated_bulk".
+    """
+    url = GWAS_CATALOG_BULK_ZIP
+    print(f"  [curated] Downloading {url}")
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+    with urllib.request.urlopen(req, timeout=300, context=_SSL_CONTEXT) as resp:
+        raw_bytes = resp.read()
+    print(f"  [curated] Downloaded {len(raw_bytes):,} bytes, parsing...")
+
+    snps = []
+    with zipfile.ZipFile(io.BytesIO(raw_bytes)) as zf:
+        tsv_name = GWAS_CATALOG_TSV_NAME
+        with zf.open(tsv_name) as fh:
+            reader = csv.DictReader(
+                io.TextIOWrapper(fh, encoding="utf-8", errors="replace"),
+                delimiter="\t",
+            )
+            for row in reader:
+                uri = row.get("MAPPED_TRAIT_URI", "")
+                # Match MONDO ID (primary) or EFO ID (secondary broadening)
+                if mondo_id not in uri:
+                    if efo_id is None or efo_id not in uri:
+                        continue
+                parsed = _parse_curated_row(row)
+                if parsed is None:
+                    continue
+                chr_id, pos, rsid, pv = parsed
+                if pv <= PMAX:
+                    snps.append((chr_id, pos, rsid, pv))
+
+    print(f"  [curated] {len(snps):,} raw SNPs (p<=5e-8) for {mondo_id}")
+    loci = merge_loci(snps)
+    return loci, "curated_bulk"
+
 
 def _get_json(url, retries=3, backoff=5):
     """GET url, return parsed JSON dict. Raises on unrecoverable error."""
@@ -260,14 +382,30 @@ def fetch_trait_loci(efo_id):
 # ---------------------------------------------------------------------------
 
 def main():
+    """Rebuild GWAS loci TSVs using curated bulk download as primary source.
+
+    Strategy:
+    1. PRIMARY: fetch_trait_loci_curated — downloads full ontology-annotated
+       associations file from EBI FTP, filters by MONDO ID (p <= 5e-8).
+       This is the most complete source (covers all published lead SNPs across
+       all studies in the GWAS Catalog).
+    2. FALLBACK: fetch_trait_loci (SumStats API + TSV) if curated download fails.
+    """
     out_dir = os.path.join(
         os.path.dirname(__file__), "..", "..", "results", "M7_genetic_anchor"
     )
     os.makedirs(out_dir, exist_ok=True)
 
-    for disorder, efo_id in EFO_MAP.items():
-        print(f"\n=== {disorder} ({efo_id}) ===")
-        loci, route = fetch_trait_loci(efo_id)
+    for disorder in EFO_MAP:
+        efo_id   = EFO_MAP[disorder]
+        mondo_id = MONDO_MAP[disorder]
+        print(f"\n=== {disorder} (MONDO: {mondo_id} / EFO: {efo_id}) ===")
+
+        try:
+            loci, route = fetch_trait_loci_curated(mondo_id, efo_id=efo_id)
+        except Exception as e:
+            print(f"  [curated] failed ({e}), falling back to SumStats/TSV route.")
+            loci, route = fetch_trait_loci(efo_id)
 
         out_path = os.path.join(out_dir, f"gwas_loci_{disorder}.tsv")
         with open(out_path, "w", newline="") as fh:
