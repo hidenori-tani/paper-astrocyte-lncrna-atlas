@@ -175,7 +175,8 @@ def _cell_level_wilcoxon(
     """Wilcoxon rank-sum on log-normalised counts per gene.
 
     Normalisation: standard total-count (CP10K) using the FULL-transcriptome
-    per-cell library size, matching the discovery pipeline (SF-4 fix). The
+    per-cell library size, matching the discovery pipeline (SF-2 fix; the
+    adversarial cycle-1 label "SF-4" was a numbering-drift alias). The
     library size MUST be computed on the full count matrix BEFORE subsetting to
     lncRNAs; normalising by the lncRNA-subset sum is non-standard because the
     total lncRNA content per cell can shift systematically between conditions.
@@ -360,7 +361,7 @@ def main() -> None:
     print(f"\n[lncRNA] Genes in matrix: {len(all_genes)}")
     print(f"[lncRNA] lncRNA genes (pattern-based): {len(lncrna_genes)}")
 
-    # Full-transcriptome per-cell library size (SF-4): computed on the FULL
+    # Full-transcriptome per-cell library size (SF-2; cycle-1 alias "SF-4"): computed on the FULL
     # count matrix BEFORE subsetting to lncRNAs, for standard CP10K normalisation
     # consistent with the discovery pipeline.
     full_lib_sizes = counts_astro.sum(axis=1)

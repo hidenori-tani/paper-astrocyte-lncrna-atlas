@@ -1,6 +1,7 @@
 """Tests for cell-level normalization in astro_lncrna_de._cell_level_wilcoxon.
 
-SF-4 (adversarial cycle 1): the replication cell-level DE must normalize each
+SF-2 (adversarial cycle 1; previously aliased "SF-4" due to numbering drift):
+the replication cell-level DE must normalize each
 cell by the FULL-transcriptome library size (standard total-count CP10K),
 computed from the full matrix BEFORE subsetting to lncRNAs — NOT by the
 lncRNA-subset library size, which is non-standard and differs from the
