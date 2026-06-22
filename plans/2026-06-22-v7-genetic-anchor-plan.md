@@ -170,7 +170,10 @@ git commit -m "feat(v7): core lncRNA + host-gene GRCh38 locus table"
 - Test: `code/09_genetic_anchor/tests/test_fetch_gwas_loci.py`
 - Output: `results/M7_genetic_anchor/gwas_loci_{AD,ALS,MS,MDD}.tsv`
 
-EFO trait IDs (verify in spike/here, do not assume): AD=`EFO_0000249`, ALS=`EFO_0000253`, MS=`EFO_0003885`, MDD=`EFO_0003761`.
+EFO trait IDs: AD=`EFO_0000249`, ALS=`EFO_0000253`, MS=`EFO_0003885`, MDD=`EFO_0003761`.
+
+**⚠️ M0 spike correction (2026-06-22):** the GWAS Catalog **REST `efoTraits/<EFO>/associations` endpoint is BROKEN (HTTP 404)**. Use the **Summary Statistics API** instead:
+`GET https://www.ebi.ac.uk/gwas/summary-statistics/api/traits/<EFO>/associations?p_upper=5e-8&size=<N>` (paginate via the `_links.next.href`). The response `_embedded.associations` is a **dict-of-dicts** (keys "0","1",…) — iterate `.values()`, not as a list. Each value has `chromosome`, `base_pair_location`, `variant_id` (rsid), `p_value`. **Per-trait availability:** not every trait has harmonized summary statistics; if a trait returns 404/empty from the SumStats API, fall back to that trait's GWAS Catalog association **TSV download** (`https://www.ebi.ac.uk/gwas/api/search/downloads?q=<EFO>&...`) and parse `CHR_ID`,`CHR_POS`,`SNPS`,`P-VALUE`. Verify ≥1 GW-significant locus per disorder before continuing.
 
 - [ ] **Step 1: Write the failing test** (pure locus-merge function)
 
@@ -196,7 +199,7 @@ Run: `python3 -m pytest code/09_genetic_anchor/tests/test_fetch_gwas_loci.py -v`
 
 - [ ] **Step 3: Implement**
 
-`merge_loci(snps, window=500_000, pmax=5e-8)`: drop SNPs with p>pmax, sort by chr/pos, merge SNPs within `window` into a locus dict `{chr,start,end,lead_rsid,min_p}`. `fetch_trait_loci(efo_id)`: page the GWAS Catalog REST `efoTraits/<EFO>/associations`, extract `(chr,pos,rsid,pvalue)` from each association's loci/snps (use `pvalueMantissa`×10^`pvalueExponent`), call `merge_loci`. `main()` writes one TSV per disorder. **Fallback (document inline):** if REST paging is unreliable for a trait, download that trait's GWAS Catalog association TSV (`/gwas/api/search/downloads?...`) and parse `CHR_ID`, `CHR_POS`, `SNPS`, `P-VALUE`.
+`merge_loci(snps, window=500_000, pmax=5e-8)`: drop SNPs with p>pmax, sort by chr/pos, merge SNPs within `window` into a locus dict `{chr,start,end,lead_rsid,min_p}`. `fetch_trait_loci(efo_id)`: page the GWAS Catalog **Summary Statistics API** `/gwas/summary-statistics/api/traits/<EFO>/associations?p_upper=5e-8&size=...` (follow `_links.next.href`), iterate `_embedded.associations.values()`, extract `(chromosome, base_pair_location, variant_id, p_value)`, call `merge_loci`. `main()` writes one TSV per disorder. **Fallback (per the M0 correction above):** if a trait's SumStats API is 404/empty, download that trait's GWAS Catalog association TSV (`/gwas/api/search/downloads?...`) and parse `CHR_ID`, `CHR_POS`, `SNPS`, `P-VALUE`.
 
 - [ ] **Step 4: Run unit test + real fetch**
 
@@ -290,7 +293,7 @@ def test_snp_concordant_false_far():
 
 - [ ] **Step 3: Implement**
 
-`fetch_brain_eqtl(gencode_id)`: query the GTEx endpoint confirmed in the M0 spike for all brain tissues; return list of `{tissue, variant_id, chr, pos, gene_id, pval}` (empty list if none). `snp_concordant(evariant, gwas_snps, window)`: True if any GWAS SNP on same chr within `window` bp (proxy for LD; document the window, default 100kb). `main()`: for each core lncRNA **and** its host gene, fetch brain eQTLs; for each disorder, flag `eqtl_present` and `eqtl_gwas_concordant` (eVariant concordant with a disorder GWAS SNP). Write `eqtl_annotation.tsv`. **Honest framing rule (design §4.1):** record at the gene level whether the eQTL is for the lncRNA itself vs the host gene — never report a host-gene eQTL as a lncRNA eQTL.
+`fetch_brain_eqtl(symbol_or_id)`: **per M0 spike corrections** — (1) first resolve the **versioned** GTEx gencodeId via `GET /api/v2/reference/gene?geneId=<symbol>&gencodeVersion=v26&genomeBuild=GRCh38/hg38` (unversioned IDs silently return 0 hits); (2) then query `/api/v2/association/independentEqtl?gencodeId=<ENSG…N>&tissueSiteDetailId=<brain tissue>` across all brain tissues with `genomeBuild=GRCh38/hg38`; return list of `{tissue, variant_id, chr, pos, gene_id, pval}` (empty list if none). **lncRNA coverage fallback (critical):** GTEx v8 uses GENCODE v26, so many astrocyte lncRNAs (e.g. LINC00174) are NOT in GTEx — for any core lncRNA absent from GTEx annotation, fall back to **MetaBrain cortex cis-eQTL flat-files** (download once, index by gene symbol/Ensembl). Record per gene which source supplied the eQTL. Expect sparse lncRNA-level hits → most genetic support will be host-gene-level (Tier-2; this is anticipated, not a failure). `snp_concordant(evariant, gwas_snps, window)`: True if any GWAS SNP on same chr within `window` bp (proxy for LD; document the window, default 100kb). `main()`: for each core lncRNA **and** its host gene, fetch brain eQTLs; for each disorder, flag `eqtl_present` and `eqtl_gwas_concordant` (eVariant concordant with a disorder GWAS SNP). Write `eqtl_annotation.tsv`. **Honest framing rule (design §4.1):** record at the gene level whether the eQTL is for the lncRNA itself vs the host gene — never report a host-gene eQTL as a lncRNA eQTL.
 
 - [ ] **Step 4: Run tests → PASS; run real annotation.**
 
