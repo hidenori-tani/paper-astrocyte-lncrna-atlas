@@ -97,3 +97,15 @@
 48. Zhou Y, Cui J, Yin H, Liu S, Bing F, Cao R, Wei H, Cao Z (2026) A novel deep learning-driven framework for improving lncRNA comprehensive annotation with LncADeep 2.0. Bioinformatics. (in press)
 
 49. Tani H (2025c) Metabolic labeling of RNA using ribonucleoside analogs enables the evaluation of RNA synthesis and degradation rates. Anal Sci 41:345–351. https://doi.org/10.1007/s44211-024-00704-6
+
+50. Bellenguez C, Küçükali F, Jansen IE, Kleineidam L, Moreno-Grau S, Amin N, Naj AC, Campos-Martin R, Grenier-Boley B, Andrade V, et al (2022) New insights into the genetic etiology of Alzheimer's disease and related dementias. Nat Genet 54:412–436. https://doi.org/10.1038/s41588-022-01024-z
+
+51. van Rheenen W, van der Spek RAA, Bakker MK, van Vugt JJFA, Perez-Palma E, Mordes DA, Kirby A, Klein-Adams JC, Reumers J, Saris CGJ, et al (2021) Common and rare variant association analyses in amyotrophic lateral sclerosis identify 15 risk loci with distinct genetic architectures and neuron-specific biology. Nat Genet 53:1636–1648. https://doi.org/10.1038/s41588-021-00973-1
+
+52. International Multiple Sclerosis Genetics Consortium (2019) Multiple sclerosis genomic map implicates peripheral immune cells and microglia in susceptibility. Science 365:eaav7188. https://doi.org/10.1126/science.aav7188
+
+53. Howard DM, Adams MJ, Clarke TK, Hafferty JD, Gibson J, Shirali M, Coleman JRI, Hagenaars SP, Ward J, Wigmore EM, et al (2019) Genome-wide meta-analysis of depression identifies 102 independent variants and highlights the importance of the prefrontal brain regions. Nat Neurosci 22:343–352. https://doi.org/10.1038/s41593-018-0326-7
+
+54. GTEx Consortium (2020) The GTEx Consortium atlas of genetic regulatory effects across human tissues. Science 369:1318–1330. https://doi.org/10.1126/science.aaz1776
+
+55. Grubman A, Chew G, Ouyang JF, Sun G, Choo XY, McLean C, Simmons RK, Buckberry S, Vargas-Landin DB, Poppe D, et al (2019) A single-cell atlas of entorhinal cortex from individuals with Alzheimer's disease reveals cell-type-specific gene expression regulation. Nat Neurosci 22:2087–2097. https://doi.org/10.1038/s41593-019-0539-4
