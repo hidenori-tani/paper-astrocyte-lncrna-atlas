@@ -11,8 +11,8 @@ LINC01572	16	down		True	AD,MDD	False	none	False	False	NaN
 LINC02256	15	down		False		True	lncRNA	False	False	NaN
 LINC02328	14	down		False		True	lncRNA	False	False	NaN
 LINC02774	1	down		False		True	lncRNA	False	False	NaN
-MEF2C-AS1	5	down	MEF2C	True	AD,MDD	True	host	False	True	NaN
-NCK1-DT	3	down	NCK1	True	MDD	True	lncRNA	True	False	NaN
+MEF2C-AS1	5	down	MEF2C	True	AD,MDD	True	host	False	True	0.0031
+NCK1-DT	3	down	NCK1	True	MDD	True	lncRNA	True	False	0.0154
 PAXBP1-AS1	21	down	PAXBP1	True	AD	True	lncRNA	False	False	NaN
 PKN2-AS1	1	down	PKN2	False		True	host	False	False	NaN
 PTPRG-AS1	3	down	PTPRG	False		True	lncRNA	False	False	NaN

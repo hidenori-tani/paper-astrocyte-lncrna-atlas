@@ -1,0 +1,3 @@
+locus	gene	level	disorder	n_shared_snps	pp3	pp4	feasible	note
+NCK1-DT	NCK1-DT	lncRNA	MDD	232	0.7884	0.0154	True	Approximate coloc: GTEx API provides only nominally significant eQTL pairs, not full cis-scan. PP4 may be biased; interpret as signal check.
+MEF2C	MEF2C	host	MDD	25	0.0018	0.0031	True	Approximate coloc: GTEx API provides only nominally significant eQTL pairs, not full cis-scan. PP4 may be biased; interpret as signal check.

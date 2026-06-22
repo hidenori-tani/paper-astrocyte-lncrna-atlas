@@ -18,9 +18,35 @@ listed with their overlapping disorder(s) and evidence level:
 - **PAXBP1-AS1** (AD): eQTL present (lncRNA-level, not concordant)
 - **ZFHX4-AS1** (MDD): eQTL present (lncRNA-level, not concordant)
 
+## Task 7 STRETCH — Wakefield ABF Colocalization Results
+
+Approximate coloc (Giambartolomei et al. 2014 / Wakefield ABF) was attempted for
+the 2 priority concordant hits vs. MDD GWAS (GCST009979, Levey 2021).
+
+| Locus | Level | n_shared_SNPs | PP3 | PP4 | Feasible |
+|-------|-------|--------------|-----|-----|---------|
+| NCK1-DT | lncRNA | 232 | 0.7884 | **0.0154** | True |
+| MEF2C | host | 25 | 0.0018 | **0.0031** | True |
+
+**Neither locus reaches PP4 > 0.5. Tier stays at 2.**
+
+Data-assembly limitation: The GTEx public API (`singleTissueEqtl`) returns only
+nominally significant eQTL pairs, not all cis-variants. Formal coloc requires a
+complete cis-scan (available in GTEx v8 bulk FTP download, ~30 GB, not fetched
+here). Therefore these PP4 values should be treated as approximate signal checks
+rather than definitive colocalization calls. Full coloc would require downloading
+`Brain_Cerebellar_Hemisphere.v8.signif_variant_gene_pairs.txt.gz` and running
+coloc.abf on the complete cis-window.
+
+NCK1-DT × MDD: PP3=0.79 >> PP4=0.015 suggests that, among the shared nominally
+significant eQTL SNPs, the GWAS and eQTL signals appear to peak at different
+variants — consistent with distinct causal variants OR confounding from the
+restricted (significant-only) eQTL set.
+
+MEF2C × MDD: Only 25 shared SNPs; PP4 and PP3 both near-zero — uninformative.
+
 ## Notes
 
-- `coloc_pp4` is NaN for all rows — formal colocalisation (PP4) is Task 7.
 - `enrichment_sig` = False: permutation enrichment tests (Task 4) found
   no significant global enrichment (p > 0.05 for all four disorders).
 - Concordance definition (corrected from Task 5): an eVariant is concordant
