@@ -299,8 +299,11 @@ def st7_genetic_anchor() -> pd.DataFrame:
 def st8_replication() -> pd.DataFrame:
     """Independent-cohort replication results (Grubman 2019, GSE138852).
 
-    Note: 16 of 25 pan-NI core lncRNAs were testable; 15/16 showed concordant
-    direction of change (binomial P = 5.2e-4).
+    Note (M4 fix): 16 of 25 pan-NI core lncRNAs were present; 2 Y-linked
+    sex-chromosome lncRNAs (TTTY10, TTTY14) were excluded for consistency
+    with the discovery atlas's XIST exclusion, leaving 14 tested; 13/14
+    showed concordant direction of change (binomial P = 1.8e-3).
+    Excluded rows are retained with excluded_sex_chromosome=True.
     """
     df = pd.read_csv(M7R / "Supplementary_replication_table.tsv", sep="\t")
 
@@ -317,9 +320,13 @@ def st8_replication() -> pd.DataFrame:
     # Prepend a note row
     note = (
         "NOTE: Independent-cohort replication in Grubman 2019 AD snRNA-seq data (NCBI GEO GSE138852). "
-        "16 of 25 pan-NI core lncRNAs were testable in this cohort; "
-        "15 of 16 testable lncRNAs showed concordant direction of change "
-        "(binomial P = 5.2e-4, one-tailed; H0: concordance = 0.5)."
+        "16 of 25 pan-NI core lncRNAs were present in this cohort; "
+        "2 Y-linked sex-chromosome lncRNAs (TTTY10, TTTY14) were excluded for consistency "
+        "with the discovery atlas's exclusion of XIST (sex-chromosome artifact with known sex-biased expression), "
+        "leaving 14 tested. "
+        "13 of 14 tested lncRNAs showed concordant direction of change "
+        "(binomial P = 1.8e-3, two-sided; H0: concordance = 0.5). "
+        "Rows with excluded_sex_chromosome=True are retained for transparency but were not counted in the test."
     )
     note_row = pd.DataFrame({col: [""] for col in df.columns})
     note_row.iloc[0, 0] = note

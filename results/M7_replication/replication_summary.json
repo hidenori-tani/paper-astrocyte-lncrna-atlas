@@ -8,24 +8,30 @@
     "note_provenance": "CORRECTED: previously mislabeled as Mathys et al. 2019 Nature 570:332-337 (ROSMAP prefrontal cortex). GSE138852 is Grubman et al. 2019 (entorhinal cortex, Nature Neuroscience)."
   },
   "n_discovery_core_lncrnas": 25,
-  "n_testable_in_cohort": 16,
+  "n_present_in_cohort": 16,
   "n_absent_in_cohort": 9,
+  "n_excluded_sex_chromosome": 2,
+  "excluded_sex_chromosome_genes": [
+    "TTTY10",
+    "TTTY14"
+  ],
+  "n_testable_in_cohort": 14,
   "discovery_direction_all": "down",
   "cell_level": {
-    "n_tested": 16,
-    "n_concordant_direction": 15,
-    "n_sig_concordant": 12,
-    "n_sig_fdr_concordant": 11,
-    "direction_concordance_rate": 0.9375,
-    "binomial_p": 0.000518798828125
+    "n_tested": 14,
+    "n_concordant_direction": 13,
+    "n_sig_concordant": 10,
+    "n_sig_fdr_concordant": 9,
+    "direction_concordance_rate": 0.9285714285714286,
+    "binomial_p": 0.0018310546875
   },
   "pseudobulk": {
-    "n_tested": 16,
-    "n_concordant_direction": 13,
+    "n_tested": 14,
+    "n_concordant_direction": 12,
     "n_sig_concordant": 3,
     "n_sig_fdr_concordant": 1,
-    "direction_concordance_rate": 0.8125,
-    "binomial_p": 0.021270751953125
+    "direction_concordance_rate": 0.8571428571428571,
+    "binomial_p": 0.012939453125
   },
-  "interpretation": "Of 16 AD pan-NI core lncRNAs testable in the Grubman 2019 entorhinal cortex cohort, 15 (94%) showed concordant downregulation at the cell level (binomial two-sided p = 0.0005; n_nominal_p05 = 12). Pseudobulk analysis (n=6 batches) was underpowered for most genes."
+  "interpretation": "Of 16 AD pan-NI core lncRNAs present in the Grubman 2019 entorhinal cortex cohort, 2 Y-linked sex-chromosome lncRNAs (TTTY10, TTTY14) were excluded for consistency with the discovery atlas's exclusion of XIST (sex-chromosome artifact with known sex-biased expression), leaving 14 tested. Of these, 13 (93%) showed concordant downregulation at the cell level (binomial two-sided p = 1.8311e-03; n_nominal_p05 = 10). Pseudobulk analysis (n=6 batches) was underpowered for most genes."
 }

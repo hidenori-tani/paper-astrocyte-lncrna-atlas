@@ -3,8 +3,12 @@ Independent-cohort replication figure (Figure 5).
 
 Discovery cohort: Pan-NI core astrocyte lncRNAs (this study, 25 genes).
 Replication cohort: Grubman et al. 2019, GSE138852, entorhinal cortex.
-Result: 15/16 testable core lncRNAs show concordant DOWN in cohort-2 AD
-astrocytes (cell-level, binomial p = 5×10⁻⁴).
+Result (M4 fix): 13/14 tested autosomal core lncRNAs show concordant DOWN
+in cohort-2 AD astrocytes (cell-level, binomial p = 1.8e-3).
+
+M4 fix: TTTY10 and TTTY14 (Y-linked sex-chromosome lncRNAs) are excluded
+from the figure for consistency with the discovery atlas's exclusion of XIST.
+They are shown greyed/annotated as excluded (excluded_sex_chromosome=True).
 """
 
 from __future__ import annotations
@@ -66,6 +70,16 @@ def build_fig5_dataframe(table_tsv: str | Path = _TABLE_TSV) -> pd.DataFrame:
             {"True": True, "False": False, True: True, False: False}
         )
 
+    # excluded_sex_chromosome column (M4 fix): present only if replication_test
+    # was regenerated with the M4 exclusion logic.
+    if "excluded_sex_chromosome" in df.columns:
+        if df["excluded_sex_chromosome"].dtype == object:
+            df["excluded_sex_chromosome"] = df["excluded_sex_chromosome"].map(
+                {"True": True, "False": False, True: True, False: False}
+            )
+    else:
+        df["excluded_sex_chromosome"] = False
+
     df = df.sort_values("log2FC_cell", ascending=True).reset_index(drop=True)
     return df
 
@@ -89,21 +103,27 @@ def render_fig5(
     with open(summary_json) as f:
         summary = json.load(f)
 
-    n_tested   = summary["cell_level"]["n_tested"]        # 16
-    n_concord  = summary["cell_level"]["n_concordant_direction"]  # 15
-    binom_p    = summary["cell_level"]["binomial_p"]      # 5.19e-4
+    n_tested   = summary["cell_level"]["n_tested"]        # 14 after M4
+    n_concord  = summary["cell_level"]["n_concordant_direction"]  # 13 after M4
+    binom_p    = summary["cell_level"]["binomial_p"]      # 1.83e-3 after M4
     n_absent   = summary["n_absent_in_cohort"]            # 9
     n_disc_tot = summary["n_discovery_core_lncrnas"]      # 25
-    cohort_ref = "Grubman 2019 (entorhinal cortex, GSE138852)"
+    n_present  = summary.get("n_present_in_cohort", n_tested + summary.get("n_excluded_sex_chromosome", 0))
+    n_excl_sc  = summary.get("n_excluded_sex_chromosome", 0)
 
     # ---- Colour scheme -------------------------------------------------------
     COL_CONCORDANT   = "#2271B5"   # blue  — down (concordant)
     COL_DISCORDANT   = "#E66100"   # orange — up (discordant, LINC00844)
+    COL_EXCLUDED     = "#AAAAAA"   # grey  — excluded Y-linked sex-chromosome genes
     COL_SIG_EDGE     = "#1a1a2e"   # dark edge for significant bars
 
     # ---- Significance annotation -------------------------------------------
-    # p < 0.05 at cell level → single asterisk
-    df["sig_label"] = df["p_cell"].apply(lambda p: "**" if p < 0.01 else ("*" if p < 0.05 else ""))
+    # p < 0.05 at cell level → single asterisk; excluded genes get no label
+    df["sig_label"] = df.apply(
+        lambda r: "" if r.get("excluded_sex_chromosome", False)
+        else ("**" if r["p_cell"] < 0.01 else ("*" if r["p_cell"] < 0.05 else "")),
+        axis=1,
+    )
 
     # ---- Figure setup -------------------------------------------------------
     fig_height = max(6.5, 0.38 * len(df) + 1.5)
@@ -113,14 +133,19 @@ def render_fig5(
     lfc       = df["log2FC_cell"].tolist()
     concord   = df["concordant_cell"].tolist()
     sig_labs  = df["sig_label"].tolist()
+    excl_sc   = df["excluded_sex_chromosome"].tolist()
     n_genes   = len(genes)
 
     y_pos = np.arange(n_genes)
 
-    bar_colors = [COL_CONCORDANT if c else COL_DISCORDANT for c in concord]
+    bar_colors = [
+        COL_EXCLUDED if e else (COL_CONCORDANT if c else COL_DISCORDANT)
+        for e, c in zip(excl_sc, concord)
+    ]
     edge_colors = [COL_SIG_EDGE if s else "none" for s in sig_labs]
     lw_vals     = [0.8 if s else 0.0 for s in sig_labs]
 
+    # Draw bars without alpha first; then apply per-bar alpha manually below
     bars = ax.barh(
         y_pos,
         lfc,
@@ -130,6 +155,9 @@ def render_fig5(
         height=0.62,
         zorder=3,
     )
+    # Apply per-bar alpha: excluded (Y-linked) bars get 0.45, others 1.0
+    for bar, e in zip(bars, excl_sc):
+        bar.set_alpha(0.45 if e else 1.0)
 
     # Significance asterisks to the right of each bar
     for i, (v, sl) in enumerate(zip(lfc, sig_labs)):
@@ -141,6 +169,17 @@ def render_fig5(
                 x_pos, i, sl,
                 va="center", ha=ha,
                 fontsize=7.5, color=COL_SIG_EDGE, fontweight="bold",
+            )
+
+    # Annotate excluded genes with "excl." label
+    for i, (v, e) in enumerate(zip(lfc, excl_sc)):
+        if e:
+            offset = 0.03
+            x_pos  = v - offset
+            ax.text(
+                x_pos, i, "excl.",
+                va="center", ha="right",
+                fontsize=6.5, color="#888888", style="italic",
             )
 
     # ---- Axes formatting ----------------------------------------------------
@@ -166,18 +205,20 @@ def render_fig5(
     )
 
     # ---- Headline stats box — anchored to axes transform -------------------
-    # All concordant (blue) bars go left; the discordant LINC00844 (orange)
-    # bar is the topmost row and goes RIGHT to ~+0.35.
-    # The empty zone is: right side (x > 0.55) at y rows 8–13 (mid-chart).
-    # Use axes-fraction coords to stay stable regardless of exact x limits.
+    # Build note about excluded genes if applicable
+    excl_note = ""
+    if n_excl_sc > 0:
+        excl_note = f"\n({n_excl_sc} Y-linked excl.)"
+
     headline = (
         f"{n_concord}/{n_tested} concordant\n"
         f"down-regulation\n"
         f"binomial $p$ = {binom_p:.1e}\n"
         f"Grubman 2019\n"
         f"(entorhinal cortex)\n"
-        f"{n_tested}/{n_disc_tot} testable\n"
-        f"({n_absent} absent)"
+        f"{n_present}/{n_disc_tot} present\n"
+        f"{n_tested} tested{excl_note}\n"
+        f"({n_absent} absent from cohort)"
     )
     ax.text(
         0.60, 0.55, headline,
@@ -193,6 +234,7 @@ def render_fig5(
     legend_handles = [
         mpatches.Patch(color=COL_CONCORDANT, label="Concordant (down)"),
         mpatches.Patch(color=COL_DISCORDANT, label="Discordant (up) — LINC00844"),
+        mpatches.Patch(color=COL_EXCLUDED, alpha=0.45, label="Excluded: Y-linked (TTTY10/14)"),
     ]
     sig_patch = mpatches.Patch(
         facecolor="white", edgecolor=COL_SIG_EDGE, linewidth=0.8,

@@ -217,3 +217,77 @@ def test_missing_genes_not_counted(synthetic_de):
         fdr_thresh=0.05,
     )
     assert result["n_tested"] == 2
+
+
+# ---------------------------------------------------------------------------
+# M4 sex-chromosome exclusion tests
+# ---------------------------------------------------------------------------
+
+def test_sex_chrom_exclusion_reduces_n_tested():
+    """Simulated scenario mirroring M4 fix: TTTY10 and TTTY14 (concordant) excluded.
+
+    Set-up: 16 genes present; 15 concordant (including TTTY10 and TTTY14).
+    After excluding TTTY10/14 from core_genes: 14 genes, 13 concordant.
+    """
+    import pandas as pd
+    from scipy.stats import binomtest
+
+    # Build 16-gene synthetic replication frame:
+    # TTTY10 and TTTY14 are concordant (lfc < 0); all others concordant except LINC00844
+    genes_16 = [
+        "GNA14-AS1", "LIFR-AS1", "LINC00174", "LINC00511", "LINC00844",
+        "LINC01515", "LINC01572", "MEF2C-AS1", "PAXBP1-AS1", "PKN2-AS1",
+        "RAP2C-AS1", "RASSF8-AS1", "UFL1-AS1", "ZFHX4-AS1", "TTTY10", "TTTY14",
+    ]
+    lfc_16 = {g: -0.5 for g in genes_16}
+    lfc_16["LINC00844"] = 0.5   # discordant
+    # TTTY10 and TTTY14 remain concordant (lfc < 0) in this synthetic frame
+
+    df = pd.DataFrame({
+        "gene":   genes_16,
+        "log2FC": [lfc_16[g] for g in genes_16],
+        "p":      [0.01] * 16,
+        "fdr":    [0.04] * 16,
+    })
+
+    # All 16 genes in core_genes: expect n_tested=16, n_concordant=15
+    result_full = replication_rate(
+        discovery_dir="down",
+        repl_df=df,
+        gene_col="gene",
+        lfc_col="log2FC",
+        p_col="p",
+        core_genes=genes_16,
+        fdr_col="fdr",
+        fdr_thresh=0.05,
+    )
+    assert result_full["n_tested"] == 16
+    assert result_full["n_concordant_direction"] == 15
+
+    # After M4 exclusion: remove TTTY10/14 from core_genes passed to replication_rate
+    # n_tested=14, n_concordant=13, LINC00844 still the sole discordant
+    y_linked = {"TTTY10", "TTTY14"}
+    core_after_excl = [g for g in genes_16 if g not in y_linked]
+    result_excl = replication_rate(
+        discovery_dir="down",
+        repl_df=df,
+        gene_col="gene",
+        lfc_col="log2FC",
+        p_col="p",
+        core_genes=core_after_excl,
+        fdr_col="fdr",
+        fdr_thresh=0.05,
+    )
+    assert result_excl["n_tested"] == 14, (
+        f"Expected 14 after excluding TTTY10/14, got {result_excl['n_tested']}"
+    )
+    assert result_excl["n_concordant_direction"] == 13, (
+        f"Expected 13 concordant (LINC00844 still discordant), "
+        f"got {result_excl['n_concordant_direction']}"
+    )
+    # Binomial p for 13/14 vs p=0.5 (two-sided) should be less than 0.01
+    expected_p = binomtest(13, 14, 0.5, alternative="two-sided").pvalue
+    assert abs(result_excl["binomial_p"] - expected_p) < 1e-9
+    assert result_excl["binomial_p"] < 0.01, (
+        f"Expected binomial_p < 0.01 for 13/14, got {result_excl['binomial_p']:.6f}"
+    )

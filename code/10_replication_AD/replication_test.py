@@ -26,6 +26,13 @@ from scipy.stats import binomtest
 # Public API
 # ---------------------------------------------------------------------------
 
+# Y-linked sex-chromosome lncRNAs excluded from the replication test for
+# consistency with the discovery atlas's exclusion of XIST (sex-chromosome
+# artifact). TTTY10 and TTTY14 reside on chromosome Y and are known to show
+# sex-biased expression; keeping them in a mixed-sex cohort would introduce
+# the same artifact class as XIST.
+_Y_LINKED_SEX_CHROM = {"TTTY10", "TTTY14"}
+
 GRUBMAN_CITATION = {
     "accession": "GSE138852",
     "reference": (
@@ -160,19 +167,34 @@ def _load_core_lncrnas() -> list[str]:
 def _build_per_gene_table(
     core_genes: list[str],
     repl_df: pd.DataFrame,
+    excluded_sex_chrom: set[str] | None = None,
 ) -> pd.DataFrame:
-    """Build per-gene supplementary table for the 16 testable core lncRNAs."""
+    """Build per-gene supplementary table for the 16 present core lncRNAs.
+
+    Genes in excluded_sex_chrom are included in the table with
+    excluded_sex_chromosome=True for transparency, but are NOT counted in the
+    concordance test.  This mirrors the discovery atlas's transparent treatment
+    of XIST (sex-chromosome artifact).
+    """
+    if excluded_sex_chrom is None:
+        excluded_sex_chrom = set()
     df = repl_df.set_index("gene")
     rows = []
-    for gene in core_genes:
-        if gene not in df.index:
-            continue
+    # Include all present genes (retained + excluded) for a complete table
+    all_genes_to_show = [g for g in core_genes if g in df.index]
+    # Also add back excluded sex-chrom genes so the table is transparent
+    all_genes_to_show_set = set(all_genes_to_show)
+    for g in excluded_sex_chrom:
+        if g in df.index and g not in all_genes_to_show_set:
+            all_genes_to_show.append(g)
+    for gene in sorted(all_genes_to_show):
         row = df.loc[gene]
         lfc_cell = float(row["log2FC_cell"])
         p_cell = float(row["p_cell"])
         lfc_pb = float(row["log2FC_pseudobulk"])
         p_pb = float(row["p_pseudobulk"])
         concordant_cell = lfc_cell < 0  # discovery direction = "down"
+        is_excluded = gene in excluded_sex_chrom
         rows.append({
             "gene": gene,
             "discovery_dir": "down",
@@ -181,6 +203,7 @@ def _build_per_gene_table(
             "log2FC_pseudobulk": round(lfc_pb, 4),
             "p_pseudobulk": round(p_pb, 6),
             "concordant_cell": concordant_cell,
+            "excluded_sex_chromosome": is_excluded,
         })
     return pd.DataFrame(rows)
 
@@ -211,8 +234,16 @@ def main() -> None:
 
     # The 16 testable genes are in cohort2_meta.json; derive programmatically
     present_in_cohort = set(repl_df["gene"])
-    core_testable = [g for g in core_all if g in present_in_cohort]
-    print(f"[INFO] Core lncRNAs: {len(core_all)} total, {len(core_testable)} testable in cohort")
+    core_present = [g for g in core_all if g in present_in_cohort]
+    # Exclude Y-linked sex-chromosome lncRNAs (TTTY10, TTTY14) for consistency
+    # with the discovery atlas's exclusion of XIST (chrX sex-chromosome artifact).
+    # These genes show sex-biased expression and would confound directional testing
+    # in a mixed-sex cohort.
+    core_testable = [g for g in core_present if g not in _Y_LINKED_SEX_CHROM]
+    n_excluded_sex_chrom = len(core_present) - len(core_testable)
+    print(f"[INFO] Core lncRNAs: {len(core_all)} total, {len(core_present)} present in cohort, "
+          f"{n_excluded_sex_chrom} excluded (Y-linked sex-chromosome: {_Y_LINKED_SEX_CHROM & set(core_present)}), "
+          f"{len(core_testable)} retained for concordance test")
 
     # ------------------------------------------------------------------
     # 3. Compute replication stats for cell-level and pseudobulk
@@ -255,21 +286,30 @@ def main() -> None:
     # ------------------------------------------------------------------
     # 5. Write replication_summary.json
     # ------------------------------------------------------------------
+    n_present = len(core_present)
+    n_excluded_sc = len(_Y_LINKED_SEX_CHROM & set(core_present))
     summary = {
         "cohort": GRUBMAN_CITATION,
         "n_discovery_core_lncrnas": len(core_all),
+        "n_present_in_cohort": n_present,
+        "n_absent_in_cohort": len(core_all) - n_present,
+        "n_excluded_sex_chromosome": n_excluded_sc,
+        "excluded_sex_chromosome_genes": sorted(_Y_LINKED_SEX_CHROM & set(core_present)),
         "n_testable_in_cohort": len(core_testable),
-        "n_absent_in_cohort": len(core_all) - len(core_testable),
         "discovery_direction_all": "down",
         "cell_level": stats_cell,
         "pseudobulk": stats_pb,
         "interpretation": (
-            f"Of {len(core_testable)} AD pan-NI core lncRNAs testable in the "
-            f"Grubman 2019 entorhinal cortex cohort, "
-            f"{stats_cell['n_concordant_direction']} "
+            f"Of {n_present} AD pan-NI core lncRNAs present in the "
+            f"Grubman 2019 entorhinal cortex cohort, {n_excluded_sc} "
+            f"Y-linked sex-chromosome lncRNAs (TTTY10, TTTY14) were excluded "
+            f"for consistency with the discovery atlas's exclusion of XIST "
+            f"(sex-chromosome artifact with known sex-biased expression), "
+            f"leaving {len(core_testable)} tested. "
+            f"Of these, {stats_cell['n_concordant_direction']} "
             f"({stats_cell['direction_concordance_rate']:.0%}) showed concordant "
             f"downregulation at the cell level "
-            f"(binomial two-sided p = {stats_cell['binomial_p']:.4f}; "
+            f"(binomial two-sided p = {stats_cell['binomial_p']:.4e}; "
             f"n_nominal_p05 = {stats_cell['n_sig_concordant']}). "
             "Pseudobulk analysis (n=6 batches) was underpowered for most genes."
         ),
@@ -281,8 +321,12 @@ def main() -> None:
 
     # ------------------------------------------------------------------
     # 6. Write per-gene supplementary table
+    #    (includes TTTY10/14 marked excluded_sex_chromosome=True for transparency)
     # ------------------------------------------------------------------
-    per_gene_df = _build_per_gene_table(core_testable, repl_df)
+    per_gene_df = _build_per_gene_table(
+        core_testable, repl_df,
+        excluded_sex_chrom=_Y_LINKED_SEX_CHROM & set(core_present),
+    )
     per_gene_df.to_csv(_OUT_TABLE, sep="\t", index=False)
     print(f"[OK] Written: {_OUT_TABLE}")
 
