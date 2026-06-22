@@ -36,3 +36,6 @@ Thumbs.db
 .env
 *.pem
 credentials.json
+
+# Replication cohort raw data (large)
+data/replication_AD/

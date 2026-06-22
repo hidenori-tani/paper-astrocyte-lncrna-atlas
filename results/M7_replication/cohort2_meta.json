@@ -1,0 +1,58 @@
+{
+  "source": {
+    "accession": "GSE138852",
+    "reference": "Mathys et al. (2019) Nature 570:332-337",
+    "brain_region": "entorhinal cortex",
+    "format": "processed cell x gene CSV (genes as rows)",
+    "counts_file_mb": 12.5,
+    "covariates_file_kb": 86.8
+  },
+  "n_total_cells": 13214,
+  "n_astrocytes": 2171,
+  "n_donors_batches": 6,
+  "n_AD_batches": 3,
+  "n_control_batches": 3,
+  "n_individuals_estimated": 12,
+  "note_donors": "Donors were multiplexed as pairs; 6 batches correspond to ~12 individuals (6 AD, 6 control per Mathys 2019 paper).",
+  "n_genes_features": 10850,
+  "astrocyte_markers_present": [
+    "AQP4",
+    "GFAP",
+    "SLC1A2"
+  ],
+  "core_lncrna_coverage": {
+    "n_core_lncrnas": 25,
+    "n_present": 16,
+    "n_absent": 9,
+    "coverage_fraction": 0.64,
+    "present": [
+      "GNA14-AS1",
+      "LIFR-AS1",
+      "LINC00174",
+      "LINC00511",
+      "LINC00844",
+      "LINC01515",
+      "LINC01572",
+      "MEF2C-AS1",
+      "PAXBP1-AS1",
+      "PKN2-AS1",
+      "RAP2C-AS1",
+      "RASSF8-AS1",
+      "TTTY10",
+      "TTTY14",
+      "UFL1-AS1",
+      "ZFHX4-AS1"
+    ],
+    "absent": [
+      "ARHGAP5-AS1",
+      "FZD4-DT",
+      "LINC02256",
+      "LINC02328",
+      "LINC02774",
+      "NCK1-DT",
+      "PTPRG-AS1",
+      "RMST",
+      "ZFPM2-AS1"
+    ]
+  }
+}
