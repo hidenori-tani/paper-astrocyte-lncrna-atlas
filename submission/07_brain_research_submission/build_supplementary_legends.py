@@ -10,10 +10,13 @@ from __future__ import annotations
 
 from pathlib import Path
 
+import re
+
 from docx import Document
 from docx.shared import Pt
 
 OUT = Path(__file__).resolve().parent / "Supplementary_Information.docx"
+V7_DIR = Path(__file__).resolve().parent.parent.parent / "manuscript" / "v7_genetic_anchor"
 
 SF_LEGENDS = [
     (
@@ -149,6 +152,72 @@ ST_LEGENDS = [
 ]
 
 
+_BOLD = re.compile(r"\*\*(.+?)\*\*")
+_ITAL = re.compile(r"(?<!\*)\*([^*]+)\*(?!\*)")
+
+
+def add_inline(para, text: str) -> None:
+    """Render a markdown line with **bold** and *italic* into a paragraph."""
+    pieces = []
+    pos = 0
+    while pos < len(text):
+        m = _BOLD.search(text, pos)
+        if not m:
+            pieces.append((text[pos:], False, False)); break
+        if m.start() > pos:
+            pieces.append((text[pos:m.start()], False, False))
+        pieces.append((m.group(1), True, False)); pos = m.end()
+    out = []
+    for ptext, b, i in pieces:
+        if b:
+            out.append((ptext, b, i)); continue
+        sp = 0
+        while sp < len(ptext):
+            m = _ITAL.search(ptext, sp)
+            if not m:
+                out.append((ptext[sp:], False, False)); break
+            if m.start() > sp:
+                out.append((ptext[sp:m.start()], False, False))
+            out.append((m.group(1), False, True)); sp = m.end()
+    for ptext, b, i in out:
+        if not ptext:
+            continue
+        run = para.add_run(ptext); run.bold = b; run.italic = i
+
+
+def add_note_s1(doc: Document) -> None:
+    """Append Supplementary Note S1 (demoted F5 analysis) and its cited references.
+
+    The note's embedded Supplementary Figure 5 legend is dropped because that legend
+    is already emitted in SF_LEGENDS. The note's [N] citations share the main
+    manuscript reference numbering; the cited entries are reproduced here (at their
+    main-list numbers) so the Supplementary Information is self-contained.
+    """
+    note = (V7_DIR / "SUPP_noteS1_F5.md").read_text()
+    note = note.split("## Supplementary Figure 5 legend")[0].rstrip()
+    doc.add_paragraph()
+    for ln in note.splitlines():
+        ln = ln.rstrip()
+        if not ln:
+            continue
+        h = re.match(r"^(#+)\s+(.+)$", ln)
+        if h:
+            lvl = len(h.group(1)); txt = h.group(2).strip()
+            p = doc.add_paragraph(); run = p.add_run(txt)
+            run.bold = True; run.font.size = Pt(13 if lvl == 1 else 12)
+            continue
+        p = doc.add_paragraph(); add_inline(p, ln)
+    refmap = {}
+    for m in re.finditer(r"(?m)^(\d+)\.\s+(.*)$", (V7_DIR / "09_references.md").read_text()):
+        refmap[int(m.group(1))] = m.group(2).strip()
+    doc.add_paragraph()
+    h = doc.add_paragraph(); run = h.add_run("References cited in Supplementary Note S1")
+    run.bold = True; run.font.size = Pt(12)
+    for n in (17, 18, 39, 40, 41, 47, 48):
+        if n in refmap:
+            p = doc.add_paragraph(); add_inline(p, f"{n}. {refmap[n]}")
+
+
 def add_legend(doc: Document, title: str, body: str) -> None:
     p   = doc.add_paragraph()
     run = p.add_run(title)
@@ -194,6 +263,8 @@ def main() -> None:
     for title, body in ST_LEGENDS:
         add_legend(doc, title, body)
 
+    add_note_s1(doc)
+
     doc.save(OUT)
     print(f"Wrote {OUT}")
 
@@ -205,7 +276,8 @@ def main() -> None:
                 "S6", "S7", "S8",
                 "Table S1", "Table S2", "Table S3", "Table S4",
                 "Table S5", "Table S6", "Table S7", "Table S8",
-                "Figure S1", "Figure S2", "Figure S3", "Figure S4", "Figure S5"]:
+                "Figure S1", "Figure S2", "Figure S3", "Figure S4", "Figure S5",
+                "Supplementary Note S1", "39.", "47.", "48."]:
         found = tag in full_text
         print(f"  {'OK' if found else 'MISSING':6s}  '{tag}'")
 

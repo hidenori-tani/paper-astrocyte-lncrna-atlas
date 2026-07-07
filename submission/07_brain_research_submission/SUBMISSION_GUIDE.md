@@ -25,23 +25,28 @@ Upload files in this order (set designation as listed):
 |---|---|
 | `manuscript_brain_research.docx` | Manuscript |
 | `cover_letter.docx` | Cover Letter |
+| `title_page.docx` | Title Page |
 | `highlights.docx` | Highlights |
+| `graphical_abstract.pdf` | Graphical Abstract |
+| `abstract.docx` | Abstract — usually pasted into the EM abstract field; also reproduced in the manuscript and here as a standalone file |
 | `Fig1.pdf` | Figure 1 |
 | `Fig2.pdf` | Figure 2 |
 | `Fig3.pdf` | Figure 3 |
 | `Fig4.pdf` | Figure 4 |
 | `Fig5.pdf` | Figure 5 |
-| `Supplementary_Figure_S1.png` | Supplementary Figure 1 |
-| `Supplementary_Figure_S2.png` | Supplementary Figure 2 |
-| `Supplementary_Figure_S3.png` | Supplementary Figure 3 |
-| `Supplementary_Figure_S4.png` | Supplementary Figure 4 |
+| `Supplementary_Figure_S1.pdf` | Supplementary Figure 1 |
+| `Supplementary_Figure_S2.pdf` | Supplementary Figure 2 |
+| `Supplementary_Figure_S3.pdf` | Supplementary Figure 3 |
+| `Supplementary_Figure_S4.pdf` | Supplementary Figure 4 |
 | `Supplementary_Figure_S5.pdf` | Supplementary Figure 5 |
 | `declaration_of_interests.docx` | Declaration of Competing Interests |
 | `credit_author_statement.docx` | CRediT Author Statement |
 | `data_availability.docx` | Data Availability Statement |
 | `generative_AI_declaration.docx` | Declaration of Generative AI Use |
+| `Supplementary_Tables.xlsx` | Supplementary Tables (ST1–ST8) |
+| `Supplementary_Information.docx` | Supplementary Information (Fig/Table legends S1–S8 + Supplementary Note S1) |
 
-**Supplementary Tables** (from `submission/05_glia_resubmission/` or `06_mol_neurobiol_submission/`): upload `SupplementaryTables.xlsx` or individual `SupplementaryTable1.xlsx`–`SupplementaryTable6.xlsx` as supplementary data files. Note that v7 adds Supplementary Table 7 (replication results) and Supplementary Table 8 (genetic anchor); these will need to be generated from analysis outputs if not already present.
+**Supplementary data are complete in this folder** (no further generation required): `Supplementary_Tables.xlsx` contains ST1–ST8 (ST7 = genetic annotation, ST8 = cohort-2 replication), and `Supplementary_Information.docx` contains all Supplementary Figure/Table legends (S1–S8) **plus Supplementary Note S1** — the demoted exploratory F5 analysis, with the seven references it cites reproduced at their main-list numbers. The main text refers to "Supplementary Note S1" six times; it now lives inside `Supplementary_Information.docx`.
 
 **Note on Supplementary Figure 5:** This is the F5 multimodal framework figure (formerly main Fig 4 in v6/Glia submissions). It is demoted to supplementary in v7 because the genetic-anchor analysis (Fig 4) and replication panel (Fig 5) are now the v7-specific main figures.
 
@@ -75,11 +80,11 @@ Brain Research is a hybrid journal. Publishing via the subscription route incurs
 
 Before clicking "Submit," verify these limits against the live Guide for Authors:
 
-- [ ] Abstract word limit (typically 250 words — our abstract is ~250 words; verify exact cap)
+- [ ] Abstract word limit — our abstract is **249 words (measured 2026-06-23)**. Short Reports cap at 200 words; for a Research Report verify the exact cap on the live portal and trim further if it requires ≤200.
 - [ ] Main text length limit (Research Report may have a word/page cap)
-- [ ] Reference cap (no limit is typical for Elsevier Research Articles, but confirm)
+- [ ] Reference cap (no limit is typical for Elsevier Research Articles, but confirm) — 56 references, all cited (15 in main text via [14–16]; 39/47/48 in Supplementary Note S1)
 - [ ] Figure cap (5 main figures = standard; confirm supplementary figure limit)
-- [ ] Highlights: Brain Research requires 3–5 bullets ≤85 chars each (our 5 bullets are all ≤80 chars ✓)
+- [ ] Highlights: Brain Research requires 3–5 bullets ≤85 chars each — our 5 bullets are **80 / 72 / 78 / 78 / 72 chars (all ≤80, measured 2026-06-23)** ✓
 
 ---
 
