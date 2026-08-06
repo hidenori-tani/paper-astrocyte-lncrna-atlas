@@ -236,6 +236,67 @@ def gate_highlights_format(_):
     return gate_highlights_format_text(p.read_text())
 
 
+MARKED = HERE / "Revised_Manuscript_marked.docx"
+SUBMITTED = HERE.parents[1] / "submission" / "07_brain_research_submission" / "manuscript_brain_research.docx"
+
+
+def _docx_paragraphs(path):
+    from docx import Document
+    return [" ".join(p.text.split()) for p in Document(str(path)).paragraphs if p.text.strip()]
+
+
+def _marked_states(path):
+    """The two states a reader can choose in Word: accept every change, reject every change."""
+    import lxml.etree as ET
+    W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
+    root = ET.fromstring(zipfile.ZipFile(str(path)).read("word/document.xml"))
+    acc, rej = [], []
+    for para in root.iter(f"{W}p"):
+        a, r = [], []
+        for run in para.iter(f"{W}r"):
+            parent = run.getparent()
+            tag = ET.QName(parent).localname if parent is not None else ""
+            txt = "".join(t.text or "" for t in run.iter()
+                          if ET.QName(t).localname in ("t", "delText"))
+            if tag == "ins":
+                a.append(txt)
+            elif tag == "del":
+                r.append(txt)
+            else:
+                a.append(txt); r.append(txt)
+        if "".join(a).strip():
+            acc.append(" ".join("".join(a).split()))
+        if "".join(r).strip():
+            rej.append(" ".join("".join(r).split()))
+    return acc, rej
+
+
+def gate_marked_manuscript_roundtrip(_):
+    """The marked copy must be a true redline of the submitted version.
+
+    A redline is only trustworthy if accepting every change gives the revised manuscript
+    and rejecting every change gives the version the reviewers read. Counting revision
+    marks proves nothing about that; reconstructing both states does.
+    """
+    for p in (MARKED, DOCX, SUBMITTED):
+        if not p.exists():
+            return False, f"missing {p.name}"
+    xml = zipfile.ZipFile(str(MARKED)).read("word/document.xml").decode("utf8")
+    n_ins = len(re.findall(r"<w:ins ", xml))
+    n_del = len(re.findall(r"<w:del ", xml))
+    # the marking must be Word revision marks, not colour or highlighting the author applied
+    formatting = (len({c for c in re.findall(r'<w:color w:val="([0-9A-Fa-f]{6}|auto)"', xml)
+                       if c.lower() not in {"000000", "auto"}})
+                  + len(re.findall(r"<w:highlight ", xml)) + len(re.findall(r"<w:i/>", xml)))
+    acc, rej = _marked_states(MARKED)
+    ok_acc = acc == _docx_paragraphs(DOCX)
+    ok_rej = rej == _docx_paragraphs(SUBMITTED)
+    ok = bool(n_ins and n_del) and ok_acc and ok_rej and formatting == 0
+    return ok, (f"{n_ins} insertions, {n_del} deletions, {formatting} formatting marks; "
+                f"accept-all reproduces the revision {ok_acc}; "
+                f"reject-all reproduces the submitted version {ok_rej}")
+
+
 def gate_code_doi_present(_):
     """The DOI must be in the source *and* in the built DOCX, so a stale build fails."""
     src = (HERE / "10_statements.md").read_text()
@@ -264,7 +325,8 @@ GATES = [("no change-marking in DOCX", gate_no_change_marking),
          ("no unfilled slots", gate_no_unfilled_slots),
          ("archive DOI present", gate_code_doi_present),
          ("copies carry no withdrawn claim", gate_copies_free_of_withdrawn_claims),
-         ("highlights within Elsevier limits", gate_highlights_format)]
+         ("highlights within Elsevier limits", gate_highlights_format),
+         ("marked copy is a true redline", gate_marked_manuscript_roundtrip)]
 
 
 def run():

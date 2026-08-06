@@ -27,6 +27,8 @@ PACKAGE = [
     ("Abstract.docx", "Abstract.docx", "Abstract"),
     ("manuscript_revised_R1.docx", "Revised_Manuscript_unmarked.docx",
      "Revised Manuscript (un-marked)"),
+    ("Revised_Manuscript_marked.docx", "Revised_Manuscript_marked.docx",
+     "Revised Manuscript (marked)"),
     ("figures/Fig1.pdf", "Figure_1.pdf", "Figure 1"),
     ("figures/Fig2.pdf", "Figure_2.pdf", "Figure 2"),
     ("figures/Fig3.pdf", "Figure_3.pdf", "Figure 3"),
