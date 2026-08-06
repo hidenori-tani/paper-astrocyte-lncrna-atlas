@@ -1,0 +1,26 @@
+{
+  "panelA_raw": {
+    "n": 1038,
+    "within_testable": 1031,
+    "within_down": 1030,
+    "within_down_pct": 99.9,
+    "within_still_sig": 958,
+    "grubman_testable": 43,
+    "grubman_down": 33,
+    "grubman_down_pct": 76.7,
+    "grubman_null_pct": 41.2,
+    "grubman_p": "<0.0001"
+  },
+  "panelB_autosomal": {
+    "n": 1019,
+    "within_testable": 1012,
+    "within_down": 1011,
+    "within_down_pct": 99.9,
+    "within_still_sig": 940,
+    "grubman_testable": 41,
+    "grubman_down": 32,
+    "grubman_down_pct": 78.0,
+    "grubman_null_pct": 41.2,
+    "grubman_p": "<0.0001"
+  }
+}

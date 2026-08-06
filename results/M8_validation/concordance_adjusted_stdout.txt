@@ -1,0 +1,110 @@
+{
+  "n_anchor": 1038,
+  "n_core25": 25,
+  "n_perm": 10000,
+  "seed": 42,
+  "anchor_definition": "AD donor-level pseudobulk, design ~ sex + age + assay + condition, padj<0.05 and log2FC<0",
+  "null_definition": "AD donor-level pseudobulk, padj>=0.5",
+  "cohorts": {
+    "MS_Fagiani_discovery_cortex": {
+      "kind": "discovery",
+      "table": "results/M1/MS_demye_vs_ctrl_pseudobulk_DE.csv",
+      "anchor": {
+        "n_tested": 265,
+        "n_down": 251,
+        "frac_down": 0.9472,
+        "null_frac_down": 0.552,
+        "n_null": 654,
+        "p_empirical": "<0.0001"
+      },
+      "core25": {
+        "n_tested": 25,
+        "n_down": 21,
+        "frac_down": 0.84,
+        "null_frac_down": 0.552,
+        "n_null": 654,
+        "p_empirical": 0.0032
+      },
+      "spearman_vs_AD_l2fc": {
+        "n": 265,
+        "rho": 0.2937,
+        "p": 1.134832963085988e-06
+      }
+    },
+    "ALS_C9orf72_discovery_frontal": {
+      "kind": "discovery",
+      "table": "results/M1/ALS_vs_normal_pseudobulk_DE.csv",
+      "anchor": {
+        "n_tested": 1038,
+        "n_down": 331,
+        "frac_down": 0.3189,
+        "null_frac_down": 0.5063,
+        "n_null": 2457,
+        "p_empirical": 1.0
+      },
+      "core25": {
+        "n_tested": 25,
+        "n_down": 23,
+        "frac_down": 0.92,
+        "null_frac_down": 0.5063,
+        "n_null": 2457,
+        "p_empirical": "<0.0001"
+      },
+      "spearman_vs_AD_l2fc": {
+        "n": 1038,
+        "rho": -0.2542,
+        "p": 9.055237385801513e-17
+      }
+    },
+    "MS_Jakel2019_independent_WM": {
+      "kind": "independent",
+      "table": "results/M8_validation/MS_Jakel2019_astrocyte_lncRNA_pseudobulk_DE.csv",
+      "anchor": {
+        "n_tested": 278,
+        "n_down": 178,
+        "frac_down": 0.6403,
+        "null_frac_down": 0.6247,
+        "n_null": 381,
+        "p_empirical": 0.3217
+      },
+      "core25": {
+        "n_tested": 11,
+        "n_down": 5,
+        "frac_down": 0.4545,
+        "null_frac_down": 0.6247,
+        "n_null": 381,
+        "p_empirical": 0.9299
+      },
+      "spearman_vs_AD_l2fc": {
+        "n": 278,
+        "rho": 0.1087,
+        "p": 0.07025120238217827
+      }
+    },
+    "ALS_Takeuchi2025_independent_motor": {
+      "kind": "independent",
+      "table": "results/M8_validation/ALS_Takeuchi2025_astrocyte_lncRNA_pseudobulk_DE.csv",
+      "anchor": {
+        "n_tested": 1035,
+        "n_down": 361,
+        "frac_down": 0.3488,
+        "null_frac_down": 0.5383,
+        "n_null": 2324,
+        "p_empirical": 1.0
+      },
+      "core25": {
+        "n_tested": 25,
+        "n_down": 16,
+        "frac_down": 0.64,
+        "null_frac_down": 0.5383,
+        "n_null": 2324,
+        "p_empirical": 0.2005
+      },
+      "spearman_vs_AD_l2fc": {
+        "n": 1035,
+        "rho": -0.1467,
+        "p": 2.140026707922889e-06
+      }
+    }
+  }
+}

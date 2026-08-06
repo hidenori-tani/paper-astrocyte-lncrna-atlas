@@ -1,0 +1,17 @@
+{
+  "tier1_anchor": 1038,
+  "tier2_within_subtype": 1030,
+  "tier3_testable_independent": 43,
+  "tier4_replicated_core": 33,
+  "replicated_core_autosomal": 33,
+  "sex_chromosome_members": [],
+  "overlap_with_withdrawn_25": [
+    "LIFR-AS1",
+    "LINC01572",
+    "PAXBP1-AS1",
+    "PKN2-AS1",
+    "RAP2C-AS1",
+    "RASSF8-AS1",
+    "UFL1-AS1"
+  ]
+}

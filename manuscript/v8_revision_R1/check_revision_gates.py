@@ -1,0 +1,174 @@
+"""
+Machine gates for the R1 revision. Every gate has a negative control in
+self_test() so that a gate which checks nothing is detectable.
+
+Usage:  python3 check_revision_gates.py              run the gates
+        python3 check_revision_gates.py --self-test  prove each gate can fail
+"""
+import re, sys, json, zipfile
+from pathlib import Path
+
+HERE = Path(__file__).parent
+DOCX = HERE / "manuscript_revised_R1.docx"
+FIGDIR = HERE / "figures"
+BODY = ["01_title_page.md", "02_abstract.md", "03_introduction.md", "04_methods.md",
+        "05_results.md", "06_discussion.md", "07_figure_legends.md"]
+
+
+def prose():
+    return "\n".join((HERE / f).read_text() for f in BODY if (HERE / f).exists())
+
+
+def gate_no_change_marking(_):
+    """Editor: no colour text and no italics used as change marks, in the built DOCX."""
+    if not DOCX.exists():
+        return False, "DOCX not built"
+    with zipfile.ZipFile(DOCX) as z:
+        xml = z.read("word/document.xml").decode("utf8")
+    colours = set(re.findall(r'<w:color w:val="([0-9A-Fa-f]{6}|auto)"', xml))
+    bad = {c for c in colours if c.lower() not in {"000000", "auto"}}
+    italics = len(re.findall(r"<w:i/>", xml))
+    if bad or italics:
+        return False, f"non-default colours {sorted(bad)}, italic runs {italics}"
+    return True, f"{len(colours)} colour token(s), all default; 0 italic runs"
+
+
+def gate_no_biomarker_language(t):
+    """Any use of the word must sit inside an explicit disclaimer, never as a claim."""
+    bad = []
+    for sent in re.split(r"(?<=[.!?])\s+", t):
+        if re.search(r"biomarker", sent, re.I) and not re.search(
+                r"\b(?:no claim|not|never|nothing)\b", sent, re.I):
+            bad.append(sent[:90])
+    return (not bad), f"{len(bad)} claim-like use(s)" + (f": {bad}" if bad else "")
+
+
+def gate_withdrawn_claims_absent(t):
+    """The withdrawn claims must not be asserted as current claims."""
+    pats = {
+        "pan-neuroinflammation core asserted":
+            r"\bpan-neuroinflammation core\b(?![^.]*(?:withdraw|previously|superseded|not significant))",
+        "binomial test used": r"\bbinomial\b(?![^;]{0,160}?(?:replaced|removed|not an appropriate|not a valid|has been removed))",
+        "DAA expansion asserted": r"\bDAA (?:expansion|expanded)\b",
+        "motility enrichment asserted":
+            r"enrich\w+ for (?:cell motility|locomotion|cell–cell|cell-cell)"
+            r"(?![^.]*(?:not|no term|withdraw|artefact|artifact))",
+    }
+    bad = {k: len(re.findall(v, t, re.I)) for k, v in pats.items()}
+    bad = {k: n for k, n in bad.items() if n}
+    return (not bad), (json.dumps(bad) if bad else "none of the withdrawn claims is asserted")
+
+
+def gate_no_overclaim_verbs(t):
+    hits = re.findall(r"\b(?:demonstrat\w+|prove[sd]?|establish(?:es|ed)|confirm(?:s|ed))\b", t, re.I)
+    return (len(hits) == 0), (f"{len(hits)} verb(s): {sorted(set(h.lower() for h in hits))}"
+                              if hits else "0")
+
+
+def gate_scope_correct(t):
+    """MDD must never be described as cortical; the discovery ALS genotype must be stated."""
+    bad = [m for m in re.finditer(r"cortical[^.]{0,80}(?:four disorders|MDD|major depressive)", t, re.I)
+           if not re.search(r"(?:rather than|not|non-)\s*$", t[max(0, m.start()-20):m.start()], re.I)]
+    has_c9 = bool(re.search(r"C9orf72", t))
+    has_amyg = bool(re.search(r"amygdala", t, re.I))
+    ok = (not bad) and has_c9 and has_amyg
+    return ok, f"mis-scoped phrases {len(bad)}; C9orf72 stated {has_c9}; amygdala stated {has_amyg}"
+
+
+def gate_reference_orphans(_):
+    """Every cited number resolves and every listed reference is cited.
+    Ranges are expanded, and Supplementary Methods/Notes are scanned as well."""
+    extra = ["10_statements.md", "11_supplementary_methods.md", "SUPP_noteS1_F5.md"]
+    t = prose() + "\n" + "\n".join((HERE/f).read_text() for f in extra if (HERE/f).exists())
+    refs = (HERE / "09_references.md").read_text()
+    listed = {int(m) for m in re.findall(r"^(\d+)\.\s", refs, re.M)}
+    cited = set()
+    for grp in re.findall(r"\[([\d,\s–—-]+)\]", t):
+        for part in grp.split(","):
+            part = part.strip().replace("–", "-").replace("—", "-")
+            if re.fullmatch(r"\d+-\d+", part):
+                a, b = map(int, part.split("-"))
+                cited.update(range(a, b + 1))
+            elif part.isdigit():
+                cited.add(int(part))
+    dangling = sorted(cited - listed)
+    orphan = sorted(listed - cited)
+    return (not dangling and not orphan), f"listed {len(listed)}, cited {len(cited)}, dangling {dangling}, uncited {orphan}"
+
+
+def gate_abstract_length(_):
+    a = (HERE / "02_abstract.md").read_text()
+    body = "\n".join(l for l in a.split("\n") if not l.startswith("#"))
+    n = len(re.findall(r"\S+", body))
+    return (n <= 250), f"{n} words"
+
+
+def gate_figures_separate_no_jpeg(_):
+    pdfs = sorted(FIGDIR.glob("Fig*.pdf"))
+    jpegs = list(FIGDIR.glob("*.jpg")) + list(FIGDIR.glob("*.jpeg"))
+    return (len(pdfs) == 5 and not jpegs), f"{len(pdfs)} figure PDFs, {len(jpegs)} JPEG"
+
+
+def gate_response_covers_every_point(_):
+    r = (HERE / "00_response_letter.md").read_text()
+    need = ([f"Reviewer #1 Point {i}" for i in range(1, 9)] +
+            [f"Reviewer #2 Point {i}" for i in range(1, 15)] +
+            [f"Reviewer #3 Point {i}" for i in range(1, 13)] +
+            [f"Editor Point {i}" for i in range(1, 5)])
+    missing = [n for n in need if n not in r]
+    pend = len(re.findall(r"\[PENDING|\[STATUS|\[MACHINE GATE", r))
+    return (not missing and pend == 0), \
+           f"{len(need)-len(missing)}/{len(need)} points present, {pend} placeholder(s) left"
+
+
+GATES = [("no change-marking in DOCX", gate_no_change_marking),
+         ("no biomarker language", gate_no_biomarker_language),
+         ("withdrawn claims not asserted", gate_withdrawn_claims_absent),
+         ("no overclaiming verbs", gate_no_overclaim_verbs),
+         ("scope stated correctly", gate_scope_correct),
+         ("no dangling references", gate_reference_orphans),
+         ("abstract within 250 words", gate_abstract_length),
+         ("figures separate, no JPEG", gate_figures_separate_no_jpeg),
+         ("response letter complete", gate_response_covers_every_point)]
+
+
+def run():
+    t = prose()
+    fails = 0
+    print(f"{'GATE':<34}{'RESULT':<8}DETAIL")
+    print("-" * 104)
+    for name, fn in GATES:
+        ok, detail = fn(t)
+        print(f"{name:<34}{'PASS' if ok else 'FAIL':<8}{detail}")
+        fails += (not ok)
+    print("-" * 104)
+    print(f"{len(GATES)-fails}/{len(GATES)} passed")
+    return fails
+
+
+def self_test():
+    """Negative control: feed each text gate a defective input and require it to FAIL."""
+    print("\nNEGATIVE CONTROL - each gate must FAIL on a deliberately defective input")
+    print("-" * 104)
+    cases = [
+        ("no biomarker language", gate_no_biomarker_language,
+         "This atlas provides a prioritized resource for biomarker investigation."),
+        ("withdrawn claims not asserted", gate_withdrawn_claims_absent,
+         "The 25-lncRNA pan-neuroinflammation core replicated by a binomial test against 0.5."),
+        ("no overclaiming verbs", gate_no_overclaim_verbs,
+         "These data demonstrate the mechanism and confirm the proposed model."),
+        ("scope stated correctly", gate_scope_correct,
+         "Integrating cortical single-nucleus data from the four disorders including MDD."),
+    ]
+    broken = 0
+    for name, fn, text in cases:
+        ok, detail = fn(text)
+        broken += ok
+        print(f"{name:<34}{'OK (gate caught it)' if not ok else 'BROKEN - gate saw nothing':<28}{detail}")
+    print("-" * 104)
+    print("negative control:", "all gates are live" if broken == 0 else f"{broken} gate(s) check nothing")
+    return broken
+
+
+if __name__ == "__main__":
+    sys.exit(self_test() if "--self-test" in sys.argv else run())

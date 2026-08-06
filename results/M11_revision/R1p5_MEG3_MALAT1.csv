@@ -1,0 +1,4 @@
+lncRNA,AD_log2FC,AD_padj,in_AD_signature,MS_Fagiani_discovery,ALS_C9orf72_discovery,MS_Jakel2019_independent,ALS_Takeuchi2025_independent
+MEG3,0.056,0.819212241131727,False,1.357,0.663,-1.441,0.171
+MALAT1,-0.163,0.4236012889103763,False,0.147,,,0.032
+NEAT1,0.736,0.0125131272513047,False,0.78,-0.207,1.381,0.131

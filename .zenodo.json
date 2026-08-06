@@ -1,0 +1,26 @@
+{
+  "title": "Analysis code for: A replicated astrocyte long non-coding RNA signature of Alzheimer's disease is inverted in amyotrophic lateral sclerosis",
+  "upload_type": "software",
+  "license": "MIT",
+  "access_right": "open",
+  "creators": [
+    {
+      "name": "Tani, Hidenori",
+      "affiliation": "Department of Health Pharmacy, Yokohama University of Pharmacy, Yokohama, Japan",
+      "orcid": "0000-0001-6390-4136"
+    }
+  ],
+  "description": "Analysis code, processed results and provenance for a donor-level, covariate-adjusted study of astrocyte long non-coding RNAs in Alzheimer's disease, amyotrophic lateral sclerosis, multiple sclerosis and major depressive disorder. The signature is defined in Alzheimer's disease alone and tested out of sample in every other cohort against a resampling null. It replicates in an independent Alzheimer's disease cohort and is inverted in two amyotrophic lateral sclerosis cohorts. Includes SHA-256 checksums of every input file, complete per-cohort differential-expression tables, and scripts reproducing every figure and table.",
+  "keywords": [
+    "long non-coding RNA",
+    "astrocyte",
+    "single-nucleus RNA sequencing",
+    "Alzheimer's disease",
+    "amyotrophic lateral sclerosis",
+    "donor-level pseudobulk",
+    "pseudoreplication",
+    "independent replication",
+    "reproducibility"
+  ],
+  "language": "eng"
+}

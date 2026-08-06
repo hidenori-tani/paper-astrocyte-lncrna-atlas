@@ -1,0 +1,34 @@
+[
+  {
+    "cohort": "ALS_Takeuchi2025",
+    "file": "data/raw/validation_ALS_Takeuchi2025/takeuchi2025_als_motorcortex.h5ad",
+    "sha256": "4113fce35c4961887d7d987b2c139d688d5fc003f432c0c97a70b4a7d3f520ab",
+    "n_astrocytes": 5042,
+    "donors": {
+      "case": 6,
+      "ctrl": 6
+    },
+    "design": [
+      "sex",
+      "condition"
+    ],
+    "n_tested": 8357,
+    "n_sig": 0
+  },
+  {
+    "cohort": "MS_Jakel2019",
+    "file": "data/raw/validation_MS_Jakel2019/jakel2019_ms_wm.h5ad",
+    "sha256": "677c98f0e09f20bf93ee7e05ee43e9ed69ad03ec7c8ec27e14bde8d62fee97fa",
+    "n_astrocytes": 1242,
+    "donors": {
+      "ctrl": 5,
+      "case": 4
+    },
+    "design": [
+      "sex",
+      "condition"
+    ],
+    "n_tested": 1459,
+    "n_sig": 0
+  }
+]

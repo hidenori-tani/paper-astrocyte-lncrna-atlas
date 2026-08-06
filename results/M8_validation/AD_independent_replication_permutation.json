@@ -1,0 +1,22 @@
+{
+  "Grubman batch-level pseudobulk (3 vs 3)": {
+    "n_tested": 43,
+    "n_down": 33,
+    "frac_down": 0.7674,
+    "null_frac_down": 0.4118,
+    "n_null": 68,
+    "p_empirical": "<0.0001",
+    "spearman_rho": 0.1829,
+    "spearman_p": 0.2404803247499335
+  },
+  "Grubman cell level (supporting only)": {
+    "n_tested": 43,
+    "n_down": 35,
+    "frac_down": 0.814,
+    "null_frac_down": 0.6765,
+    "n_null": 68,
+    "p_empirical": 0.0367,
+    "spearman_rho": -0.0476,
+    "spearman_p": 0.7619593877427285
+  }
+}

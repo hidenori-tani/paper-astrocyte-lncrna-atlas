@@ -1,0 +1,9 @@
+set,cohort,n_queried,annotated_and_tested,expressed_baseMean_ge1,testable_padj
+replicated core (n=32),MS_Fagiani_discovery,32,32,32,32
+replicated core (n=32),ALS_C9orf72_discovery,32,32,32,32
+replicated core (n=32),MS_Jakel2019_independent,32,5,5,5
+replicated core (n=32),ALS_Takeuchi2025_independent,32,32,32,32
+full signature (n=1019),MS_Fagiani_discovery,1019,256,255,181
+full signature (n=1019),ALS_C9orf72_discovery,1019,1019,1004,1019
+full signature (n=1019),MS_Jakel2019_independent,1019,276,119,276
+full signature (n=1019),ALS_Takeuchi2025_independent,1019,1016,899,1016

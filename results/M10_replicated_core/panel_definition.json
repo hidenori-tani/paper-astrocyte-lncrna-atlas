@@ -1,0 +1,27 @@
+{
+  "panelA_raw": 1038,
+  "panelB_autosomal": 1019,
+  "sex_chromosome_removed": 19,
+  "unresolved_chromosome": 1,
+  "sex_chromosome_genes": [
+    "ALG13-AS1",
+    "ATP6AP1-DT",
+    "ENSG00000226310",
+    "ENSG00000227083",
+    "ENSG00000236064",
+    "ENSG00000270050",
+    "ENSG00000283380",
+    "ENSG00000286072",
+    "ENSG00000287024",
+    "ENSG00000287918",
+    "FMR1-AS1",
+    "GK-AS1",
+    "NDP-AS1",
+    "PCYT1B-AS1",
+    "PORCN-DT",
+    "RAP2C-AS1",
+    "RHOXF1-AS1",
+    "WWC3-AS1",
+    "ZNF630-AS1"
+  ]
+}

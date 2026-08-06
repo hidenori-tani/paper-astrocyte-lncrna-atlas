@@ -1,0 +1,66 @@
+{
+  "composition_test": [
+    {
+      "supertype": "Astro_6-SEAAD",
+      "mean_case": 0.0695,
+      "mean_ctrl": 0.0392,
+      "median_case": 0.0244,
+      "median_ctrl": 0.0148,
+      "mannwhitney_p": 0.12322620068835073,
+      "fdr": 0.4743444001575372
+    },
+    {
+      "supertype": "Astro_3",
+      "mean_case": 0.1476,
+      "mean_ctrl": 0.1869,
+      "median_case": 0.1199,
+      "median_ctrl": 0.1669,
+      "mannwhitney_p": 0.22417535404461542,
+      "fdr": 0.4743444001575372
+    },
+    {
+      "supertype": "Astro_5",
+      "mean_case": 0.0562,
+      "mean_ctrl": 0.0663,
+      "median_case": 0.0395,
+      "median_ctrl": 0.0505,
+      "mannwhitney_p": 0.2371722000787686,
+      "fdr": 0.4743444001575372
+    },
+    {
+      "supertype": "Astro_2",
+      "mean_case": 0.6315,
+      "mean_ctrl": 0.6184,
+      "median_case": 0.6644,
+      "median_ctrl": 0.6457,
+      "mannwhitney_p": 0.7100782976951621,
+      "fdr": 0.8804712674507044
+    },
+    {
+      "supertype": "Astro_4",
+      "mean_case": 0.018,
+      "mean_ctrl": 0.0159,
+      "median_case": 0.0085,
+      "median_ctrl": 0.0104,
+      "mannwhitney_p": 0.8377439475141237,
+      "fdr": 0.8804712674507044
+    },
+    {
+      "supertype": "Astro_1",
+      "mean_case": 0.0772,
+      "mean_ctrl": 0.0733,
+      "median_case": 0.0602,
+      "median_ctrl": 0.0728,
+      "mannwhitney_p": 0.8804712674507044,
+      "fdr": 0.8804712674507044
+    }
+  ],
+  "within_Astro_2": {
+    "n_donors": 88,
+    "n_tested": 7223,
+    "n_sig": 1791,
+    "anchor_testable": 1031,
+    "anchor_still_down": 1030,
+    "anchor_still_sig": 958
+  }
+}

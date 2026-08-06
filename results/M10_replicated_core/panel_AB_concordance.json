@@ -1,0 +1,66 @@
+{
+  "MS_Fagiani_discovery|panelA": {
+    "n": 265,
+    "down": 251,
+    "frac": 0.9472,
+    "null": 0.552,
+    "p": "<0.0001",
+    "rho": 0.2937
+  },
+  "MS_Fagiani_discovery|panelB": {
+    "n": 256,
+    "down": 242,
+    "frac": 0.9453,
+    "null": 0.552,
+    "p": "<0.0001",
+    "rho": 0.2915
+  },
+  "ALS_C9orf72_discovery|panelA": {
+    "n": 1038,
+    "down": 331,
+    "frac": 0.3189,
+    "null": 0.5063,
+    "p": 1.0,
+    "rho": -0.2542
+  },
+  "ALS_C9orf72_discovery|panelB": {
+    "n": 1019,
+    "down": 325,
+    "frac": 0.3189,
+    "null": 0.5063,
+    "p": 1.0,
+    "rho": -0.253
+  },
+  "MS_Jakel2019_independent|panelA": {
+    "n": 278,
+    "down": 178,
+    "frac": 0.6403,
+    "null": 0.6247,
+    "p": 0.3217,
+    "rho": 0.1087
+  },
+  "MS_Jakel2019_independent|panelB": {
+    "n": 276,
+    "down": 176,
+    "frac": 0.6377,
+    "null": 0.6247,
+    "p": 0.3579,
+    "rho": 0.1101
+  },
+  "ALS_Takeuchi2025_independent|panelA": {
+    "n": 1035,
+    "down": 361,
+    "frac": 0.3488,
+    "null": 0.5383,
+    "p": 1.0,
+    "rho": -0.1467
+  },
+  "ALS_Takeuchi2025_independent|panelB": {
+    "n": 1016,
+    "down": 356,
+    "frac": 0.3504,
+    "null": 0.5383,
+    "p": 1.0,
+    "rho": -0.1455
+  }
+}
