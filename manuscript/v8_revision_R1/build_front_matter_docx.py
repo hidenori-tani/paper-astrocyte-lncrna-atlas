@@ -122,3 +122,7 @@ if __name__ == "__main__":
     render("02_abstract.md", "Abstract.docx", drop_heading=True)
     render("08_highlights.md", "Highlights.docx", drop_heading=True, bullets=True)
     render_section("10_statements.md", "Data Availability", "Data_Availability.docx")
+    render_section("10_statements.md",
+                   "Declaration of generative AI and AI-assisted technologies "
+                   "in the manuscript preparation process",
+                   "Declaration_of_Generative_AI.docx")
