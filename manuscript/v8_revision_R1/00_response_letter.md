@@ -101,7 +101,7 @@ The host genes of antisense and divergent lncRNAs are not a random draw from the
 
 **Response:** Four of the seven cohorts (AD discovery, both ALS cohorts and the independent MS cohort) are drawn from CZ CELLxGENE Discover and carry that platform's uniform GENCODE annotation, so lncRNAs are selected identically in all four by feature type. The two cohorts distributed outside that platform use the HGNC long non-coding locus group, and this difference is now stated rather than assumed away.
 
-The counts the reviewer asks for are given in Supplementary Table 9, for both the replicated core and the full signature. They are informative: of the 32 independently replicated members, 32 are testable in the MS discovery cohort and in both ALS cohorts, but **only 5 are testable in the independent MS cohort**. This is why the independent MS test is reported as inconclusive rather than negative.
+The counts the reviewer asks for are given in Supplementary Table 9, for both the replicated core and the full signature, separating the three states the reviewer distinguishes: annotated, expressed and testable. They are informative: of the 32 independently replicated members, 32 are testable in the MS discovery cohort and in both ALS cohorts, but **only 5 are testable in the independent MS cohort**. For the full signature the difference is one of depth rather than of annotation, and the raw testable counts alone would be misleading: 256 members are testable in the MS discovery cohort and 255 of them reach a mean normalised count of 1, whereas of the 276 testable in the independent MS cohort only 119 do. This is why the independent MS test is reported as inconclusive rather than negative.
 
 **Reviewer #2 Point 6:** "Antisense proximity does not prove cis-regulation. The authors should provide lncRNA-host gene co-expression, donor-level correlation, chromatin/eQTL evidence, or at least clearly state that the host-gene analysis is a hypothesis-generating annotation rather than functional proof."
 
@@ -115,7 +115,7 @@ The counts the reviewer asks for are given in Supplementary Table 9, for both th
 
 **Response:** Independent cohorts were added for both disorders, and the generalisation was reduced to what they support. For ALS: Takeuchi et al. (2025) *Brain*, primary motor cortex, six ALS and six control donors, not restricted to C9orf72 carriers. For MS: Jäkel et al. (2019) *Nature*, white matter, nine donors.
 
-The outcome is reported as a principal finding. In ALS the signature is inverted in the independent cohort exactly as in the discovery cohort (35.0% concordance against a null of 53.8%; Spearman ρ = −0.15, P = 1 × 10⁻⁸), reproducing the discovery result (31.9%; ρ = −0.25, P = 8 × 10⁻¹⁷). In MS the independent test is inconclusive for the coverage reasons given under Point 5, and this is stated plainly rather than presented as support.
+The outcome is reported as a principal finding. In ALS the signature is inverted in the independent cohort exactly as in the discovery cohort (35.0% concordance against a null of 53.8%; Spearman ρ = −0.15, P = 3 × 10⁻⁶), reproducing the discovery result (31.9%; ρ = −0.25, P = 2 × 10⁻¹⁶). In MS the independent test is inconclusive for the coverage and depth reasons given under Point 5, and this is stated plainly rather than presented as support.
 
 **Reviewer #2 Point 9:** "The authors should remove sex-chromosome dosage-driven transcripts from the core signature before defining the final panel, or present two panels: one raw and one sex-adjusted."
 

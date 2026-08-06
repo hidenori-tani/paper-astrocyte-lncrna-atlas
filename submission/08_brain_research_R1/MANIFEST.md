@@ -9,12 +9,12 @@ Assembled by `manuscript/v8_revision_R1/assemble_submission.py`. Every manuscrip
 | # | File | Item type | Size | SHA-256 (first 16) |
 |---|---|---|---|---|
 | 1 | `Cover_Letter.docx` | Cover Letter | 37.4 KB | `3b6d0f18311adcd3` |
-| 2 | `Response_to_Reviewers.docx` | Response to Reviewers | 46.2 KB | `a4d46b91e3855f4b` |
+| 2 | `Response_to_Reviewers.docx` | Response to Reviewers | 46.3 KB | `7a39f2c506819310` |
 | 3 | `Title_Page.docx` | Title Page | 36.6 KB | `e5c88f50a5f9f201` |
 | 4 | `Highlights.docx` | Highlights | 36.0 KB | `bf4bcc814fffa416` |
 | 5 | `Abstract.docx` | Abstract | 36.7 KB | `b59021c3c2df6a65` |
-| 6 | `Revised_Manuscript_unmarked.docx` | Revised Manuscript (un-marked) | 57.5 KB | `5dfbb5942dc2e379` |
-| 7 | `Revised_Manuscript_marked.docx` | Revised Manuscript (marked) | 90.3 KB | `4dd3dcbb7354dcd5` |
+| 6 | `Revised_Manuscript_unmarked.docx` | Revised Manuscript (un-marked) | 57.7 KB | `baf44f9e229926a8` |
+| 7 | `Revised_Manuscript_marked.docx` | Revised Manuscript (marked) | 90.5 KB | `21252ec7bfa4aa68` |
 | 8 | `Figure_1.pdf` | Figure 1 | 88.1 KB | `72b55a6ff9c6236d` |
 | 9 | `Figure_2.pdf` | Figure 2 | 89.3 KB | `056c15081995b90e` |
 | 10 | `Figure_3.pdf` | Figure 3 | 35.5 KB | `87eff43d22c27a9f` |
@@ -28,6 +28,6 @@ Assembled by `manuscript/v8_revision_R1/assemble_submission.py`. Every manuscrip
 
 ## Files in this directory that are NOT part of the upload
 
-- `manuscript_revised_R1.docx`
+- none
 
 The archived analysis code carries its own DOI: https://doi.org/10.5281/zenodo.21824683

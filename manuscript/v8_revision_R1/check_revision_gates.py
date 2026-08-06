@@ -313,6 +313,191 @@ def gate_code_doi_present(_):
                                     else f"; MISSING from built DOCX: {missing}")
 
 
+RESULTS = HERE.parents[1] / "results"
+SUP = str.maketrans("⁰¹²³⁴⁵⁶⁷⁸⁹⁻", "0123456789-")
+
+
+def _sci(s):
+    """'2 × 10⁻⁶' -> 2e-06 ; plain '0.36' -> 0.36"""
+    m = re.fullmatch(r"\s*([\d.]+)\s*×\s*10([⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+)\s*", s)
+    if m:
+        return float(m.group(1)) * 10.0 ** int(m.group(2).translate(SUP))
+    return float(s.strip().rstrip(".").replace(",", "").replace("−", "-").replace("+", ""))
+
+
+def _figure_panels_defined(t):
+    """Panels a-e that each figure legend actually defines."""
+    leg = {}
+    for m in re.finditer(r"\*\*Fig\.?\s*(\d)\*\*(.*?)(?=\*\*Fig\.?\s*\d\*\*|\Z)", t, re.S):
+        leg[m.group(1)] = set(re.findall(r"\*\*([a-e])\*\*", m.group(2)))
+    return leg
+
+
+def gate_figure_panel_refs_text(t):
+    """Every figure panel cited in the prose must be a panel the legend defines.
+
+    The submitted version cited 'Figure 4d' for a control that lives in panel b.
+    Counting figure references cannot see that; resolving them against the legend can.
+    """
+    defined = _figure_panels_defined(t)
+    if not defined:
+        return False, "no figure legends found - gate cannot check"
+    bad = []
+    for m in re.finditer(r"Fig(?:ure|\.)?\s*(\d)\s*([a-e])?(?:,\s*([a-e]))?", t):
+        n = m.group(1)
+        for p in (m.group(2), m.group(3)):
+            if p and n in defined and p not in defined[n]:
+                bad.append(f"Fig {n}{p} (Fig {n} defines {sorted(defined[n]) or 'no panels'})")
+    return not bad, (f"{len(defined)} legends, all panel references resolve"
+                     if not bad else f"dangling: {sorted(set(bad))}")
+
+
+def gate_figure_panel_refs(t):
+    return gate_figure_panel_refs_text(t)
+
+
+def _claims():
+    """(label, regex with one capture group, expected value, tolerance-test).
+
+    Every number here is recomputed from the deposited results, so a statistic that
+    drifts away from the analysis it describes cannot survive in the prose. Gates that
+    only count words are blind to this: the submitted version passed 14/14 while
+    carrying two P values overstated by four and five orders of magnitude.
+    """
+    import pandas as pd
+    from scipy.stats import spearmanr
+
+    rd = lambda p: pd.read_csv(RESULTS / p)
+    idx = lambda p, k="gene_symbol": rd(p).drop_duplicates(k).set_index(k)
+
+    AD = idx("M9_covariate_adjusted/AD_pseudobulk_full_adjusted.csv")
+    panelB = rd("M10_replicated_core/AD_signature_panelB_autosomal.csv")
+    panelA = rd("M10_replicated_core/AD_signature_panelA_raw.csv")
+    SIG = set(panelB.gene_symbol)
+    dn = set(AD[(AD.padj < 0.05) & (AD.log2FoldChange < 0)].index)
+    up = set(AD[(AD.padj < 0.05) & (AD.log2FoldChange > 0)].index)
+    a2 = idx("M9_covariate_adjusted/AD_pseudobulk_within_Astro_2_full_adjusted.csv")
+    comp = rd("M9_covariate_adjusted/AD_supertype_composition_test.csv")
+    grub = idx("M7_replication/cohort2_astro_lncRNA_DE.csv", "gene")
+    conc = json.loads((RESULTS / "M10_replicated_core/panel_AB_concordance.json").read_text())
+    detect = rd("M11_revision/R2p5_detectability.csv")
+    mdd = json.loads((RESULTS / "M11_revision/MDD_exploratory.json").read_text())
+    COH = {"MSd": "M1/MS_demye_vs_ctrl_pseudobulk_DE.csv",
+           "ALSd": "M1/ALS_vs_normal_pseudobulk_DE.csv",
+           "MSi": "M8_validation/MS_Jakel2019_astrocyte_lncRNA_pseudobulk_DE.csv",
+           "ALSi": "M8_validation/ALS_Takeuchi2025_astrocyte_lncRNA_pseudobulk_DE.csv"}
+    T = {k: idx(v) for k, v in COH.items()}
+
+    def pct(genes, t):
+        s = t[t.index.isin(genes)].dropna(subset=["log2FoldChange"])
+        return 100.0 * (s.log2FoldChange < 0).mean()
+
+    def rho_p(t):
+        s = panelB.copy()
+        s["o"] = s.gene_symbol.map(t.log2FoldChange)
+        s = s.dropna(subset=["o"])
+        return spearmanr(s.log2FoldChange, s.o)
+
+    def d(key, state):
+        r = detect[(detect.set.str.contains("full signature")) & (detect.cohort.str.startswith(key))]
+        return int(r.iloc[0][state])
+
+    def med(k):
+        return T[k][T[k].index.isin(SIG)].baseMean.median()
+
+    a2s = a2[a2.index.isin(SIG)].dropna(subset=["log2FoldChange"])
+    gs = grub[grub.index.isin(SIG)].dropna(subset=["log2FC_pseudobulk"])
+    a6 = comp[comp.supertype == "Astro_6-SEAAD"].iloc[0]
+    exact = lambda a, b: a == b
+    near = lambda tol: (lambda a, b: abs(a - b) <= tol)
+    factor2 = lambda a, b: 0.5 <= a / b <= 2.0
+
+    C = []
+    add = lambda lab, rx, val, cmp: C.append((lab, rx, val, cmp))
+    add("lncRNAs tested", r"Testing ([\d,]+) lncRNAs", len(AD), exact)
+    add("ladder: condition only", r"design returned ([\d,]+) down-regulated", len(dn), None)
+    add("panel B size", r"signature of \*\*([\d,]+) autosomal", len(panelB), exact)
+    add("panel A size", r"unfiltered ([\d,]+)-member panel", len(panelA), exact)
+    add("Astro_2 testable", r"of ([\d,]+) signature members testable within Astro_2", len(a2s), exact)
+    add("Astro_2 concordant", r"\*\*([\d,]+) \(99\.9%\) remained", int((a2s.log2FoldChange < 0).sum()), exact)
+    add("Astro_2 significant", r"and ([\d,]+) remained significant at FDR",
+        int(((a2s.padj < 0.05) & (a2s.log2FoldChange < 0)).sum()), exact)
+    add("Astro_6 P", r"P = ([\d.]+), FDR = 0\.47", float(a6.mannwhitney_p), near(0.006))
+    add("replication testable", r"of the ([\d,]+) \(78\.0%\)", len(gs), exact)
+    add("replication concordant", r"\*\*Thirty-two of the 41 \(([\d.]+)%\)",
+        100.0 * (gs.log2FC_pseudobulk < 0).mean(), near(0.06))
+    add("MS discovery concordance", r"strongly concordant: ([\d.]+)% of testable",
+        100 * conc["MS_Fagiani_discovery|panelB"]["frac"], near(0.06))
+    add("MS discovery null", r"same direction against a null of ([\d.]+)%",
+        100 * conc["MS_Fagiani_discovery|panelB"]["null"], near(0.06))
+    add("MS discovery rho", r"Spearman ρ = \+([\d.]+), P", abs(rho_p(T["MSd"])[0]), near(0.006))
+    add("MS discovery Spearman P", r"Spearman ρ = \+[\d.]+, P = ([\d.]+ × 10[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+)",
+        rho_p(T["MSd"])[1], factor2)
+    add("MS independent concordance", r"\*\*: ([\d.]+)% concordance",
+        100 * conc["MS_Jakel2019_independent|panelB"]["frac"], near(0.06))
+    add("MS independent P", r"a null of 62\.5% \(P = ([\d.]+)\)",
+        conc["MS_Jakel2019_independent|panelB"]["p"], near(0.006))
+    add("ALS discovery concordance", r"only ([\d.]+)% of members were down-regulated",
+        100 * conc["ALS_C9orf72_discovery|panelB"]["frac"], near(0.06))
+    add("ALS discovery Spearman P", r"ρ = −[\d.]+, P = ([\d.]+ × 10[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+)\)",
+        rho_p(T["ALSd"])[1], factor2)
+    add("ALS independent concordance", r"observed: ([\d.]+)% concordance",
+        100 * conc["ALS_Takeuchi2025_independent|panelB"]["frac"], near(0.06))
+    add("ALS independent Spearman P", r"ρ = −0\.15, P = ([\d.]+ × 10[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+) \(Figure",
+        rho_p(T["ALSi"])[1], factor2)
+    add("inversion: AD-down set size", r"— ([\d,]+) down and [\d,]+ up —", len(dn), exact)
+    add("inversion: AD-up set size", r"— [\d,]+ down and ([\d,]+) up —", len(up), exact)
+    # printed as a magnitude ("... points less likely"), so compare on the magnitude
+    add("inversion: ALS discovery", r"the down set ([\d.]+) and [\d.]+ percentage points",
+        abs(pct(dn, T["ALSd"]) - pct(up, T["ALSd"])), near(0.06))
+    add("inversion: ALS independent", r"the down set [\d.]+ and ([\d.]+) percentage points",
+        abs(pct(dn, T["ALSi"]) - pct(up, T["ALSi"])), near(0.06))
+    add("inversion: MS discovery", r"opposite sign \(\+([\d.]+) points\)",
+        pct(dn, T["MSd"]) - pct(up, T["MSd"]), near(0.06))
+    add("inversion: MS independent", r"far smaller \(\+([\d.]+) points\)",
+        pct(dn, T["MSi"]) - pct(up, T["MSi"]), near(0.06))
+    add("depth: MS discovery testable", r"([\d,]+) of the 1,019 in the discovery data",
+        d("MS_Fagiani", "annotated_and_tested"), exact)
+    add("depth: MS independent testable", r"and ([\d,]+) in the independent data",
+        d("MS_Jakel", "annotated_and_tested"), exact)
+    add("depth: MS discovery expressed", r"([\d,]+) of the 256 reach a mean normalised",
+        d("MS_Fagiani", "expressed_baseMean_ge1"), exact)
+    add("depth: MS independent expressed", r"against ([\d,]+) of the 276 here",
+        d("MS_Jakel", "expressed_baseMean_ge1"), exact)
+    add("depth: median discovery", r"falls from ([\d.]+) to [\d.]+", med("MSd"), near(0.06))
+    add("depth: median independent", r"falls from [\d.]+ to (\d+\.\d+)", med("MSi"), near(0.006))
+    add("MDD estimable lower", r"([\d,]+) of the 23 independently replicated members",
+        mdd["n_down"], exact)
+    C = [c for c in C if c[3] is not None]
+    return C
+
+
+def gate_prose_numbers_reproduce_text(t):
+    try:
+        claims = _claims()
+    except Exception as e:                      # a gate that cannot check must not pass
+        return False, f"could not recompute from results/: {type(e).__name__}: {e}"
+    missing, wrong = [], []
+    for lab, rx, expected, cmp in claims:
+        m = re.search(rx, t)
+        if not m:
+            missing.append(lab)
+            continue
+        got = _sci(m.group(1))
+        if not cmp(got, float(expected)):
+            wrong.append(f"{lab}: prose {m.group(1)!r} vs recomputed {expected:.6g}")
+    ok = not missing and not wrong
+    detail = f"{len(claims)} statistics recomputed from results/, all reproduce"
+    if not ok:
+        detail = (f"{len(wrong)} disagree {wrong[:4]}" if wrong else "") + \
+                 (f" | {len(missing)} claim(s) no longer found: {missing[:4]}" if missing else "")
+    return ok, detail
+
+
+def gate_prose_numbers_reproduce(t):
+    return gate_prose_numbers_reproduce_text(t)
+
+
 GATES = [("no change-marking in DOCX", gate_no_change_marking),
          ("no biomarker language", gate_no_biomarker_language),
          ("withdrawn claims not asserted", gate_withdrawn_claims_absent),
@@ -326,7 +511,9 @@ GATES = [("no change-marking in DOCX", gate_no_change_marking),
          ("archive DOI present", gate_code_doi_present),
          ("copies carry no withdrawn claim", gate_copies_free_of_withdrawn_claims),
          ("highlights within Elsevier limits", gate_highlights_format),
-         ("marked copy is a true redline", gate_marked_manuscript_roundtrip)]
+         ("marked copy is a true redline", gate_marked_manuscript_roundtrip),
+         ("figure panel refs resolve", gate_figure_panel_refs),
+         ("prose numbers reproduce", gate_prose_numbers_reproduce)]
 
 
 def run():
@@ -370,6 +557,16 @@ def self_test():
          "- " + "x" * 90 + "\n- short one\n- another short one"),
         ("highlights within Elsevier limits", gate_highlights_format_text,
          "- only one bullet, which is below the three-bullet minimum"),
+        # the three defects the submitted version actually carried
+        ("figure panel refs resolve", gate_figure_panel_refs_text,
+         "**Fig. 4** Tested outside AD. **a** Agreement. **b** Inversion control. "
+         "**c** Effect sizes.\n\nThe two sets move apart (Figure 4d)."),
+        ("prose numbers reproduce", gate_prose_numbers_reproduce_text,
+         prose().replace("P = 2 × 10⁻⁶; Figure 4a", "P = 6 × 10⁻¹¹; Figure 4a")),
+        ("prose numbers reproduce", gate_prose_numbers_reproduce_text,
+         prose().replace("far smaller (+7.9 points)", "near zero (+3.3 points)")),
+        ("prose numbers reproduce", gate_prose_numbers_reproduce_text,
+         prose().replace("against 119 of the 276 here", "against 205 of the 276 here")),
     ]
     broken = 0
     for name, fn, text in cases:

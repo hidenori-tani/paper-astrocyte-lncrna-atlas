@@ -67,6 +67,24 @@ def main():
         return 1
 
     DEST.mkdir(parents=True, exist_ok=True)
+
+    # A superseded manuscript sitting in the upload folder is indistinguishable from a
+    # live one at upload time. Reporting it is not enough - a copy carrying the
+    # pre-correction P values and the "Figure 4d" reference survived here once, next to
+    # the corrected file. Refuse instead.
+    UPLOADABLE = {".docx", ".doc", ".rtf", ".pdf", ".xlsx", ".xls",
+                  ".ppt", ".pptx", ".tif", ".tiff", ".eps", ".jpg", ".jpeg", ".png"}
+    expected = {name for _, name, _ in PACKAGE} | {MANIFEST}
+    stray = sorted(p.name for p in DEST.iterdir()
+                   if p.name not in expected and p.suffix.lower() in UPLOADABLE)
+    if stray:
+        print(f"\nREFUSING to assemble: {len(stray)} upload-type file(s) in {DEST.name}/ "
+              f"are not part of the package:")
+        for n in stray:
+            print(f"    {n}")
+        print("  Move or delete them, then re-run. Nothing was written.")
+        return 1
+
     print(f"\nassembling into {DEST}")
     rows = []
     for src, name, item_type in PACKAGE:
