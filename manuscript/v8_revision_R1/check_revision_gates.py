@@ -28,9 +28,18 @@ def gate_no_change_marking(_):
     colours = set(re.findall(r'<w:color w:val="([0-9A-Fa-f]{6}|auto)"', xml))
     bad = {c for c in colours if c.lower() not in {"000000", "auto"}}
     italics = len(re.findall(r"<w:i/>", xml))
-    if bad or italics:
-        return False, f"non-default colours {sorted(bad)}, italic runs {italics}"
-    return True, f"{len(colours)} colour token(s), all default; 0 italic runs"
+    # "un-marked" means no tracked change and no highlighting either, not just no colour
+    tracked = len(re.findall(r"<w:(?:ins|del|moveFrom|moveTo)[ />]", xml))
+    highlight = len(re.findall(r"<w:highlight ", xml))
+    strike = len(re.findall(r"<w:(?:strike|dstrike)[ />]", xml))
+    underline = len(re.findall(r'<w:u w:val="(?!none)', xml))
+    marks = tracked + highlight + strike + underline
+    if bad or italics or marks:
+        return False, (f"non-default colours {sorted(bad)}, italic runs {italics}, "
+                       f"tracked {tracked}, highlight {highlight}, strike {strike}, "
+                       f"underline {underline}")
+    return True, (f"{len(colours)} colour token(s), all default; 0 italic, 0 tracked change, "
+                  "0 highlight, 0 strikethrough, 0 underline")
 
 
 def gate_no_biomarker_language(t):

@@ -25,12 +25,13 @@ PACKAGE = [
     ("Title_Page.docx", "Title_Page.docx", "Title Page"),
     ("Highlights.docx", "Highlights.docx", "Highlights"),
     ("Abstract.docx", "Abstract.docx", "Abstract"),
-    ("manuscript_revised_R1.docx", "manuscript_revised_R1.docx", "Manuscript"),
-    ("figures/Fig1.pdf", "Figure_1.pdf", "Figure"),
-    ("figures/Fig2.pdf", "Figure_2.pdf", "Figure"),
-    ("figures/Fig3.pdf", "Figure_3.pdf", "Figure"),
-    ("figures/Fig4.pdf", "Figure_4.pdf", "Figure"),
-    ("figures/Fig5.pdf", "Figure_5.pdf", "Figure"),
+    ("manuscript_revised_R1.docx", "Revised_Manuscript_unmarked.docx",
+     "Revised Manuscript (un-marked)"),
+    ("figures/Fig1.pdf", "Figure_1.pdf", "Figure 1"),
+    ("figures/Fig2.pdf", "Figure_2.pdf", "Figure 2"),
+    ("figures/Fig3.pdf", "Figure_3.pdf", "Figure 3"),
+    ("figures/Fig4.pdf", "Figure_4.pdf", "Figure 4"),
+    ("figures/Fig5.pdf", "Figure_5.pdf", "Figure 5"),
     ("figures/Graphical_Abstract.pdf", "Graphical_Abstract.pdf", "Graphical Abstract"),
     ("Data_Availability.docx", "Data_Availability.docx", "Data Availability"),
     ("Declaration_of_Generative_AI.docx", "Declaration_of_Generative_AI.docx",
@@ -80,6 +81,10 @@ def main():
     extra = sorted(p.name for p in DEST.iterdir() if p.name not in written)
 
     lines = [f"# Submission package — Brain Research BRAINRES-D-26-01221 (R1)", "",
+             "Portal: the Editorial Manager link in the decision letter "
+             "(both editorialmanager.com/bres/ and /brainres/ resolve).  "
+             "Article type: Research Report.  "
+             "Route: subscription, not gold open access.", "",
              "Assembled by `manuscript/v8_revision_R1/assemble_submission.py`. "
              "Every manuscript gate passed before these files were written, and each "
              "copy was verified against its source by SHA-256.", "",
