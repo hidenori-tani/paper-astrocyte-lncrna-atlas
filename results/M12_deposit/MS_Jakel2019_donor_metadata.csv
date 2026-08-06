@@ -1,0 +1,10 @@
+donor_id,n_cells,disease,sex,development_stage,assay,condition
+CO28,63,normal,female,60-year-old stage,10x 3' v2,ctrl
+CO25,44,normal,male,35-year-old stage,10x 3' v2,ctrl
+MS176,93,multiple sclerosis,male,37-year-old stage,10x 3' v2,case
+CO39,143,normal,male,82-year-old stage,10x 3' v2,ctrl
+CO14,116,normal,male,64-year-old stage,10x 3' v2,ctrl
+MS242,177,multiple sclerosis,male,57-year-old stage,10x 3' v2,case
+SD48/16,88,normal,male,49-year-old stage,10x 3' v2,ctrl
+MS122,329,multiple sclerosis,male,44-year-old stage,10x 3' v2,case
+MS121,189,multiple sclerosis,female,49-year-old stage,10x 3' v2,case

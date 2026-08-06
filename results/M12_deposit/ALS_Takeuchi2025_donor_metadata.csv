@@ -1,0 +1,13 @@
+donor_id,n_cells,disease,sex,development_stage,assay,condition
+ALS_1,413,amyotrophic lateral sclerosis,female,80-year-old stage,10x multiome,case
+ALS_2,318,amyotrophic lateral sclerosis,male,67-year-old stage,10x multiome,case
+HC_4,261,normal,male,68-year-old stage,10x multiome,ctrl
+HC_5,117,normal,male,80-year-old stage,10x multiome,ctrl
+HC_3,444,normal,male,83-year-old stage,10x multiome,ctrl
+HC_2,999,normal,female,80-year-old stage,10x multiome,ctrl
+ALS_4,508,amyotrophic lateral sclerosis,female,83-year-old stage,10x multiome,case
+ALS_3,86,amyotrophic lateral sclerosis,female,80-year-old stage,10x multiome,case
+ALS_5,97,amyotrophic lateral sclerosis,female,75-year-old stage,10x multiome,case
+HC_8,503,normal,male,83-year-old stage,10x 3' v3,ctrl
+HC_1,226,normal,female,73-year-old stage,10x 3' v3,ctrl
+ALS_7,1070,amyotrophic lateral sclerosis,male,75-year-old stage,10x 3' v3,case

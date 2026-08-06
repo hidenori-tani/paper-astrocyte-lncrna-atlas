@@ -69,6 +69,7 @@ results/
   M9_covariate_adjusted/ four nested designs, within-subtype, composition
   M10_replicated_core/   Panel A / Panel B, replicated core
   M11_revision/          reviewer-requested supporting analyses
+  M12_deposit/           the count matrices actually handed to DESeq2, per cohort
 manuscript/v8_revision_R1/   current manuscript source, figures, gates
 ```
 
@@ -90,6 +91,12 @@ All input data are public. Every downloaded file is recorded with its SHA-256 ch
 Raw data are not redistributed here (`.gitignore` excludes `data/`); the scripts in
 `code/01_data_ingestion/` and `code/11_validation_cohorts/` download them from the
 sources above.
+
+`results/M12_deposit/` holds the aggregated count matrices that were handed to DESeq2,
+one per cohort, with the accompanying sample table. They are written by the same
+functions that produce the differential expression, so they are the inputs that were
+analysed rather than a re-derivation: re-running the scripts reproduces the committed
+differential-expression tables byte for byte.
 
 ## Reproducing
 

@@ -13,6 +13,14 @@ from pathlib import Path
 import numpy as np, pandas as pd, anndata as ad
 
 OUT = Path("results/M8_validation"); OUT.mkdir(parents=True, exist_ok=True)
+DEPOSIT = Path("results/M12_deposit"); DEPOSIT.mkdir(parents=True, exist_ok=True)
+
+def deposit(counts, meta, name):
+    """Write the exact donor x gene matrix handed to DESeq2 (Reviewer #2, point 14)."""
+    counts.round().astype(int).to_csv(DEPOSIT / f"{name}_pseudobulk_counts.csv.gz",
+                                      compression="gzip")
+    meta.to_csv(DEPOSIT / f"{name}_donor_metadata.csv")
+    print(f"  deposited {name}: {counts.shape[0]} donors x {counts.shape[1]} genes")
 
 COHORTS = {
     "ALS_Takeuchi2025": dict(
@@ -84,6 +92,7 @@ def run(name, cfg):
     keep = (counts > 0).sum(axis=0) >= 3
     counts = counts.loc[:, keep]
     print(f"  genes after low-count filter: {counts.shape[1]}")
+    deposit(counts, meta, name)
 
     from pydeseq2.dds import DeseqDataSet
     from pydeseq2.ds import DeseqStats

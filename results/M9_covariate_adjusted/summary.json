@@ -1,0 +1,57 @@
+{
+  "file": "data/raw/SEA-AD_astrocyte_MTG/seaad_astrocyte_MTG.h5ad",
+  "sha256": "2609fc4e514e4402d78bd29eb1812c67e9eb69bab60d65a9492ffa4bbdf7fd7c",
+  "n_cells": 70009,
+  "n_donors": 88,
+  "runs": {
+    "unadjusted": {
+      "design": [
+        "condition"
+      ],
+      "n_tested": 7414,
+      "n_sig": 1725,
+      "n_sig_down": 1196
+    },
+    "sex_adjusted": {
+      "design": [
+        "sex",
+        "condition"
+      ],
+      "n_tested": 7683,
+      "n_sig": 1620,
+      "n_sig_down": 1122
+    },
+    "sex_age_adjusted": {
+      "design": [
+        "sex",
+        "age_z",
+        "condition"
+      ],
+      "n_tested": 7143,
+      "n_sig": 1540,
+      "n_sig_down": 1063
+    },
+    "full_adjusted": {
+      "design": [
+        "sex",
+        "age_z",
+        "assay",
+        "condition"
+      ],
+      "n_tested": 7410,
+      "n_sig": 1528,
+      "n_sig_down": 1038
+    },
+    "within_Astro_2_full_adjusted": {
+      "design": [
+        "sex",
+        "age_z",
+        "assay",
+        "condition"
+      ],
+      "n_tested": 7223,
+      "n_sig": 1791,
+      "n_sig_down": 1426
+    }
+  }
+}

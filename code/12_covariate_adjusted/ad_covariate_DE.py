@@ -14,6 +14,16 @@ import numpy as np, pandas as pd, anndata as ad
 
 H5 = "data/raw/SEA-AD_astrocyte_MTG/seaad_astrocyte_MTG.h5ad"
 OUT = Path("results/M9_covariate_adjusted"); OUT.mkdir(parents=True, exist_ok=True)
+DEPOSIT = Path("results/M12_deposit"); DEPOSIT.mkdir(parents=True, exist_ok=True)
+
+LOW_COUNT_MIN_DONORS = 3  # a gene must be detected in at least this many donors
+
+def deposit(counts, meta, name):
+    """Write the exact donor x gene matrix handed to DESeq2 (Reviewer #2, point 14)."""
+    counts.round().astype(int).to_csv(DEPOSIT / f"{name}_pseudobulk_counts.csv.gz",
+                                      compression="gzip")
+    meta.to_csv(DEPOSIT / f"{name}_donor_metadata.csv")
+    print(f"    deposited {name}: {counts.shape[0]} donors x {counts.shape[1]} genes")
 
 def sha256(p, buf=1 << 20):
     h = hashlib.sha256()
@@ -50,7 +60,7 @@ def pseudobulk(a, lnc_mask, cells=None, tag=""):
 def deseq(counts, meta, design, label):
     from pydeseq2.dds import DeseqDataSet
     from pydeseq2.ds import DeseqStats
-    keep = (counts > 0).sum(axis=0) >= 3
+    keep = (counts > 0).sum(axis=0) >= LOW_COUNT_MIN_DONORS
     c = counts.loc[:, keep]
     print(f"    [{label}] design ~ {' + '.join(design)} | donors {c.shape[0]} | genes {c.shape[1]}")
     dds = DeseqDataSet(counts=c.round().astype(int), metadata=meta,
@@ -76,6 +86,9 @@ if __name__ == "__main__":
     print(pd.crosstab(meta.condition, meta.assay).to_string())
     print(f"age: case {meta[meta.condition=='case'].age.mean():.1f} vs ctrl {meta[meta.condition=='ctrl'].age.mean():.1f}")
 
+    deposit(counts.loc[:, (counts > 0).sum(axis=0) >= LOW_COUNT_MIN_DONORS],
+            meta, "AD_SEAAD_discovery")
+
     runs = {
         "unadjusted":       ["condition"],
         "sex_adjusted":     ["sex", "condition"],
@@ -96,6 +109,11 @@ if __name__ == "__main__":
     comp = (a.obs.groupby(["donor_id", "Supertype"], observed=True).size()
               .unstack(fill_value=0))
     comp = comp.div(comp.sum(axis=1), axis=0)
+    # unstack leaves a CategoricalIndex on the columns, which join() cannot extend;
+    # sort so that this file does not depend on the order categories were encountered
+    # (composition_vs_expression.py writes the same table and must agree byte for byte)
+    comp.columns = [str(c) for c in comp.columns]
+    comp = comp.reindex(sorted(comp.columns), axis=1)
     comp = comp.join(meta[["condition"]])
     comp.to_csv(OUT / "AD_supertype_composition_per_donor.csv")
     print("\nsupertype proportion by condition (mean):")
@@ -106,6 +124,8 @@ if __name__ == "__main__":
     c2, mt2 = pseudobulk(a, lnc, cells=m2, tag="Astro_2")
     mt2["age"] = mt2.age.fillna(mt2.age.median())
     mt2["age_z"] = (mt2.age - mt2.age.mean()) / mt2.age.std()
+    deposit(c2.loc[:, (c2 > 0).sum(axis=0) >= LOW_COUNT_MIN_DONORS],
+            mt2, "AD_SEAAD_within_Astro_2")
     df2 = deseq(c2, mt2, ["sex", "age_z", "assay", "condition"], "Astro_2_within")
     df2["gene_symbol"] = df2.ensembl_id.map(sym)
     df2.to_csv(OUT / "AD_pseudobulk_within_Astro_2_full_adjusted.csv", index=False)

@@ -139,7 +139,11 @@ The outcome is reported as a principal finding. In ALS the signature is inverted
 
 **Reviewer #2 Point 14:** "the authors should provide a permanent archived release with DOI, exact input file checksums, processed AnnData/pseudobulk matrices where allowed, and executable notebooks or scripts reproducing all figures and tables."
 
-**Response:** SHA-256 checksums of every downloaded input file are recorded in Supplementary Table 1 and in a machine-readable provenance file deposited with the code. The analysis scripts that produce every figure and table are included, with random seeds recorded. A permanently archived release with a DOI will be deposited on acceptance and its identifier supplied at that point; the repository itself is public.
+**Response:** This has been done. The repository is public at https://github.com/hidenori-tani/paper-astrocyte-lncrna-atlas under an MIT licence, and a permanently archived release is deposited at Zenodo under https://doi.org/10.5281/zenodo.21824683, a concept identifier that resolves to the most recent archived version. SHA-256 checksums of every downloaded input file are recorded in Supplementary Table 1 and in a machine-readable provenance file deposited with the code, and complete per-gene differential-expression tables are provided for every cohort.
+
+The aggregated count matrices that were supplied to DESeq2 are deposited alongside their sample tables: the discovery cohort (88 donors x 13,866 lncRNAs), the within-subtype analysis in the dominant homeostatic supertype (88 donors x 13,527), the independent Alzheimer's disease replication cohort (6 donor-pair pools x 324, that being the unit at which the source dataset is publicly released), and both independent validation cohorts (amyotrophic lateral sclerosis, 12 donors x 8,360; multiple sclerosis, 9 donors x 1,460). For the remaining cohorts the deposited acquisition scripts document the extraction from the public sources listed in Supplementary Table 1. These matrices are written by the same functions that compute the differential expression rather than re-derived for deposit, and re-running the scripts reproduces the deposited differential-expression tables byte for byte.
+
+The scripts that produce every figure and supplementary table are included with their random seeds, together with the manuscript's own machine checks and the negative controls for those checks.
 
 ---
 

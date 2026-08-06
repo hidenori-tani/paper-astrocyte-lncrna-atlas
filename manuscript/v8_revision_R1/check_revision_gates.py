@@ -121,6 +121,66 @@ def gate_response_covers_every_point(_):
            f"{len(need)-len(missing)}/{len(need)} points present, {pend} placeholder(s) left"
 
 
+# Ban the concept, not the string: an unfilled slot of any spelling, so a future
+# "TBD" or "<insert DOI>" is caught even though the token that once sat in this
+# manuscript was spelled DOI_PLACEHOLDER.
+PLACEHOLDER_RX = re.compile(
+    r"\b[A-Z0-9_]*PLACEHOLDER\b"
+    r"|\bTBD\b|\bTODO\b|\bFIXME\b|\bXXX+\b"
+    r"|<[^<>\n]{0,40}(?:insert|to be added|to be supplied|fill in)[^<>\n]{0,40}>"
+    r"|\[[^\[\]\n]{0,40}(?:insert|to be added|to be supplied|pending|placeholder)"
+    r"[^\[\]\n]{0,40}\]",
+    re.I)
+
+SUBMISSION_FILES = BODY + ["09_references.md", "10_statements.md",
+                           "11_supplementary_methods.md", "00_response_letter.md"]
+
+
+def gate_no_unfilled_slots_text(t):
+    """Nothing that stands in for a value the author has not supplied yet."""
+    hits = [m.group(0) for m in PLACEHOLDER_RX.finditer(t)]
+    return (not hits), ("0 unfilled slots" if not hits
+                        else f"{len(hits)}: " + ", ".join(repr(h) for h in hits[:5]))
+
+
+def gate_no_unfilled_slots(_):
+    hits = []
+    for f in SUBMISSION_FILES:
+        p = HERE / f
+        if not p.exists():
+            continue
+        for i, line in enumerate(p.read_text().splitlines(), 1):
+            for m in PLACEHOLDER_RX.finditer(line):
+                hits.append(f"{f}:{i} {m.group(0)!r}")
+    return (not hits), (f"{len(SUBMISSION_FILES)} files scanned, 0 unfilled slots"
+                        if not hits else "; ".join(hits[:5]))
+
+
+def gate_code_doi_present_text(t):
+    """Code Availability must carry a resolvable archive DOI, not a promise."""
+    dois = sorted(set(re.findall(r"10\.5281/zenodo\.\d+", t)))
+    promised = re.search(r"will be (?:deposited|made available|provided|supplied)"
+                         r"|upon (?:acceptance|publication)|on acceptance", t, re.I)
+    return (bool(dois) and not promised), \
+           f"DOI(s) {dois}, deferral phrasing {'present' if promised else 'absent'}"
+
+
+def gate_code_doi_present(_):
+    """The DOI must be in the source *and* in the built DOCX, so a stale build fails."""
+    src = (HERE / "10_statements.md").read_text()
+    ok, detail = gate_code_doi_present_text(src)
+    if not ok:
+        return ok, detail
+    if not DOCX.exists():
+        return False, detail + "; DOCX not built"
+    with zipfile.ZipFile(DOCX) as z:
+        # strip tags so a DOI split across runs still matches
+        built = re.sub(r"<[^>]+>", "", z.read("word/document.xml").decode("utf8"))
+    missing = [d for d in set(re.findall(r"10\.5281/zenodo\.\d+", src)) if d not in built]
+    return (not missing), detail + ("; in built DOCX" if not missing
+                                    else f"; MISSING from built DOCX: {missing}")
+
+
 GATES = [("no change-marking in DOCX", gate_no_change_marking),
          ("no biomarker language", gate_no_biomarker_language),
          ("withdrawn claims not asserted", gate_withdrawn_claims_absent),
@@ -129,7 +189,9 @@ GATES = [("no change-marking in DOCX", gate_no_change_marking),
          ("no dangling references", gate_reference_orphans),
          ("abstract within 250 words", gate_abstract_length),
          ("figures separate, no JPEG", gate_figures_separate_no_jpeg),
-         ("response letter complete", gate_response_covers_every_point)]
+         ("response letter complete", gate_response_covers_every_point),
+         ("no unfilled slots", gate_no_unfilled_slots),
+         ("archive DOI present", gate_code_doi_present)]
 
 
 def run():
@@ -159,6 +221,14 @@ def self_test():
          "These data demonstrate the mechanism and confirm the proposed model."),
         ("scope stated correctly", gate_scope_correct,
          "Integrating cortical single-nucleus data from the four disorders including MDD."),
+        ("no unfilled slots", gate_no_unfilled_slots_text,
+         "An archived release is deposited with a DOI: DOI_PLACEHOLDER."),
+        ("no unfilled slots", gate_no_unfilled_slots_text,
+         "The archive identifier is <insert DOI> and the panel count is TBD."),
+        ("archive DOI present", gate_code_doi_present_text,
+         "An archived release with a DOI will be deposited on acceptance."),
+        ("archive DOI present", gate_code_doi_present_text,
+         "All analysis code is publicly available on GitHub under an MIT licence."),
     ]
     broken = 0
     for name, fn, text in cases:

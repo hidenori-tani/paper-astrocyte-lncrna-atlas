@@ -293,6 +293,17 @@ def _pseudobulk_deseq2(
     pb_df = pb_df[keep_genes]
     print(f"[pseudobulk] Genes with non-zero pseudobulk counts: {pb_df.shape[1]}")
 
+    # Reviewer #2 point 14: deposit the exact matrix handed to DESeq2. The unit here is
+    # the donor-pair batch, not the donor, because the public Grubman release is pooled.
+    deposit_dir = REPO_ROOT / "results" / "M12_deposit"
+    deposit_dir.mkdir(parents=True, exist_ok=True)
+    pb_df.round().astype(int).to_csv(
+        deposit_dir / "AD_Grubman2019_replication_batch_pseudobulk_counts.csv.gz",
+        compression="gzip")
+    meta.to_csv(deposit_dir / "AD_Grubman2019_replication_batch_metadata.csv")
+    print(f"[pseudobulk] deposited AD_Grubman2019_replication: {pb_df.shape[0]} "
+          f"batches x {pb_df.shape[1]} genes")
+
     # pydeseq2 expects counts as integer DataFrame; ensure dtype
     pb_df = pb_df.astype(int)
 
