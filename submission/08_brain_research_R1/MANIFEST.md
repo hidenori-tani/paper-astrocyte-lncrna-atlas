@@ -25,10 +25,6 @@ Assembled by `manuscript/v8_revision_R1/assemble_submission.py`. Every manuscrip
 
 ## Files in this directory that are NOT part of the upload
 
-- `Fig1.pdf`
-- `Fig2.pdf`
-- `Fig3.pdf`
-- `Fig4.pdf`
-- `Fig5.pdf`
+- none
 
 The archived analysis code carries its own DOI: https://doi.org/10.5281/zenodo.21824683
