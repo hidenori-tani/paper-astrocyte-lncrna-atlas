@@ -47,7 +47,8 @@ def gate_withdrawn_claims_absent(t):
     """The withdrawn claims must not be asserted as current claims."""
     pats = {
         "pan-neuroinflammation core asserted":
-            r"\bpan-neuroinflammation core\b(?![^.]*(?:withdraw|previously|superseded|not significant))",
+            r"\bpan-neuroinflammation core\b(?![^.]*(?:withdraw|previously|superseded|not significant"
+            r"|does not survive|no longer|of the submitted version|is not significant))",
         "binomial test used": r"\bbinomial\b(?![^;]{0,160}?(?:replaced|removed|not an appropriate|not a valid|has been removed))",
         "DAA expansion asserted": r"\bDAA (?:expansion|expanded)\b",
         "motility enrichment asserted":
@@ -165,6 +166,67 @@ def gate_code_doi_present_text(t):
            f"DOI(s) {dois}, deferral phrasing {'present' if promised else 'absent'}"
 
 
+COPIES = {"08_highlights.md": None, "00_cover_letter.md": None,
+          "02_abstract.md": None, "figures/Graphical_Abstract.pdf": "pdf"}
+
+
+def _pdf_text(path):
+    try:
+        import fitz
+        return "\n".join(p.get_text() for p in fitz.open(str(path)))
+    except Exception:
+        return ""
+
+
+def gate_copies_free_of_withdrawn_claims(_):
+    """Every short copy of the paper carries the same claims as the paper.
+
+    The highlights, the abstract, the cover letter and the graphical abstract are all
+    read on their own, and Editorial Manager keeps the previous version's copies unless
+    they are replaced. The original graphical abstract stated the 25-lncRNA core, its
+    two classes and the host-gene enrichment, and concluded with a shared signature
+    across four disorders, which is the opposite of what this version reports.
+    """
+    bad = []
+    for name, kind in COPIES.items():
+        p = HERE / name
+        if not p.exists():
+            bad.append(f"{name}: missing")
+            continue
+        text = _pdf_text(p) if kind == "pdf" else p.read_text()
+        if kind == "pdf" and not text:
+            bad.append(f"{name}: could not read text")
+            continue
+        ok, detail = gate_withdrawn_claims_absent(text)
+        if not ok:
+            bad.append(f"{name}: {detail}")
+        # highlights and the graphical abstract are read without the paper beside them,
+        # so a withdrawn term must not appear there at all, with or without context
+        if name in ("08_highlights.md", "figures/Graphical_Abstract.pdf"):
+            for phrase in ("pan-neuroinflammation", "pan-NI", "shared signature",
+                           "DAA-specific", "globally-suppressed", "DAA-"):
+                if re.search(re.escape(phrase), text, re.I):
+                    bad.append(f"{name}: still says {phrase!r}")
+    return (not bad), ("; ".join(bad) if bad
+                       else f"{len(COPIES)} copies carry no withdrawn claim")
+
+
+def gate_highlights_format_text(t):
+    """Elsevier: 3 to 5 bullet points, each at most 85 characters including spaces."""
+    items = [l[2:].strip() for l in t.splitlines() if l.startswith("- ")]
+    over = [(len(s), s[:40]) for s in items if len(s) > 85]
+    ok = 3 <= len(items) <= 5 and not over
+    return ok, (f"{len(items)} bullets, longest {max((len(s) for s in items), default=0)} chars"
+                + (f", over the 85-character limit: {over}" if over else ""))
+
+
+def gate_highlights_format(_):
+    p = HERE / "08_highlights.md"
+    if not p.exists():
+        return False, "08_highlights.md missing"
+    return gate_highlights_format_text(p.read_text())
+
+
 def gate_code_doi_present(_):
     """The DOI must be in the source *and* in the built DOCX, so a stale build fails."""
     src = (HERE / "10_statements.md").read_text()
@@ -191,7 +253,9 @@ GATES = [("no change-marking in DOCX", gate_no_change_marking),
          ("figures separate, no JPEG", gate_figures_separate_no_jpeg),
          ("response letter complete", gate_response_covers_every_point),
          ("no unfilled slots", gate_no_unfilled_slots),
-         ("archive DOI present", gate_code_doi_present)]
+         ("archive DOI present", gate_code_doi_present),
+         ("copies carry no withdrawn claim", gate_copies_free_of_withdrawn_claims),
+         ("highlights within Elsevier limits", gate_highlights_format)]
 
 
 def run():
@@ -229,6 +293,12 @@ def self_test():
          "An archived release with a DOI will be deposited on acceptance."),
         ("archive DOI present", gate_code_doi_present_text,
          "All analysis code is publicly available on GitHub under an MIT licence."),
+        ("copies carry no withdrawn claim", gate_withdrawn_claims_absent,
+         "A 25-lncRNA pan-neuroinflammation core is shared across the four disorders."),
+        ("highlights within Elsevier limits", gate_highlights_format_text,
+         "- " + "x" * 90 + "\n- short one\n- another short one"),
+        ("highlights within Elsevier limits", gate_highlights_format_text,
+         "- only one bullet, which is below the three-bullet minimum"),
     ]
     broken = 0
     for name, fn, text in cases:

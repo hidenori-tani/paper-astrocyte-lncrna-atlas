@@ -157,7 +157,11 @@ order = [str(i) for i in range(1, 23)] + ["X"]
 cc = cc.reindex([c for c in order if c in cc.index])
 cols = [ALS_C if c == "X" else AD_C for c in cc.index]
 ax.bar(range(len(cc)), cc.values, color=cols, width=0.72, zorder=3)
-ax.set_xticks(range(len(cc))); ax.set_xticklabels(cc.index, rotation=90)
+# 23 rotated labels are illegible at 60 mm of column width; label a readable subset
+# horizontally and keep X, which is the point of the panel
+shown = {"1", "5", "10", "15", "20", "X"}
+ax.set_xticks([i for i, c in enumerate(cc.index) if c in shown])
+ax.set_xticklabels([c for c in cc.index if c in shown])
 ax.set_xlabel("chromosome"); ax.set_ylabel("signature members")
 ax.set_title("Sex-chromosome members removed", pad=4)
 ax.set_ylim(0, cc.values.max() * 1.42)

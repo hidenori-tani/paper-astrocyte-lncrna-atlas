@@ -20,13 +20,19 @@ DEST = HERE.parents[1] / "submission" / "08_brain_research_R1"
 
 # (source relative to HERE, name in the package, Editorial Manager item type)
 PACKAGE = [
-    ("manuscript_revised_R1.docx", "manuscript_revised_R1.docx", "Manuscript"),
+    ("Cover_Letter.docx", "Cover_Letter.docx", "Cover Letter"),
     ("Response_to_Reviewers.docx", "Response_to_Reviewers.docx", "Response to Reviewers"),
+    ("Title_Page.docx", "Title_Page.docx", "Title Page"),
+    ("Highlights.docx", "Highlights.docx", "Highlights"),
+    ("Abstract.docx", "Abstract.docx", "Abstract"),
+    ("manuscript_revised_R1.docx", "manuscript_revised_R1.docx", "Manuscript"),
     ("figures/Fig1.pdf", "Fig1.pdf", "Figure"),
     ("figures/Fig2.pdf", "Fig2.pdf", "Figure"),
     ("figures/Fig3.pdf", "Fig3.pdf", "Figure"),
     ("figures/Fig4.pdf", "Fig4.pdf", "Figure"),
     ("figures/Fig5.pdf", "Fig5.pdf", "Figure"),
+    ("figures/Graphical_Abstract.pdf", "Graphical_Abstract.pdf", "Graphical Abstract"),
+    ("Data_Availability.docx", "Data_Availability.docx", "Data Availability"),
     ("supplementary/Supplementary_Tables.xlsx",
      "Supplementary_Tables.xlsx", "Supplementary Material"),
     ("supplementary/Supplementary_Data_DifferentialExpression.xlsx",
